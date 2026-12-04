@@ -1,0 +1,127 @@
+/* v142: hover effects on phones and tablets.
+   Generated from every :hover rule in the theme's own stylesheets (same declarations, same order), so a tap shows
+   exactly what a mouse hover shows on a computer. Rules that were limited to mouse devices by
+   @media (hover:hover) are repeated here for touch screens. assets/js/touch-hover.js adds the class
+   .sgv-tap to the card being pressed (and its parents), which also works on iPhone and iPad for
+   cards that are not links. Computers with a mouse are not affected: everything sits inside
+   @media (hover:none),(pointer:coarse). */
+@media (hover:none),(pointer:coarse){html#sgv-public:root body :is(.values-section,.upcoming-section) .section-top>.text-link:is(:hover,.sgv-tap)::after{transform:translateX(3px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):is(:hover,.sgv-tap){transform:translateY(-3px);border-color:var(--el-gold);box-shadow:var(--el-shadow-up)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):is(:hover,.sgv-tap)::before{transform:scaleX(1)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):is(:hover,.sgv-tap)>a::after{transform:translateX(3px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto:is(:hover,.sgv-tap){transform:none;border:0;box-shadow:var(--el-shadow)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto>a:is(:hover,.sgv-tap){color:#fff}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto>a:is(:hover,.sgv-tap)::after{transform:translateX(3px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .event-card.event-card--framed:is(:hover,.sgv-tap){transform:translateY(-3px);border-color:var(--el-gold);box-shadow:var(--el-shadow-up)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .event-card.event-card--framed .event-card__body h3 a:is(:hover,.sgv-tap){color:var(--el-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .event-card.event-card--framed .event-card__body .text-link:is(:hover,.sgv-tap){background:none;color:var(--el-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .event-card.event-card--framed .event-card__body .text-link:is(:hover,.sgv-tap)::after{transform:translateX(3px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .atelier-event-tile:is(:hover,.sgv-tap){transform:translateY(-3px);border-color:var(--el-gold);box-shadow:var(--el-shadow-up)}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .principal-card .principal-copy>.text-link:is(:hover,.sgv-tap)::after{transform:translateX(3px)}}
+@media (hover:none),(pointer:coarse){@media(prefers-reduced-motion:reduce){html#sgv-public:root body :is(.home-values-v86 .value-card,.about-values .value-card,.event-card.event-card--framed,.atelier-event-tile):is(:hover,.sgv-tap){transform:none}}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .site-footer a:is(:hover,.sgv-tap){color:#e6d49b}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .atelier-contact-cta .button:is(:hover,.sgv-tap){background:#165f50;color:#ffffff;border-color:#165f50}}
+@media (hover:none),(pointer:coarse){html#sgv-public:root body .sgv-contact__button:is(:hover,.sgv-tap){background:#0e3a2d}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body .site-nav a:is(:is(:hover,.sgv-tap),:focus-visible){text-decoration:underline;text-decoration-color:var(--heritage-gold)}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.news-line,.sgv-results__item,.sgv-useful-links__card):is(:hover,.sgv-tap){background-size:100% 100%}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.sgv-book,.sgv-faq__item,.sgv-useful-links__card):is(:hover,.sgv-tap){box-shadow:0 0 0 1px var(--heritage-gold),var(--heritage-shadow)}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body .atelier-contact-cta .button:is(:hover,.sgv-tap){background-position:0 0}}}
+@media (hover:none),(pointer:coarse){@media screen{@media (prefers-reduced-motion:no-preference){html#sgv-public:root body :is(.event-card,.atelier-event-tile,.achievement-tile,.staff-card,.atelier-highlight,.sgv-book,.sgv-useful-links__card,.value-card):is(:hover,.sgv-tap){outline:1px solid var(--hm-gold);outline-offset:-1px;box-shadow:0 14px 30px -20px rgba(10,45,35,.45)}}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.atelier-event-tile,.event-card,.former-principal,.staff-card,.atelier-highlight,.value-card):is(:hover,.sgv-tap){transform:none}}}
+@media (hover:none),(pointer:coarse){@media screen{@media(min-width:1101px){html#sgv-public:root body .site-nav .atelier-nav-list>li:is(.current-menu-item,.current-menu-ancestor)>a::after,html#sgv-public:root body .site-nav .atelier-nav-list>li>a:is(:is(:hover,.sgv-tap),:focus-visible)::after{transform:scaleX(1)}}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.button,.wp-block-button__link,.contact-form-panel button,.locked-panel button):is(:hover,.sgv-tap){background-color:#0e3a2d;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 16px -8px rgba(14,58,45,.5)}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.atelier-event-tile,.event-card:not(.achievement-tile)):is(:hover,.sgv-tap){outline:none;box-shadow:none;transform:none}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.former-principal,.school-fact,.home-values-v86 .value-card,.about-values .value-card):is(:hover,.sgv-tap){outline:1px solid rgba(14,58,45,.28)!important;outline-offset:-1px;box-shadow:0 14px 30px -20px rgba(10,45,35,.24)!important}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed):is(:hover,.sgv-tap){transform:none;
+  outline:none;}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile:nth-child(n),.event-grid>.event-card--framed):is(:is(:hover,.sgv-tap),:focus-within){border-color:var(--event-card-hover,var(--event-ring))!important;}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):is(:hover,.sgv-tap)>:is(.sgv-plate,img){outline-width:2px!important;
+   outline-offset:3px;}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed):is(:is(:hover,.sgv-tap),:focus-within) :is(.atelier-event-image,.event-card__image):has(img){border-color:var(--deep,#0e3a2d)!important;}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact:is(:hover,.sgv-tap){border-color:#0e3a2d;
+  box-shadow:0 10px 22px -16px rgba(14,58,45,.45);}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body .sgv-useful-links__card:is(:hover,.sgv-tap) .sgv-useful-links__arrow{color:#0e3a2d}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):is(:hover,.sgv-tap){border-color:#0e3a2d!important;
+   outline:0!important;
+   box-shadow:0 16px 30px -18px rgba(14,58,45,.55)!important;}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):is(:is(:hover,.sgv-tap),:focus-within) :is(h3,a){color:#0e3a2d}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto:is(:hover,.sgv-tap){box-shadow:0 16px 30px -18px rgba(14,58,45,.6)!important}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.value-card,.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card,.details-grid>article,.sgv-book,.sgv-faq__item,.sgv-useful-links__card,.achievement-tile,.former-principal,.school-fact,.event-card,.atelier-event-tile,.staff-card,.atelier-highlight,.news-panel,.sgv-results__item):is(:hover,.sgv-tap){outline:1px solid var(--hover-ring,#0e3a2d)!important;
+   outline-offset:-1px;
+   box-shadow:0 14px 28px -18px rgba(14,58,45,.45)!important;}}}
+@media (hover:none),(pointer:coarse){@media screen{html#sgv-public:root body :is(.details-grid>article):is(:hover,.sgv-tap){border-color:var(--hover-ring,#0e3a2d)}}}
+@media (hover:none),(pointer:coarse){html#sgv-public body a:is(:hover,.sgv-tap){color:var(--accent)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):is(:hover,.sgv-tap){background:var(--ink);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .menu-item-has-children:is(:is(:hover,.sgv-tap),:focus-within)>.sub-menu{display:block}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .hero-actions .hero-primary:is(:hover,.sgv-tap){background:var(--deep)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-event-tile:is(:hover,.sgv-tap) img{transform:scale(1.025)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.button,.contact-form-panel button,.locked-panel button):is(:hover,.sgv-tap){background:var(--deep);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .document-open:is(:hover,.sgv-tap){background:var(--field)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-footer a:is(:hover,.sgv-tap){color:#d3dfbd}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .journal-hero--school .hero-primary:is(:hover,.sgv-tap){background:var(--school-green-hover)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .journal-hero--school .hero-controls button:is(:hover,.sgv-tap){background:var(--field);border-color:var(--school-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-quick-link:is(:hover,.sgv-tap){background:#f3f4ef;color:var(--school-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .sgv-bi-btn:is(:hover,.sgv-tap){border-color:var(--school-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .school-banner__sections a:is(:hover,.sgv-tap){color:var(--school-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-header .site-nav a:is(:hover,.sgv-tap){color:var(--school-green)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.button,.contact-form-panel button,.locked-panel button,input[type=submit],.wp-block-button__link):is(:hover,.sgv-tap){background:var(--school-green-hover);border-color:var(--school-green-hover);color:#fff}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):is(:hover,.sgv-tap){background:var(--school-green);border-color:var(--school-green);color:#fff}}
+@media (hover:none),(pointer:coarse){.sgv-useful-links__card:is(:hover,.sgv-tap),.sgv-useful-links__card:focus-visible{text-decoration:underline;text-underline-offset:.2em}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .sgv-book:is(:hover,.sgv-tap) .sgv-book__cover{transform:translateY(-4px) rotate(-.6deg)}}
+@media (hover:none),(pointer:coarse){.sgv-reader button:is(:hover,.sgv-tap):not(:disabled){background:rgba(255,255,255,.2)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.value-card,.details-grid>article):is(:hover,.sgv-tap){transform:translateY(-4px);border-color:#d8be88;
+  box-shadow:inset 0 0 0 1px #d8be88,0 2px 4px rgba(24,57,47,.08),0 26px 40px -18px rgba(24,57,47,.45)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.value-card,.details-grid>article):is(:hover,.sgv-tap)::before{transform:scaleX(1)}}
+@media (hover:none),(pointer:coarse){@media(prefers-reduced-motion:reduce){html#sgv-public body :is(.value-card,.details-grid>article):is(:hover,.sgv-tap){transform:none}}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .event-card:not(.achievement-tile):is(:hover,.sgv-tap){transform:translateY(-4px);border-color:var(--ev);
+ box-shadow:0 2px 4px rgba(24,40,32,.08),0 24px 36px -20px rgba(24,40,32,.45)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .text-link:is(:hover,.sgv-tap){background:var(--ev);color:#fff}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .text-link:is(:hover,.sgv-tap)::after{transform:translateX(3px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-event-tile:is(:hover,.sgv-tap){transform:translateY(-4px);border-color:var(--ev);box-shadow:0 2px 4px rgba(24,40,32,.08),0 24px 36px -20px rgba(24,40,32,.45)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .hero-screen .hero-primary:is(:hover,.sgv-tap){color:#102c23;background:#fff;border-color:#fff}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .hero-screen .hero-secondary:is(:hover,.sgv-tap){text-decoration-color:#fff}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .hero-screen .hero-controls button:is(:hover,.sgv-tap){background:#285b46}}
+@media (hover:none),(pointer:coarse){.site-nav a:is(:hover,.sgv-tap),.site-nav a[aria-current=page]{color:var(--moss);border-color:var(--moss)}}
+@media (hover:none),(pointer:coarse){.button:is(:hover,.sgv-tap){transform:translateY(-2px)}}
+@media (hover:none),(pointer:coarse){.button--gold:is(:hover,.sgv-tap){background:#e8d2a2}}
+@media (hover:none),(pointer:coarse){.button--green:is(:hover,.sgv-tap){background:#376753}}
+@media (hover:none),(pointer:coarse){.text-link:is(:hover,.sgv-tap){gap:18px}}
+@media (hover:none),(pointer:coarse){.atelier-nav-list li:is(:hover,.sgv-tap)>.sub-menu,.atelier-nav-list li:focus-within>.sub-menu{display:block}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .profile-achievement:is(:hover,.sgv-tap){box-shadow:0 14px 32px rgba(37,40,37,.10)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .former-principal:is(:hover,.sgv-tap){transform:translateY(-4px);border-color:var(--gold,#d8be88);
+ box-shadow:0 2px 4px rgba(24,57,47,.08),0 26px 40px -18px rgba(24,57,47,.45)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .qi-book:is(:hover,.sgv-tap){background:var(--field)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .sgv-tool:is(:hover,.sgv-tap){background:var(--ink);border-color:var(--ink);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.event-card,.staff-card,.value-card,.former-principal,.profile-achievement,.atelier-student-card):is(:hover,.sgv-tap){transform:translateY(-3px);box-shadow:0 14px 32px rgba(37,40,37,.10);border-color:var(--accent)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.atelier-event-tile,.event-card):is(:hover,.sgv-tap) :is(.atelier-event-image,.event-card__image) img{transform:scale(1.04)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-event-tile:is(:hover,.sgv-tap) strong{color:var(--accent)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .news-line:is(:hover,.sgv-tap){background:var(--field)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.button,.hero-primary,.hero-secondary,.sgv-btn-line,.contact-form-panel button):is(:hover,.sgv-tap){transform:translateY(-1px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.text-link,.strip-link):is(:hover,.sgv-tap){text-decoration:underline;text-underline-offset:5px}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-nav a:not([aria-current=page]):is(:hover,.sgv-tap){text-decoration:underline;text-underline-offset:8px}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-footer a:is(:hover,.sgv-tap){text-decoration:underline;text-underline-offset:4px}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select):is(:hover,.sgv-tap){border-color:var(--ink)}}
+@media (hover:none),(pointer:coarse){.sgv-dialog__close:is(:hover,.sgv-tap){background:var(--ink);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .button.sgv-btn-line:is(:hover,.sgv-tap){background:var(--ink);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){.sgv-top:is(:hover,.sgv-tap){background:var(--ink);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){.sgv-contact__button:is(:hover,.sgv-tap){box-shadow:0 12px 30px rgba(37,40,37,.3);transform:translateY(-2px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .sgv-contact__panel a:is(:hover,.sgv-tap){background:var(--field);color:var(--ink)}}
+@media (hover:none),(pointer:coarse){.sgv-copy:is(:hover,.sgv-tap){border-color:var(--ink)}}
+@media (hover:none),(pointer:coarse){.sgv-faq__toggle:is(:hover,.sgv-tap){background:var(--ink);color:var(--paper)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body :is(.sgv-faq__item,details.wp-block-details)>summary:is(:hover,.sgv-tap){color:var(--accent)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .sgv-results__item h2 a:is(:hover,.sgv-tap){text-decoration:underline;text-underline-offset:5px}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-nav a,
+html#sgv-public body .site-nav a:is(:hover,.sgv-tap),
+html#sgv-public body .site-nav a:focus-visible,
+html#sgv-public body .site-nav a[aria-current=page]{border-bottom:0!important;box-shadow:none}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child),
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):is(:hover,.sgv-tap),
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):focus-visible{border:1px solid var(--school-green)!important;border-radius:var(--control-radius)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n):is(:hover,.sgv-tap){border-top-color:var(--accent);color:var(--accent);background:transparent}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-quick-links .atelier-quick-link:is(:hover,.sgv-tap) .atelier-quick-link__mark{transform:translate(3px,-3px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .home-values-v86 .home-values-v86__motto > a:is(:hover,.sgv-tap)::after{transform:translateX(4px)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n):is(:hover,.sgv-tap){background:var(--ink-tone);color:var(--tone);border-top-color:var(--ink-tone)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n):is(:hover,.sgv-tap) .atelier-quick-link__footer small,html#sgv-public body .atelier-quick-links .atelier-quick-link:is(:hover,.sgv-tap) .atelier-quick-link__mark{color:var(--tone)}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .atelier-contact-cta .button:is(:hover,.sgv-tap){background:#0f3324;border-color:#0f3324}}
+@media (hover:none),(pointer:coarse){html#sgv-public body .nav-links a.page-numbers:is(:hover,.sgv-tap),html#sgv-public body .nav-links a.page-numbers:focus-visible{background:var(--ink,#1d1f1c);border-color:var(--ink,#1d1f1c);color:#fff;outline:0}}
+@media (hover:none),(pointer:coarse){.sgv-bi-btn:not([aria-pressed="true"]):is(:hover,.sgv-tap){background:var(--mist,#e8f1ec)}}

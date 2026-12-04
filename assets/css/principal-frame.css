@@ -1,0 +1,95 @@
+/* v125: former principals — gold-framed portraits, richer cards, no watermark,
+   and the same centred card on phones as on desktop (name, portrait, details). */
+
+/* ---------- No watermark on former principals' photographs ---------- */
+html#sgv-public body .former-principal__portrait::after,
+html#sgv-public body .principal-story__photo--open::after{content:none!important;display:none!important}
+
+/* ---------- The card ---------- */
+html#sgv-public body .former-principals-list{
+ grid-template-columns:repeat(auto-fill,264px);justify-content:start;gap:28px}
+html#sgv-public body .former-principal{
+ position:relative;display:flex;flex-direction:column;align-items:stretch;
+ padding:30px 22px 26px;text-align:center;overflow:hidden;
+ background:linear-gradient(180deg,#fffdf8 0%,#f9f3e3 100%);
+ border:1px solid #e4d8b6;border-radius:16px;
+ box-shadow:0 1px 2px rgba(24,57,47,.06),0 18px 32px -18px rgba(24,57,47,.35)}
+/* green-and-gold ribbon along the top edge */
+html#sgv-public body .former-principal::before{
+ content:"";position:absolute;inset:0 0 auto 0;height:6px;
+ background:linear-gradient(90deg,var(--forest,#244a3e) 0 30%,var(--gold,#d8be88) 30% 70%,var(--forest,#244a3e) 70% 100%)}
+html#sgv-public body .former-principal:hover{
+ transform:translateY(-4px);border-color:var(--gold,#d8be88);
+ box-shadow:0 2px 4px rgba(24,57,47,.08),0 26px 40px -18px rgba(24,57,47,.45)}
+
+/* name with a small gold divider */
+html#sgv-public body .former-principal h3{
+ order:0;min-height:0;margin:0 0 20px;padding-bottom:16px;position:relative;
+ font:400 22px/30px var(--serif);color:var(--deep,#18392f);text-align:center}
+html#sgv-public body .former-principal h3::after{
+ content:"";position:absolute;left:50%;bottom:0;width:56px;height:2px;transform:translateX(-50%);
+ background:linear-gradient(90deg,transparent,var(--gold,#d8be88) 25% 75%,transparent)}
+
+/* ---------- The frame: polished gold, green keyline, cream mat, corner studs ---------- */
+html#sgv-public body .former-principal>.former-principal__portrait,
+html#sgv-public body .principal-story__photo{
+ order:1;position:relative;box-sizing:border-box;display:block;
+ padding:11px;aspect-ratio:4/5;overflow:hidden;border:0;border-radius:10px;
+ background:linear-gradient(135deg,#f7e9b8 0%,#cba74f 20%,#8d6a22 46%,#ecd48f 68%,#a98230 100%);
+ box-shadow:
+  inset 0 0 0 1px rgba(255,255,255,.6),
+  inset 0 0 0 3px rgba(98,68,12,.35),
+  0 16px 28px -12px rgba(24,57,47,.5),
+  0 2px 5px rgba(24,57,47,.22)}
+html#sgv-public body .former-principal>.former-principal__portrait{
+ width:min(208px,100%);margin:0 auto 22px}
+html#sgv-public body .principal-story__photo{
+ width:min(236px,72%);margin:0 auto 34px;max-width:none}
+html#sgv-public body .former-principal__portrait img,
+html#sgv-public body .principal-story__photo img{
+ display:block;box-sizing:border-box;width:100%;height:100%;max-height:none;
+ object-fit:cover;object-position:center 28%;
+ border:5px solid #fffaf0;border-radius:3px;
+ outline:2px solid var(--forest,#244a3e);outline-offset:0}
+/* four small studs on the corners of the gold frame */
+html#sgv-public body .former-principal__portrait::before,
+html#sgv-public body .principal-story__photo::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:
+  radial-gradient(circle,#fff6d6 0 1.6px,#7a5a1a 2.4px,transparent 3.6px) 0 0/11px 11px no-repeat,
+  radial-gradient(circle,#fff6d6 0 1.6px,#7a5a1a 2.4px,transparent 3.6px) 100% 0/11px 11px no-repeat,
+  radial-gradient(circle,#fff6d6 0 1.6px,#7a5a1a 2.4px,transparent 3.6px) 0 100%/11px 11px no-repeat,
+  radial-gradient(circle,#fff6d6 0 1.6px,#7a5a1a 2.4px,transparent 3.6px) 100% 100%/11px 11px no-repeat}
+/* no photograph yet: a monogram inside the same frame */
+html#sgv-public body .former-principal__initial{
+ display:grid;place-items:center;box-sizing:border-box;width:100%;height:100%;
+ border:5px solid #fffaf0;border-radius:3px;outline:2px solid var(--forest,#244a3e);
+ background:linear-gradient(160deg,var(--moss,#55725c),var(--deep,#18392f));
+ color:var(--gold,#d8be88);font:400 76px/1 var(--serif)}
+
+/* ---------- Details under the portrait ---------- */
+html#sgv-public body .former-principal>.former-principal__details{
+ order:2;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+html#sgv-public body .former-principal .former-principal__period{
+ display:inline-block;margin:0;padding:6px 16px;border-radius:999px;
+ background:var(--forest,#244a3e);color:#fffdf8;border:1px solid var(--gold,#d8be88);
+ font:600 13px/20px Manrope,sans-serif;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+html#sgv-public body .former-principal .former-principal__role{
+ margin:0;color:var(--muted,#687b70);
+ font:600 12px/18px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+html#sgv-public body .former-principal .former-principal__note{
+ margin:4px 0 0;color:var(--ink,#20382f);font:italic 400 15px/22px var(--serif)}
+
+/* ---------- Phones: one centred card per row, identical to the desktop card ---------- */
+@media(max-width:600px){
+ html#sgv-public body .former-principals-list{
+  grid-template-columns:minmax(0,340px);justify-content:center;gap:28px}
+ html#sgv-public body .former-principal{
+  display:flex;grid-template-columns:none;padding:28px 20px 24px}
+ html#sgv-public body .former-principal h3{
+  grid-column:auto;grid-row:auto;margin:0 0 20px;font-size:22px;line-height:30px}
+ html#sgv-public body .former-principal>.former-principal__portrait{
+  grid-column:auto;grid-row:auto;width:min(220px,100%);margin:0 auto 22px}
+ html#sgv-public body .former-principal>div.former-principal__details{
+  display:flex;grid-column:auto;grid-row:auto}
+}

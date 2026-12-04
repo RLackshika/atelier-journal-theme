@@ -1,0 +1,2 @@
+/* v130: the Contact page has no message form, so the details use one comfortable column. */
+html#sgv-public body .contact-layout:not(:has(.contact-form-panel)){grid-template-columns:minmax(0,720px);justify-content:start}

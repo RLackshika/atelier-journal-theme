@@ -1,0 +1,35 @@
+/* Event photographs: justified rows.
+   Every photograph keeps its own proportions (--r = width / height, set by photo-layout.js).
+   Photographs in a row share one height and the row fills the full width, so there is no empty
+   band above, below or beside any picture. Works on desktop, tablet and phone. */
+html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery){
+ --h:clamp(120px,16vw,210px);--g:clamp(6px,1vw,10px);
+ display:flex!important;flex-flow:row wrap;align-items:flex-start;
+ columns:auto!important;column-gap:var(--g)!important;gap:var(--g)!important;
+ grid-template-columns:none!important;margin:0 0 32px!important}
+
+html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure{
+ --r:1.4;
+ position:relative;display:block!important;box-sizing:border-box;container-type:normal!important;
+ flex:var(--r) 1 calc(var(--r) * var(--h));
+ width:auto!important;min-width:0!important;max-width:calc(var(--r) * var(--h) * 4)!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:var(--r)!important;margin:0!important;padding:0!important;
+ overflow:hidden;line-height:0;break-inside:auto;
+ background:var(--field,#eef3ef)!important;border:0!important;border-radius:6px!important;
+ box-shadow:0 1px 3px rgba(24,40,32,.18)!important;--mat:0px}
+html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure.sgv-last-row{flex-grow:0}
+
+/* the photograph (inside a plate, or directly in the figure) fills its cell exactly */
+html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure>.sgv-plate{
+ position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none!important;
+ aspect-ratio:auto!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure>.sgv-plate>img,
+html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure>img{
+ position:absolute;inset:0;display:block;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;aspect-ratio:auto!important;
+ object-fit:cover!important;object-position:center!important;border-radius:0!important;margin:0!important;box-shadow:none!important}
+
+@media(max-width:600px){
+ html#sgv-public:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery){--h:clamp(100px,30vw,150px);--g:6px}
+}

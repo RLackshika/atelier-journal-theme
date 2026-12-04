@@ -1,0 +1,144 @@
+/* v113 — every home section and every feature has its own colour; principal section has room.
+   Loaded last on the front page. Customizer colours (Appearance > Customize > Colours) still
+   override every default below, because they are written with !important. */
+
+html#sgv-public body{
+ /* Section bands: pale tints of the crest green, sand and clay. */
+ --band-quick:#e8f0e2;
+ --band-welcome:#fbf4e2;
+ --band-vision:#dfecec;
+ --band-principal:#f6e9df;
+ --band-highlights:#ffffff;
+ --band-news:#e9efe0;
+ --band-events:#f1ebdd;
+ --band-gallery:#e2ecea;
+ --band-hymn:#1f4a4f;
+ --band-cta:#efe0b8;
+ --band-strip:#d9e7d6;
+ /* Feature tones: background tint and the darker ink used on that tint (all 4.5:1 or better). */
+ --tone-mint:#d4e7da;  --ink-mint:#124a3c;
+ --tone-sand:#f3e5c2;  --ink-sand:#6b4e0e;
+ --tone-clay:#f2d9cd;  --ink-clay:#862f1a;
+ --tone-teal:#cfe5e8;  --ink-teal:#194f59;
+}
+
+/* ---------- Full-width colour bands ---------- */
+html#sgv-public body :is(.atelier-quick-links,.welcome,.principal-section,.atelier-highlights,.upcoming-section,.atelier-gallery,.atelier-contact-cta){clip-path:inset(0 -100vmax)}
+html#sgv-public body .intro-strip{background:var(--band-strip)}
+html#sgv-public body .atelier-quick-links{background:var(--band-quick);box-shadow:0 0 0 100vmax var(--band-quick)}
+html#sgv-public body .welcome{background:var(--band-welcome);box-shadow:0 0 0 100vmax var(--band-welcome)}
+html#sgv-public body .values-section{background:var(--band-vision)}
+html#sgv-public body .principal-section{background:var(--band-principal);box-shadow:0 0 0 100vmax var(--band-principal)}
+html#sgv-public body .atelier-highlights{background:var(--band-highlights);box-shadow:0 0 0 100vmax var(--band-highlights)}
+html#sgv-public body .news-section{background:var(--band-news)}
+html#sgv-public body .upcoming-section{background:var(--band-events);box-shadow:0 0 0 100vmax var(--band-events)}
+html#sgv-public body .atelier-gallery{background:var(--band-gallery);box-shadow:0 0 0 100vmax var(--band-gallery)}
+html#sgv-public body .hymn-section{background:var(--band-hymn);color:#f4f1e6}
+html#sgv-public body .atelier-contact-cta{background:var(--band-cta);box-shadow:0 0 0 100vmax var(--band-cta);color:#20382f}
+
+/* ---------- Spacing: the principal section no longer touches the section above it ---------- */
+html#sgv-public body .principal-section{padding-block:var(--section-space)}
+html#sgv-public body .values-section{padding-block:var(--section-space)}
+html#sgv-public body .welcome,html#sgv-public body .upcoming-section,html#sgv-public body .atelier-highlights,html#sgv-public body .atelier-quick-links{padding-block:var(--section-space)}
+html#sgv-public body .atelier-contact-cta{padding-block:clamp(48px,6vw,80px)}
+
+/* The school-at-a-glance panel is a card, so it gets its own colour and clear space above and below. */
+html#sgv-public body .stats-feature{margin-block:var(--section-space);background:#174b35;color:#f4f1e6;border:0}
+html#sgv-public body .stats-feature :is(h2,h3){color:#fbf6e9}
+html#sgv-public body .stats-feature :is(.lead,.muted,.eyebrow,.atelier-student-kicker,.atelier-student-asof){color:#d6e4d4}
+html#sgv-public body .stats-feature .text-link{color:#f5e3ab;border-bottom-color:currentColor}
+html#sgv-public body .stats-feature .atelier-student-group{border:0;border-top:4px solid var(--ink-mint)}
+html#sgv-public body .stats-feature .atelier-student-group :is(h3,.atelier-student-kicker,dt,dd){color:var(--ink-mint)}
+html#sgv-public body .stats-feature .atelier-student-group--primary{background:var(--tone-mint);color:var(--ink-mint)}
+html#sgv-public body .stats-feature .atelier-student-group--secondary{background:var(--tone-sand);color:var(--ink-sand);border-top-color:var(--ink-sand)}
+html#sgv-public body .stats-feature .atelier-student-group--secondary :is(h3,.atelier-student-kicker,dt,dd){color:var(--ink-sand)}
+html#sgv-public body .stats-feature .atelier-student-group--whole{background:var(--tone-teal);color:var(--ink-teal);border-top-color:var(--ink-teal)}
+html#sgv-public body .stats-feature .atelier-student-group--whole :is(h3,.atelier-student-kicker,dt,dd){color:var(--ink-teal)}
+html#sgv-public body .stats-feature .atelier-student-numbers>div:last-child{border-top-color:currentColor}
+@media(max-width:800px){html#sgv-public body .stats-feature{margin-block:48px}}
+
+/* ---------- Quick links: four tiles, four colours ---------- */
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){--tone:var(--tone-mint);--ink-tone:var(--ink-mint);box-sizing:border-box;padding:24px;background:var(--tone);border-top:4px solid var(--ink-tone);border-radius:8px;color:var(--ink-tone);transition:background-color .25s var(--ease),color .25s var(--ease)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(4n+2){--tone:var(--tone-sand);--ink-tone:var(--ink-sand)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(4n+3){--tone:var(--tone-clay);--ink-tone:var(--ink-clay)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(4n+4){--tone:var(--tone-teal);--ink-tone:var(--ink-teal)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n) .atelier-quick-link__footer small{color:var(--ink-tone)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link__mark{color:var(--ink-tone)}
+html#sgv-public body .atelier-quick-links .atelier-quick-links__grid{gap:clamp(16px,2vw,24px)}
+@media(hover:hover){
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n):hover{background:var(--ink-tone);color:var(--tone);border-top-color:var(--ink-tone)}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n):hover .atelier-quick-link__footer small,html#sgv-public body .atelier-quick-links .atelier-quick-link:hover .atelier-quick-link__mark{color:var(--tone)}
+}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:focus-visible{outline:2px solid var(--ink-tone);outline-offset:4px}
+@media(max-width:520px){html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){padding:20px}}
+
+/* ---------- Vision, mission and motto: three colours ---------- */
+html#sgv-public body .home-values-v86 .value-card:not(.home-values-v86__motto){--ink-tone:var(--ink-mint);padding:clamp(24px,3.4vw,40px);background:var(--tone-mint);color:var(--ink-mint);border-top:4px solid var(--ink-tone);border-radius:8px}
+html#sgv-public body .home-values-v86 .value-card.home-values-v86__mission{--ink-tone:var(--ink-sand);background:var(--tone-sand);color:var(--ink-sand)}
+html#sgv-public body .home-values-v86 .value-card:not(.home-values-v86__motto) :is(h3,p,a,.sgv-vision-mission-stacked p){color:var(--ink-tone)}
+html#sgv-public body .home-values-v86 .home-values-v86__motto{background:#174b35;color:#fbf6e9;border:0;border-radius:8px}
+html#sgv-public body .home-values-v86 .home-values-v86__motto-main h3{color:#f0dc9f}
+html#sgv-public body .home-values-v86 .home-values-v86__motto-main p{color:#fbf6e9}
+html#sgv-public body .home-values-v86 .home-values-v86__motto>a{color:#f5e3ab}
+
+/* ---------- Principal ---------- */
+html#sgv-public body .principal-copy .eyebrow{color:var(--ink-clay)}
+html#sgv-public body .principal-copy .text-link{color:var(--ink-clay);border-bottom:1px solid currentColor}
+html#sgv-public body .principal-copy .muted{color:#5a4a42}
+html#sgv-public body .principal-photo{background:var(--tone-clay)}
+
+/* ---------- Welcome and section labels ---------- */
+html#sgv-public body .welcome .eyebrow{color:var(--ink-sand)}
+html#sgv-public body .welcome .text-link{color:var(--ink-sand);border-bottom:1px solid currentColor}
+html#sgv-public body .welcome-photo{background:var(--tone-sand)}
+html#sgv-public body .intro-strip__number{color:var(--ink-mint)}
+html#sgv-public body .values-section .eyebrow{color:var(--ink-teal)}
+html#sgv-public body .values-section .section-top .text-link{color:var(--ink-teal)}
+html#sgv-public body .news-section .eyebrow{color:var(--ink-mint)}
+html#sgv-public body .upcoming-section .eyebrow,html#sgv-public body .upcoming-section .section-top .text-link{color:var(--ink-sand)}
+html#sgv-public body .atelier-highlights .eyebrow{color:var(--ink-clay)}
+html#sgv-public body .atelier-gallery .eyebrow{color:var(--ink-teal)}
+html#sgv-public body .hymn-section :is(h2,h3,.eyebrow,p){color:#f4f1e6}
+html#sgv-public body .hymn-section .eyebrow{color:#f0dc9f}
+html#sgv-public body .hymn-section{border-block:0}
+html#sgv-public body .hymn-section :is(h2,h3){color:#fbf6e9}
+html#sgv-public body .hymn-section .hymn-introduction>p:not(.eyebrow){color:#d9e6e4}
+html#sgv-public body .hymn-section .hymn-words h3{color:#f0dc9f}
+html#sgv-public body .hymn-section :is(.hymn-lyrics,.hymn-pending){color:#fbf6e9}
+html#sgv-public body .hymn-section audio{accent-color:#f0dc9f}
+html#sgv-public body .hymn-words{border-left-color:#f0dc9f80}
+
+/* ---------- Highlights: cards cycle through four colours ---------- */
+html#sgv-public body .atelier-highlight{--tone:var(--tone-mint);--ink-tone:var(--ink-mint);background:var(--tone);color:var(--ink-tone);border-top:4px solid var(--ink-tone);border-radius:8px}
+html#sgv-public body .atelier-highlight:nth-child(4n+2){--tone:var(--tone-sand);--ink-tone:var(--ink-sand)}
+html#sgv-public body .atelier-highlight:nth-child(4n+3){--tone:var(--tone-clay);--ink-tone:var(--ink-clay)}
+html#sgv-public body .atelier-highlight:nth-child(4n+4){--tone:var(--tone-teal);--ink-tone:var(--ink-teal)}
+html#sgv-public body .atelier-highlight :is(h3,p,.text-link){color:var(--ink-tone)}
+
+/* ---------- News and notices: one white card, one sand card ---------- */
+html#sgv-public body .news-panel{background:#fff;border:0;border-top:4px solid var(--ink-mint);border-radius:8px}
+html#sgv-public body .news-panel:nth-child(2){background:var(--tone-sand);border-top-color:var(--ink-sand)}
+html#sgv-public body .news-panel:nth-child(2) .date-block{color:var(--ink-sand)}
+html#sgv-public body .news-panel .date-block{color:var(--ink-mint)}
+html#sgv-public body .news-panel:nth-child(2) :is(.panel-heading,.news-line){border-color:#6b4e0e33}
+html#sgv-public body .news-panel:nth-child(2) :is(small,.panel-heading span){color:#5b4310}
+html#sgv-public body .news-grid{gap:clamp(20px,3vw,40px)}
+
+/* ---------- Event cards: each card has its own colour ---------- */
+html#sgv-public body .event-card{--tone:#ffffff;--ink-tone:var(--ink-mint);background:var(--tone);border:0;border-top:4px solid var(--ink-tone);border-radius:8px}
+html#sgv-public body .event-card .event-card__body{background:var(--tone-mint)}
+html#sgv-public body .event-card:nth-child(4n+2){--ink-tone:var(--ink-sand)}
+html#sgv-public body .event-card:nth-child(4n+2) .event-card__body{background:var(--tone-sand)}
+html#sgv-public body .event-card:nth-child(4n+3){--ink-tone:var(--ink-clay)}
+html#sgv-public body .event-card:nth-child(4n+3) .event-card__body{background:var(--tone-clay)}
+html#sgv-public body .event-card:nth-child(4n+4){--ink-tone:var(--ink-teal)}
+html#sgv-public body .event-card:nth-child(4n+4) .event-card__body{background:var(--tone-teal)}
+html#sgv-public body .event-card :is(.eyebrow,h3,h3 a,p,.text-link){color:var(--ink-tone)}
+
+/* ---------- Gallery and contact banner ---------- */
+html#sgv-public body .atelier-gallery .school-photo-privacy{background:var(--tone-teal)}
+html#sgv-public body .atelier-contact-cta :is(h2,p,.eyebrow){color:#20382f}
+html#sgv-public body .atelier-contact-cta .button{background:#174b35;color:#fbf6e9;border-color:#174b35}
+html#sgv-public body .atelier-contact-cta .button:hover{background:#0f3324;border-color:#0f3324}
+
+@media(prefers-reduced-motion:reduce){html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){transition:none}}

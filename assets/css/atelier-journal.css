@@ -1,0 +1,824 @@
+/* Atelier Journal. A single presentation layer; school data and editing remain independent. */
+@font-face{font-family:'Newsreader';src:url('../fonts/newsreader-400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+:root{--paper:#fbfaf6;--white:#ffffff;--ink:#252825;--forest:#165f50;--deep:#252a26;--moss:#5e625d;--muted:#5c615a;--sage:#f1f1ec;--gold:#165f50;--line:#dedfd8;--serif:'Newsreader',Georgia,serif;--ease:cubic-bezier(.22,1,.36,1);--accent:#165f50;--field:#f2f2ed;--control-radius:4px;--section-space:96px}
+html#sgv-public{scroll-padding-top:32px;scroll-behavior:smooth}
+html#sgv-public body{background:var(--paper);color:var(--ink);font:400 16px/1.75 Manrope,sans-serif}
+html#sgv-public body *{box-sizing:border-box}
+html#sgv-public body :is(h1,h2,h3,h4,p){text-wrap:pretty}
+html#sgv-public body :is(h1,h2,h3,h4){font-family:var(--serif);font-weight:400;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+html#sgv-public body h1{font-size:clamp(48px,5.5vw,80px);line-height:1.04}
+html#sgv-public body h2{font-size:clamp(36px,4vw,56px);line-height:1.12}
+html#sgv-public body h3{font-size:30px;line-height:1.2}
+html#sgv-public body p{margin:0 0 24px}
+html#sgv-public body :is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+html#sgv-public body :is(a,button){transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+html#sgv-public body button{font-family:Manrope,sans-serif;cursor:pointer}
+html#sgv-public body a{color:inherit}
+html#sgv-public body a:hover{color:var(--accent)}
+html#sgv-public body .shell{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+html#sgv-public body :is(.section,.values-section){padding-block:var(--section-space)}
+html#sgv-public body .section-top{margin-bottom:40px;gap:32px}
+html#sgv-public body .eyebrow{font:500 14px/20px Manrope,sans-serif;text-transform:none;letter-spacing:0;color:var(--accent);margin-bottom:24px}
+html#sgv-public body .lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:52ch}
+html#sgv-public body .muted{color:var(--muted)}
+html#sgv-public body .utility-bar{background:var(--ink);color:var(--paper);font-size:12px;padding:8px 0}
+html#sgv-public body .utility-bar__inner{min-height:20px;display:flex;justify-content:space-between}
+html#sgv-public body .site-header{position:relative;top:auto;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:none}
+html#sgv-public body .header-row{min-height:112px;gap:32px}
+html#sgv-public body .brand{gap:16px;flex:0 1 380px;min-width:0}
+html#sgv-public body .brand__mark{width:64px;height:72px;border:0;background:none;box-shadow:none;padding:0;flex:none}
+html#sgv-public body .brand__mark img{width:100%;height:100%;object-fit:contain}
+html#sgv-public body .brand__copy{min-width:0}
+html#sgv-public body .brand__copy strong{font:500 14px/1.6 Manrope,sans-serif;max-width:32ch;display:block}
+html#sgv-public body .brand__copy small{font-size:12px;line-height:1.8;color:var(--muted);display:block;margin-top:4px}
+html#sgv-public body .site-nav{gap:20px;flex-wrap:wrap;justify-content:flex-end}
+html#sgv-public body .site-nav a{font:500 12px/20px Manrope,sans-serif;padding:12px 0;letter-spacing:0;text-transform:none;white-space:normal}
+html#sgv-public body .atelier-nav-list{display:flex;list-style:none;margin:0;padding:0;gap:20px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+html#sgv-public body .site-nav :is(.current-menu-item>a,a[aria-current=page]){color:var(--accent);text-decoration:underline;text-underline-offset:8px}
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child){padding:12px 16px;border:1px solid var(--ink);border-radius:var(--control-radius);background:transparent;color:var(--ink)}
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):hover{background:var(--ink);color:var(--paper)}
+html#sgv-public body .menu-item-has-children{position:relative}
+html#sgv-public body .sub-menu{display:none;list-style:none;position:absolute;top:100%;right:0;min-width:224px;background:var(--white);padding:16px;border:1px solid var(--line);z-index:10}
+html#sgv-public body .sub-menu a{display:block;padding:12px}
+html#sgv-public body .menu-item-has-children:is(:hover,:focus-within)>.sub-menu{display:block}
+html#sgv-public body .menu-toggle{display:none}
+html#sgv-public body .school-announcement{background:var(--field);padding-block:12px;font-size:14px}
+html#sgv-public body .school-announcement .shell{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+html#sgv-public body .school-announcement span{color:var(--accent);font-weight:500}
+/* The home opening: a school prospectus, with copy and photograph on facing pages. */
+html#sgv-public body .journal-hero{background:var(--paper);padding:64px 0 80px;overflow:visible}
+html#sgv-public body .journal-hero__layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;position:relative;align-items:center}
+html#sgv-public body .journal-hero .hero-intro{grid-column:1;grid-row:1;position:static;padding:24px 0;background:none;color:var(--ink);width:auto;max-width:none}
+html#sgv-public body .journal-hero .hero-intro__panel{padding:0;background:none;box-shadow:none;border:0;max-width:none}
+html#sgv-public body .journal-hero .hero-overline{font-size:14px;line-height:20px;color:var(--accent);margin:0 0 24px;text-transform:none;letter-spacing:0}
+html#sgv-public body .journal-school-name{font:500 14px/24px Manrope,sans-serif;max-width:40ch;margin-bottom:16px}
+html#sgv-public body .journal-hero h1{font-size:clamp(48px,5.8vw,84px);line-height:1.02;max-width:none;color:var(--ink);margin:0 0 24px}
+html#sgv-public body .journal-hero .hero-tamil{font-size:16px;color:var(--muted);margin:0 0 16px;max-width:42ch}
+html#sgv-public body .journal-hero .hero-lede{font-size:16px;line-height:1.8;color:var(--muted);max-width:40ch;margin:0 0 32px}
+html#sgv-public body .journal-hero .hero-gallery{grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:4/5;min-height:0;position:relative;background:var(--field);margin:0;overflow:hidden}
+html#sgv-public body .journal-hero .hero-gallery__frame{height:100%;width:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;position:relative;overflow:hidden}
+html#sgv-public body .journal-hero .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease);visibility:hidden}
+html#sgv-public body .journal-hero .hero-slide.is-active{opacity:1;visibility:visible}
+html#sgv-public body .journal-hero .hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;background:var(--field)}
+html#sgv-public body .journal-hero .hero-emblem{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px;background:var(--field)}
+html#sgv-public body .journal-hero .hero-emblem img{width:180px;height:200px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:32px}
+html#sgv-public body .journal-hero .hero-emblem p{font-size:14px;margin:0 0 16px;color:var(--muted)}
+html#sgv-public body .journal-hero .hero-emblem span{font:400 36px/1.2 var(--serif);color:var(--ink)}
+html#sgv-public body .hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+html#sgv-public body .hero-actions a{min-height:48px;display:inline-flex;align-items:center;font:500 14px/20px Manrope,sans-serif;white-space:normal}
+html#sgv-public body .hero-actions .hero-primary{background:var(--ink);color:var(--paper);padding:16px 24px;border-radius:var(--control-radius);border:1px solid var(--ink)}
+html#sgv-public body .hero-actions .hero-primary:hover{background:var(--deep)}
+html#sgv-public body .hero-actions .hero-secondary{padding:12px 0;background:none;border:0;border-radius:0;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+html#sgv-public body .journal-hero .hero-controls{grid-row:2;grid-column:2;display:flex;position:static;justify-self:end;align-items:center;gap:8px;padding:16px 0 0;color:var(--ink);background:none}
+html#sgv-public body .journal-hero .hero-controls button{height:44px;min-width:44px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font-size:12px;display:grid;place-items:center}
+html#sgv-public body .hero-controls svg{height:18px;width:18px}
+html#sgv-public body .slide-counter{font-size:12px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+/* Interior pages have a reading desk, never a repeated photo banner. */
+html#sgv-public body .page-heading.school-banner{background:var(--paper);padding:0;border:0;position:relative;overflow:visible}
+html#sgv-public body .page-heading.school-banner>.shell{display:block;padding-block:40px 64px}
+html#sgv-public body .school-banner__breadcrumbs{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:48px}
+html#sgv-public body .school-banner__breadcrumbs a{text-decoration:underline;text-underline-offset:4px}
+html#sgv-public body .school-banner__copy{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:0 80px;align-items:end}
+html#sgv-public body .school-banner__copy>:is(nav,.eyebrow){grid-column:1/-1}
+html#sgv-public body .school-banner__copy>.eyebrow{margin-bottom:16px}
+html#sgv-public body .school-banner__copy h1{margin:0;max-width:17ch}
+html#sgv-public body .school-banner__copy>p:not(.eyebrow){margin:0 0 4px;max-width:38ch;font-size:18px;line-height:1.8;color:var(--muted)}
+html#sgv-public body .school-banner__sections{background:var(--field);padding:0}
+html#sgv-public body .school-banner__sections>.shell{display:flex;flex-wrap:wrap;gap:8px 40px;padding-block:16px}
+html#sgv-public body .school-banner__sections a{display:flex;align-items:center;gap:16px;min-height:44px;font-size:14px;line-height:20px;text-decoration:none}
+html#sgv-public body .school-banner__section-arrow::after{content:'↓';font-size:18px;color:var(--accent)}
+/* Learning, figures and values carry different rhythms. */
+html#sgv-public body .intro-strip{background:var(--field);border:0}
+html#sgv-public body .intro-strip__inner{padding-block:32px;gap:32px}
+html#sgv-public body .intro-strip__number{font:500 14px/20px Manrope,sans-serif;color:var(--accent);letter-spacing:0}
+html#sgv-public body .intro-strip p{font:400 30px/1.25 var(--serif);margin:0}
+html#sgv-public body .intro-strip p strong{font-weight:400}
+html#sgv-public body .welcome{gap:80px;align-items:center}
+html#sgv-public body .welcome-photo{aspect-ratio:5/4;width:100%;max-width:none;max-height:none;background:var(--field);padding:0;border:0;box-shadow:none;border-radius:0}
+html#sgv-public body .welcome-photo img{width:100%;height:100%;object-fit:cover}
+html#sgv-public body :is(.text-link,.strip-link){display:inline-flex;align-items:center;min-height:44px;font:500 14px/20px Manrope,sans-serif;text-decoration:underline;text-underline-offset:6px;padding-block:8px;letter-spacing:0}
+html#sgv-public body .stats-feature{background:var(--ink);color:var(--paper);padding:64px;max-width:1280px}
+html#sgv-public body .stats-feature :is(h2,h3){color:var(--paper)}
+html#sgv-public body .stats-feature :is(.lead,.muted,.eyebrow,.atelier-student-kicker,.atelier-student-asof){color:#d8dcd7}
+html#sgv-public body .atelier-student-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:40px 0 24px}
+html#sgv-public body .atelier-student-group{padding:24px;background:var(--white);border:1px solid var(--line);border-radius:4px;min-width:0;color:var(--ink)}
+html#sgv-public body .stats-feature .atelier-student-group{background:#f6f6f1;color:var(--paper);border:0}
+html#sgv-public body .atelier-student-group h3{font-size:30px;margin:0 0 24px}
+html#sgv-public body .atelier-student-kicker{font-size:12px;line-height:20px;margin-bottom:8px;color:var(--muted)}
+html#sgv-public body .atelier-student-numbers{margin:0;display:flex;flex-direction:column;gap:16px}
+html#sgv-public body .atelier-student-numbers>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+html#sgv-public body .atelier-student-numbers dt{font-size:14px;line-height:20px}
+html#sgv-public body .atelier-student-numbers dd{margin:0;font-size:20px;line-height:28px;font-variant-numeric:tabular-nums}
+html#sgv-public body .atelier-student-numbers>div:last-child{border-top:1px solid #c5d6bd55;padding-top:16px}
+html#sgv-public body .atelier-student-numbers>div:last-child dd{font-size:30px;line-height:36px}
+html#sgv-public body .atelier-student-asof{font-size:12px;color:var(--muted)}
+html#sgv-public body .values-section{background:transparent}
+html#sgv-public body :is(.values-grid,.home-values-v86__grid){display:grid;grid-template-columns:1fr 1fr;gap:24px}
+html#sgv-public body .value-card{padding:40px;background:var(--field);color:var(--ink);min-height:0;border:0;box-shadow:none;border-radius:4px}
+html#sgv-public body .value-card h3{margin-bottom:24px}
+html#sgv-public body .value-card p{font-size:18px;line-height:1.8;max-width:44ch;color:var(--ink)}
+html#sgv-public body .value-card a{font-size:14px;text-decoration:underline;text-underline-offset:6px;display:inline-flex;min-height:44px;align-items:center}
+html#sgv-public body .value-card--accent{background:#f3f4ef}
+html#sgv-public body .home-values-v86__motto{grid-column:1/-1;display:flex;justify-content:space-between;gap:32px;align-items:center;background:none;padding:40px 0 0}
+html#sgv-public body .home-values-v86__motto h3{font:500 14px/20px Manrope,sans-serif;color:var(--accent)}
+html#sgv-public body .home-values-v86__motto p{font:400 clamp(30px,4vw,48px)/1.2 var(--serif);max-width:22ch}
+html#sgv-public body :is(.value-icon,.about-value-card__number,.quote-mark){display:none}
+html#sgv-public body .principal-section{padding-top:0}
+html#sgv-public body .principal-layout{grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+html#sgv-public body .principal-copy blockquote{font:400 24px/1.6 var(--serif);margin:24px 0;color:var(--ink)}
+html#sgv-public body .principal-copy>:is(strong,span){display:block;font-size:14px}
+html#sgv-public body :is(.principal-photo,.founder-photo){width:100%;max-width:none;aspect-ratio:4/3;border:0;border-radius:0;padding:0;box-shadow:none;background:var(--field)}
+html#sgv-public body :is(.principal-photo,.founder-photo) img{width:100%;height:100%;object-fit:contain}
+html#sgv-public body .news-section{background:var(--field)}
+html#sgv-public body .news-grid{gap:64px}
+html#sgv-public body .news-panel{padding:0;background:none;border:0}
+html#sgv-public body .panel-heading{padding-bottom:24px;border-bottom:1px solid var(--line)}
+html#sgv-public body .panel-heading span{font-size:12px;color:var(--muted)}
+html#sgv-public body .news-line{padding:24px 0;gap:24px;border-color:var(--line)}
+html#sgv-public body .news-line strong{font:400 24px/1.35 var(--serif);display:block;margin-bottom:8px}
+html#sgv-public body .news-line small{font-size:14px;line-height:1.7;color:var(--muted)}
+html#sgv-public body .date-block{font:500 14px/24px Manrope,sans-serif;background:none;padding:0;color:var(--accent);min-width:64px;font-variant-numeric:tabular-nums}
+html#sgv-public body .event-grid{gap:32px}
+html#sgv-public body :is(.event-card,.staff-card){background:var(--white);border:1px solid var(--line);box-shadow:none;border-radius:4px;overflow:hidden;min-width:0}
+html#sgv-public body :is(.event-card__body,.staff-card__body){padding:24px}
+html#sgv-public body :is(.event-card,.staff-card) h3{font-size:24px;line-height:1.35}
+html#sgv-public body :is(.event-card,.staff-card) p{font-size:14px;color:var(--muted)}
+html#sgv-public body .hymn-section{padding-block:80px;background:var(--ink);color:var(--paper)}
+html#sgv-public body .hymn-section :is(h2,h3,.eyebrow,p){color:var(--paper)}
+html#sgv-public body .hymn-words{background:transparent;border-left:1px solid #ffffff40;padding-left:48px}
+html#sgv-public body .hymn-section audio{width:100%;max-width:480px;margin-top:24px}
+/* Page families. */
+html#sgv-public body .founder-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px;align-items:center}
+html#sgv-public body .founder-photo{aspect-ratio:4/5}
+html#sgv-public body .founder-copy{padding:0;background:none}
+html#sgv-public body .founder-role{font-size:14px;font-weight:500;color:var(--accent)}
+html#sgv-public body .principal-editorial-v85__layout{display:grid;grid-template-columns:1fr 1.3fr;gap:80px}
+html#sgv-public body .principal-editorial-v85__portrait{margin:0 0 24px;background:var(--field)}
+html#sgv-public body .principal-editorial-v85__portrait img{display:block;width:100%;height:auto}
+html#sgv-public body .principal-editorial-v85__identity :is(strong,span){display:block;font-size:14px}
+html#sgv-public body .principal-editorial-v85__article h2{margin-bottom:32px}
+html#sgv-public body .principal-editorial-v85__period{display:none}
+html#sgv-public body .sgv-bi-btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--white);border-radius:4px;color:var(--ink);font-size:14px}
+html#sgv-public body .sgv-bi-btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+html#sgv-public body .sgv-bi-switch{display:flex;gap:8px;margin-bottom:24px}
+html#sgv-public body [hidden]{display:none!important}
+html#sgv-public body [lang=ta]{letter-spacing:normal;line-height:1.95;word-break:normal}
+html#sgv-public body .school-profile-introduction{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+html#sgv-public body .school-profile-portrait{background:var(--field);aspect-ratio:4/5}
+html#sgv-public body .school-profile-portrait img{width:100%;height:100%;object-fit:contain}
+html#sgv-public body .school-information-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:0}
+html#sgv-public body .school-information-grid>div{padding:24px 0;border-bottom:1px solid var(--line)}
+html#sgv-public body .school-information-grid dt{font-size:12px;color:var(--muted);margin-bottom:8px}
+html#sgv-public body .school-information-grid dd{font-size:18px;margin:0;line-height:1.6}
+html#sgv-public body .profile-student-section{background:var(--field)}
+html#sgv-public body .annual-figures{background:var(--white);padding:32px;margin-top:24px;border:1px solid var(--line);border-radius:4px}
+html#sgv-public body .profile-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-block:32px 0}
+html#sgv-public body .profile-facts>div{display:flex;flex-direction:column;padding:0;background:none}
+html#sgv-public body .profile-facts strong{font:400 48px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+html#sgv-public body .profile-facts span{font-size:14px;color:var(--muted)}
+html#sgv-public body .teacher-year-entry{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center;margin-bottom:64px}
+html#sgv-public body .teacher-year-photo img{width:100%;height:auto;display:block}
+html#sgv-public body .teacher-year-copy>.eyebrow{font:400 48px/1.2 var(--serif);display:block;margin-bottom:16px}
+html#sgv-public body .staff-grid{gap:24px}
+html#sgv-public body .staff-position{font-weight:500;color:var(--accent)}
+html#sgv-public body .atelier-events-gallery{background:var(--field)}
+html#sgv-public body .atelier-event-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+html#sgv-public body .atelier-event-tile{display:block;min-width:0}
+html#sgv-public body .atelier-event-tile:first-child{grid-column:span 2;grid-row:span 2}
+html#sgv-public body .atelier-event-image{display:block;aspect-ratio:4/3;background:var(--line);overflow:hidden;margin-bottom:16px}
+html#sgv-public body .atelier-event-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+html#sgv-public body .atelier-event-tile:hover img{transform:scale(1.025)}
+html#sgv-public body .atelier-event-tile strong{display:block;font:400 24px/1.35 var(--serif);margin-bottom:8px}
+html#sgv-public body .atelier-event-tile small{font-size:12px;color:var(--muted)}
+html#sgv-public body .contact-layout{grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
+html#sgv-public body .contact-detail{margin:24px 0;padding-bottom:24px;border-bottom:1px solid var(--line)}
+html#sgv-public body .contact-detail small{font:500 12px/20px Manrope,sans-serif;letter-spacing:0;text-transform:none;color:var(--accent)}
+html#sgv-public body .contact-detail p{margin:8px 0 0}
+html#sgv-public body .contact-detail a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px}
+html#sgv-public body .contact-form-panel{padding:40px;background:var(--white);border:1px solid var(--line);border-radius:4px}
+html#sgv-public body .contact-form-panel h2{font-size:36px;margin-bottom:32px}
+html#sgv-public body .contact-form-panel form{gap:24px}
+html#sgv-public body .contact-form-panel label{font-size:14px;font-weight:500}
+html#sgv-public body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=submit]),select,textarea){font:400 16px/24px Manrope,sans-serif;color:var(--ink);background:var(--white);border:1px solid #9ca6aa;border-radius:4px;padding:12px 16px;max-width:100%}
+html#sgv-public body textarea{min-height:160px;resize:vertical}
+html#sgv-public body :is(input,select,textarea):focus{border-color:var(--ink)}
+html#sgv-public body :is(.button,.contact-form-panel button,.locked-panel button,input[type=submit]){display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;min-height:48px;background:var(--ink);color:var(--paper);font:500 14px/24px Manrope,sans-serif;border:1px solid var(--ink);border-radius:4px;box-shadow:none}
+html#sgv-public body :is(.button,.contact-form-panel button,.locked-panel button):hover{background:var(--deep);color:var(--paper)}
+html#sgv-public body button:active{transform:translateY(1px)}
+html#sgv-public body .form-hint{font-size:12px;color:var(--muted)}
+html#sgv-public body :is(.empty-state,.event-empty,.form-notice){padding:24px;background:var(--sage);border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:14px;line-height:1.8}
+html#sgv-public body .event-empty{grid-column:1/-1}
+html#sgv-public body .photo-placeholder{width:100%;height:100%;min-height:240px;background:var(--field);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px;text-align:center;border:0;color:var(--ink)}
+html#sgv-public body .photo-placeholder span{font:400 24px/1.35 var(--serif)}
+html#sgv-public body .photo-placeholder small{font-size:12px;color:var(--muted)}
+html#sgv-public body .locked-panel{padding:64px;background:var(--white);border-radius:4px}
+html#sgv-public body .locked-panel h2{margin-bottom:24px}
+html#sgv-public body .locked-panel form{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+html#sgv-public body .quality-card{padding:32px;background:var(--white);border:1px solid var(--line);border-radius:4px}
+html#sgv-public body .document-open{border-radius:4px;min-height:56px;padding:16px;background:var(--paper);line-height:1.6}
+html#sgv-public body .document-open:hover{background:var(--field)}
+html#sgv-public body .prose-page{max-width:800px}
+html#sgv-public body .prose-page :is(p,li){font-size:18px;line-height:1.85}
+html#sgv-public body .prose-page :is(h2,h3){margin-top:40px}
+html#sgv-public body .wp-block-table{overflow:auto}
+html#sgv-public body table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+html#sgv-public body :is(th,td){padding:16px;text-align:start;border-bottom:1px solid var(--line)}
+html#sgv-public body th{background:var(--field);font-weight:500}
+html#sgv-public body .atelier-quick-links__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+html#sgv-public body .atelier-quick-link{padding:24px;background:var(--field);display:flex;flex-direction:column;justify-content:space-between;min-height:160px;border-radius:4px}
+html#sgv-public body .atelier-quick-link__title{font:400 24px/1.3 var(--serif)}
+html#sgv-public body .atelier-quick-link__footer{display:flex;justify-content:space-between;gap:16px;font-size:12px}
+html#sgv-public body .atelier-quick-link__mark::after{content:'↗';font-size:20px}
+html#sgv-public body :is(.atelier-highlights__grid,.atelier-principals__grid,.atelier-achievements__grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+html#sgv-public body :is(.atelier-highlight,.atelier-achievement){padding:32px;background:var(--field)}
+html#sgv-public body .atelier-leader img{width:100%;height:320px;object-fit:contain}
+html#sgv-public body .site-footer{padding:0;background:var(--deep);color:var(--paper)}
+html#sgv-public body .footer-main{padding-block:80px;grid-template-columns:1.6fr .7fr 1fr;gap:80px}
+html#sgv-public body .footer-school{font:400 36px/1.25 var(--serif);max-width:24ch;margin-bottom:24px}
+html#sgv-public body .site-footer h3{font:500 14px/24px Manrope,sans-serif;color:#d8dcd7;margin-bottom:24px}
+html#sgv-public body .site-footer p{font-size:14px;line-height:1.8;color:#d8dcd7;max-width:46ch}
+html#sgv-public body .footer-main a{font-size:14px;min-height:40px;display:block}
+html#sgv-public body .site-footer a:hover{color:#d3dfbd}
+html#sgv-public body .footer-bottom{padding-block:24px;font-size:12px;border-top:1px solid #ffffff30;color:#d8dcd7}
+html#sgv-public body .site-footer a:focus-visible{outline-color:#d3dfbd}
+html#sgv-public body .reveal{opacity:1;transform:none}
+@media(max-width:1100px){
+ html#sgv-public body .shell{width:calc(100% - 64px)}
+ html#sgv-public body .header-row{min-height:96px}
+ html#sgv-public body .menu-toggle{display:flex;border:1px solid var(--line);border-radius:4px;background:transparent;flex-direction:column;justify-content:center;align-items:center;width:48px;height:48px;gap:5px;margin-left:auto;flex:none}
+ html#sgv-public body .menu-toggle span{background:var(--ink);width:20px;height:2px;display:block}
+ html#sgv-public body .site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:24px 32px 40px;max-height:75dvh;min-height:0;overflow-y:auto;border-bottom:1px solid var(--line);box-shadow:none;align-items:stretch}
+ html#sgv-public body .site-nav.is-open{display:flex}
+ html#sgv-public body :is(.site-nav,.atelier-nav-list){flex-direction:column;gap:4px;align-items:stretch}
+ html#sgv-public body .site-nav a{display:block;font-size:16px;padding:12px 16px;min-height:48px;border:0}
+ html#sgv-public body .site-nav .sub-menu{display:block;position:static;box-shadow:none;border:0;background:transparent;padding:0 0 0 16px}
+ html#sgv-public body .site-nav .sub-menu a{font-size:14px;color:var(--muted)}
+ html#sgv-public body .journal-hero__layout{gap:0 40px}
+ html#sgv-public body .journal-hero h1{font-size:60px}
+ html#sgv-public body .school-banner__copy{gap:0 40px}
+ html#sgv-public body .stats-feature{padding:48px}
+ html#sgv-public body :is(.welcome,.principal-layout,.founder-grid,.contact-layout){gap:48px}
+ html#sgv-public body .footer-main{gap:40px}
+}
+@media(max-width:800px){
+ :root{--section-space:64px}
+ html#sgv-public body .journal-hero{padding-block:40px 48px}
+ html#sgv-public body .journal-hero__layout{grid-template-columns:1fr;gap:32px}
+ html#sgv-public body .journal-hero .hero-intro{grid-row:1;grid-column:1;padding:0}
+ html#sgv-public body .journal-hero h1{font-size:clamp(48px,8vw,72px);max-width:18ch}
+ html#sgv-public body .journal-hero .hero-gallery{grid-column:1;grid-row:2;aspect-ratio:4/3}
+ html#sgv-public body .journal-hero .hero-controls{grid-column:1;grid-row:3;padding:0;margin-top:-16px}
+ html#sgv-public body .school-banner__copy{display:block}
+ html#sgv-public body .school-banner__copy h1{margin-bottom:24px;font-size:60px}
+ html#sgv-public body .school-banner__copy>p:not(.eyebrow){max-width:52ch;font-size:16px}
+ html#sgv-public body .school-banner__breadcrumbs{margin-bottom:32px}
+ html#sgv-public body .page-heading.school-banner>.shell{padding-block:24px 40px}
+ html#sgv-public body :is(.welcome,.principal-layout,.founder-grid,.school-profile-introduction,.principal-editorial-v85__layout,.contact-layout){grid-template-columns:1fr;gap:40px}
+ html#sgv-public body .atelier-student-overview{grid-template-columns:1fr}
+ html#sgv-public body .atelier-student-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ html#sgv-public body .atelier-student-numbers>div{flex-direction:column;gap:8px}
+ html#sgv-public body .atelier-student-numbers>div:last-child{border:0;padding:0}
+ html#sgv-public body .atelier-student-numbers dd{font-size:24px}
+ html#sgv-public body .atelier-student-numbers>div:last-child dd{font-size:24px;line-height:28px}
+ html#sgv-public body .founder-photo{max-width:480px}
+ html#sgv-public body .school-profile-portrait{aspect-ratio:4/3}
+ html#sgv-public body .teacher-year-entry{grid-template-columns:1fr;gap:24px}
+ html#sgv-public body .atelier-event-mosaic{grid-template-columns:1fr 1fr}
+ html#sgv-public body .atelier-event-tile:first-child{grid-column:1/-1;grid-row:auto}
+ html#sgv-public body .atelier-quick-links__grid{grid-template-columns:1fr 1fr}
+ html#sgv-public body :is(.atelier-highlights__grid,.atelier-principals__grid,.atelier-achievements__grid){grid-template-columns:1fr 1fr}
+ html#sgv-public body .news-grid{gap:40px}
+ html#sgv-public body .home-values-v86__motto{align-items:flex-start;flex-direction:column}
+ html#sgv-public body .footer-main{grid-template-columns:1fr 1fr}
+ html#sgv-public body .footer-main>div:first-child{grid-column:1/-1}
+ html#sgv-public body .footer-main>div:last-child{grid-column:auto}
+}
+@media(max-width:540px){
+ html#sgv-public body .shell{width:calc(100% - 40px)}
+ html#sgv-public body .header-row{min-height:96px;gap:16px}
+ html#sgv-public body .brand{gap:12px;flex:1}
+ html#sgv-public body .brand__mark{width:40px;height:48px}
+ html#sgv-public body .brand__copy strong{font-size:12px;line-height:1.5}
+ html#sgv-public body .brand__copy small{font-size:10px;line-height:1.7}
+ html#sgv-public body .site-nav{padding-inline:20px}
+ html#sgv-public body .utility-bar__inner span:last-child{display:none}
+ html#sgv-public body .journal-hero h1{font-size:48px}
+ html#sgv-public body .journal-school-name{font-size:12px;line-height:20px}
+ html#sgv-public body .journal-hero .hero-overline{font-size:12px;margin-bottom:16px}
+ html#sgv-public body .journal-hero .hero-tamil{font-size:14px}
+ html#sgv-public body .hero-actions{gap:16px}
+ html#sgv-public body .hero-actions .hero-primary{padding:12px 16px}
+ html#sgv-public body .hero-actions a{font-size:12px}
+ html#sgv-public body .journal-hero .hero-emblem img{width:96px;height:112px;margin-bottom:16px}
+ html#sgv-public body .journal-hero .hero-emblem span{font-size:24px}
+ html#sgv-public body .journal-hero .hero-emblem p{font-size:12px;margin-bottom:8px}
+ html#sgv-public body .journal-hero .hero-emblem{padding:24px}
+ html#sgv-public body .school-banner__copy h1{font-size:48px}
+ html#sgv-public body .school-banner__sections>.shell{gap:0 24px}
+ html#sgv-public body .school-banner__sections a{font-size:12px;gap:12px}
+ html#sgv-public body .school-banner__breadcrumbs{gap:8px;flex-wrap:wrap}
+ html#sgv-public body .intro-strip__inner{flex-direction:column;align-items:flex-start;gap:16px}
+ html#sgv-public body .intro-strip p{font-size:30px}
+ html#sgv-public body .stats-feature{padding:32px 24px}
+ html#sgv-public body .atelier-student-group{padding:24px 16px}
+ html#sgv-public body .atelier-student-numbers dt{font-size:12px}
+ html#sgv-public body .atelier-student-numbers dd{font-size:18px}
+ html#sgv-public body .atelier-student-numbers>div:last-child dd{font-size:18px;line-height:28px}
+ html#sgv-public body :is(.values-grid,.home-values-v86__grid,.about-values,.event-grid,.news-grid,.hymn-grid,.quality-grid,.atelier-event-mosaic){grid-template-columns:1fr}
+ html#sgv-public body .value-card{padding:32px}
+ html#sgv-public body .home-values-v86__motto{padding:32px 0 0}
+ html#sgv-public body .hymn-words{padding:32px 0 0;border-left:0;border-top:1px solid #ffffff40}
+ html#sgv-public body .staff-grid{grid-template-columns:1fr 1fr;gap:16px}
+ html#sgv-public body .staff-card__body{padding:16px}
+ html#sgv-public body .staff-card h3{font-size:20px}
+ html#sgv-public body .contact-form-panel{padding:24px}
+ html#sgv-public body .locked-panel{padding:32px 24px}
+ html#sgv-public body .profile-facts strong{font-size:36px}
+ html#sgv-public body .annual-figures{padding:24px}
+ html#sgv-public body .atelier-quick-links__grid{gap:16px}
+ html#sgv-public body .atelier-quick-link{padding:20px;min-height:176px}
+ html#sgv-public body :is(.atelier-highlights__grid,.atelier-principals__grid,.atelier-achievements__grid){grid-template-columns:1fr}
+ html#sgv-public body .footer-main{padding-block:64px;gap:40px 24px}
+ html#sgv-public body .footer-school{font-size:30px}
+ html#sgv-public body .footer-bottom{flex-direction:column;gap:16px}
+ html#sgv-public body .footer-bottom>div{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){html#sgv-public{scroll-behavior:auto}html#sgv-public body *,html#sgv-public body *::before,html#sgv-public body *::after{animation:none!important;transition:none!important}}
+/* Final content and functional component pass. */
+html#sgv-public body .journal-hero .hero-lede{font-family:Manrope,sans-serif}
+html#sgv-public body .journal-hero .hero-slide{display:block}
+html#sgv-public body .journal-hero .hero-slide img{display:block}
+html#sgv-public body .welcome h2{max-width:18ch}
+html#sgv-public body .stats-feature h2{max-width:24ch}
+html#sgv-public body .text-link{border-bottom:0}
+html#sgv-public body .site-nav a[aria-current=page]{border-bottom-color:transparent}
+html#sgv-public body .home-values-v86__motto{align-items:center;justify-content:space-between;text-align:left}
+html#sgv-public body .home-values-v86__motto-main{width:auto;margin:0}
+html#sgv-public body .home-values-v86__motto p{margin:0}
+html#sgv-public body .home-values-v86__motto>a{margin:0;align-self:center}
+html#sgv-public body .welcome-photo:has(.photo-placeholder){display:none}
+html#sgv-public body .welcome:has(.photo-placeholder){grid-template-columns:1fr 1fr}
+html#sgv-public body .welcome:has(.photo-placeholder)::after{content:'Learning with purpose. Growing with care.';font:400 clamp(36px,4vw,56px)/1.2 var(--serif);color:var(--accent);max-width:16ch;padding:32px 0}
+html#sgv-public body :is(.principal-photo,.founder-photo,.school-profile-portrait,.principal-editorial-v85__portrait-col):has(.photo-placeholder){display:none}
+html#sgv-public body :is(.principal-layout,.founder-grid,.principal-editorial-v85__layout,.school-profile-introduction):has(.photo-placeholder){grid-template-columns:1fr;max-width:960px}
+html#sgv-public body .principal-copy{max-width:820px}
+html#sgv-public body .details-section{background:var(--field)}
+html#sgv-public body .details-grid{gap:24px}
+html#sgv-public body .sgv-cc{position:fixed;bottom:24px;left:24px;z-index:80;width:min(520px,calc(100% - 48px));padding:24px;background:var(--white);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 40px #252a261a;display:flex;gap:24px;align-items:center}
+html#sgv-public body .sgv-cc p{font:400 12px/20px Manrope,sans-serif;margin:0}
+html#sgv-public body .sgv-cc a{text-decoration:underline}
+html#sgv-public body .sgv-cc-btns{display:flex;gap:8px;flex-wrap:wrap}
+html#sgv-public body .sgv-cc button{background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:4px;min-height:44px;padding:8px 16px;font-size:12px;white-space:nowrap}
+html#sgv-public body .sgv-cc .line{background:var(--white);color:var(--ink)}
+html#sgv-public body .atelier-quick-link__mark{font-size:0}
+html#sgv-public body .atelier-editorial-gallery{columns:2;column-gap:24px;margin-top:40px}
+html#sgv-public body .atelier-editorial-gallery figure{margin:0 0 24px;break-inside:avoid}
+html#sgv-public body .atelier-editorial-gallery img{width:100%;height:auto}
+html#sgv-public body .atelier-event-cover{display:block;margin-bottom:40px}
+html#sgv-public body .atelier-lightbox-dialog{border:0;background:var(--deep);color:var(--paper);padding:24px;width:calc(100vw - 48px);max-width:1440px;max-height:94dvh;border-radius:4px}
+html#sgv-public body .atelier-lightbox-dialog::backdrop{background:#12271feb}
+html#sgv-public body .atelier-lightbox-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+html#sgv-public body .atelier-lightbox-stage{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:16px;align-items:center;justify-items:center}
+html#sgv-public body .atelier-lightbox-stage img{max-height:76dvh;max-width:100%;object-fit:contain}
+html#sgv-public body .atelier-lightbox-dialog button{min-width:44px;min-height:44px;padding:8px 12px;border:1px solid #ffffff50;border-radius:4px;background:transparent;color:var(--paper)}
+html#sgv-public body .timeline-navigation{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+html#sgv-public body .timeline-actions{display:flex;align-items:center;gap:16px}
+html#sgv-public body .timeline-arrow{width:48px;height:48px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px}
+html#sgv-public body button:disabled{opacity:.4;cursor:not-allowed}
+html#sgv-public body .timeline-scroll{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;position:relative}
+html#sgv-public body .timeline{display:flex;gap:24px;align-items:stretch}
+html#sgv-public body .timeline-item{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+html#sgv-public body .timeline-card{padding:40px;background:var(--field);min-height:200px}
+html#sgv-public body .timeline-year{font:400 48px/1.2 var(--serif);color:var(--accent)}
+html#sgv-public body .timeline-card p{margin:24px 0 0}
+html#sgv-public body .timeline-origin{padding:32px;margin-bottom:32px;background:var(--ink);color:var(--paper)}
+html#sgv-public body .timeline-origin-year{font:400 48px/1.2 var(--serif);display:block}
+html#sgv-public body .timeline-origin-label{font-size:14px}
+html#sgv-public body .timeline-position{font-size:14px;font-variant-numeric:tabular-nums}
+html#sgv-public body .timeline-hint{font-size:12px;color:var(--muted);margin-top:16px}
+html#sgv-public body .atelier-leader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+html#sgv-public body .atelier-leader{background:var(--white);padding:24px;border:1px solid var(--line)}
+html#sgv-public body .atelier-leader-photo{margin-bottom:24px}
+html#sgv-public body .document-reader{background:var(--paper);border:1px solid var(--line)}
+html#sgv-public body .document-reader__header{background:var(--ink);padding:16px 24px}
+html#sgv-public body .book-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:16px;border-bottom:1px solid var(--line);background:var(--white)}
+html#sgv-public body .book-toolbar button{padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+html#sgv-public body .book-scroll{overflow:auto;flex:1;min-height:0;padding:24px;display:flex;align-items:flex-start;justify-content:center}
+html#sgv-public body .book-page{position:relative;max-width:100%}
+html#sgv-public body #book-canvas{max-width:100%;height:auto;display:block}
+html#sgv-public body .book-turn{position:absolute;inset:0;max-width:100%}
+html#sgv-public body #document-frame{width:100%;height:100%;min-height:60dvh;border:0}
+html#sgv-public body .book-status{padding:12px 24px;margin:0;font-size:14px}
+@media(max-width:800px){html#sgv-public body .welcome:has(.photo-placeholder){grid-template-columns:1fr}html#sgv-public body .welcome:has(.photo-placeholder)::after{max-width:20ch;padding:0}html#sgv-public body .home-values-v86__motto{align-items:flex-start}html#sgv-public body .home-values-v86__motto>a{align-self:flex-start}}
+@media(max-width:540px){html#sgv-public body .sgv-cc{left:16px;bottom:16px;width:calc(100% - 32px);padding:16px;gap:16px}html#sgv-public body .atelier-editorial-gallery{columns:1}html#sgv-public body .atelier-lightbox-dialog{width:100%;max-height:100dvh;padding:16px}html#sgv-public body .atelier-lightbox-stage{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}html#sgv-public body .book-scroll{padding:8px}}
+html#sgv-public body .atelier-quick-link__mark{display:inline-block;position:relative;flex:none;width:18px;height:18px}
+html#sgv-public body .atelier-quick-link__mark::after{content:'';position:absolute;width:8px;height:8px;right:2px;top:2px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+html#sgv-public body .atelier-quick-link__mark::before{content:'';position:absolute;width:14px;height:1.5px;right:1px;top:8px;background:currentColor;transform:rotate(-45deg)}
+html#sgv-public body .contact-detail small{text-transform:none}
+html#sgv-public body .hero-slide img{object-fit:contain}
+html#sgv-public body .journal-hero.hero--no-photo .hero-slide img{object-fit:cover}
+/* The existing section studio remains authoritative when an editor chooses an override. */
+html#sgv-public body .sgv-managed[style*="--sgv-section-color"] :is(h1,h2,h3,p,a,span,strong,small,blockquote){color:var(--sgv-section-color)!important}
+html#sgv-public body .sgv-managed[style*="--sgv-section-background"]{background:var(--sgv-section-background)!important}
+html#sgv-public body .sgv-width-standard{max-width:960px!important;width:calc(100% - 64px)!important;margin-inline:auto!important}
+html#sgv-public body .sgv-width-wide{max-width:1280px!important;width:calc(100% - 64px)!important;margin-inline:auto!important}
+html#sgv-public body .sgv-width-full{max-width:none!important;width:100%!important}
+html#sgv-public body .sgv-space-compact{padding-block:32px!important}
+html#sgv-public body .sgv-space-comfortable{padding-block:64px!important}
+html#sgv-public body .sgv-space-generous{padding-block:96px!important}
+html#sgv-public body .sgv-fit-cover img{object-fit:cover!important}
+html#sgv-public body .sgv-fit-contain img{object-fit:contain!important}
+html#sgv-public body .sgv-position-top img{object-position:top!important}
+html#sgv-public body .sgv-position-center img{object-position:center!important}
+html#sgv-public body .sgv-position-bottom img{object-position:bottom!important}
+html#sgv-public body .sgv-ratio-landscape{--sgv-photo-ratio:4/3}
+html#sgv-public body .sgv-ratio-wide{--sgv-photo-ratio:16/9}
+html#sgv-public body .sgv-ratio-square{--sgv-photo-ratio:1}
+html#sgv-public body .sgv-ratio-portrait{--sgv-photo-ratio:3/4}
+html#sgv-public body .sgv-ratio-entrance{--sgv-photo-ratio:2048/790}
+html#sgv-public body .sgv-ratio-welcome{--sgv-photo-ratio:4/5}
+html#sgv-public body .sgv-ratio-founder{--sgv-photo-ratio:2/3}
+html#sgv-public body .sgv-ratio-principal{--sgv-photo-ratio:2048/1285}
+html#sgv-public body [class*="sgv-ratio-"] :is(.hero-gallery,.welcome-photo,.principal-photo,.founder-photo,.event-card__image,.atelier-event-image,.teacher-year-photo){aspect-ratio:var(--sgv-photo-ratio)!important;height:auto!important;min-height:0!important;max-height:none!important}
+html#sgv-public body .sgv-type-quiet :is(h1,h2){font-size:36px!important}
+html#sgv-public body .sgv-type-classic :is(h1,h2){font-size:48px!important}
+html#sgv-public body .sgv-type-large :is(h1,h2){font-size:clamp(48px,6vw,80px)!important}
+html#sgv-public body .sgv-body-large p{font-size:20px!important}
+html#sgv-public body .sgv-body-standard p{font-size:16px!important}
+html#sgv-public body .sgv-corners-square :is(img,article,.hero-gallery){border-radius:0!important}
+html#sgv-public body .sgv-corners-soft :is(img,article,.hero-gallery){border-radius:8px!important}
+html#sgv-public body .sgv-corners-round :is(img,article,.hero-gallery){border-radius:24px!important}
+html#sgv-public body .sgv-custom-section{max-width:1280px;width:calc(100% - 64px);margin:0 auto;padding-block:64px}
+html#sgv-public body .sgv-custom-section img{max-width:100%;height:auto}
+html#sgv-public body .sgv-custom-section .wp-block-columns{gap:32px}
+.has-school-green-background-color{background-color:var(--school-green)}.has-school-green-color{color:var(--school-green)}
+.has-ink-color{color:var(--ink)}.has-paper-background-color{background:var(--paper)}
+html#sgv-public body .history-range{display:flex;align-items:center;gap:24px;margin:40px 0;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+html#sgv-public body .history-range-line{height:1px;background:var(--line);flex:1}
+html#sgv-public body .history-route{list-style:none;padding:0;margin:0}
+html#sgv-public body .history-stop{display:grid;grid-template-columns:160px 32px 1fr;gap:24px;padding-block:32px;align-items:baseline;border-bottom:1px solid var(--line)}
+html#sgv-public body .history-year{font:400 48px/1.2 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+html#sgv-public body .history-pin{height:8px;width:8px;border-radius:50%;background:var(--accent);align-self:center}
+html#sgv-public body .history-story p{margin:0;font-size:18px}
+@media(max-width:540px){html#sgv-public body :is(.sgv-width-standard,.sgv-width-wide,.sgv-custom-section){width:calc(100% - 40px)!important}html#sgv-public body .history-stop{grid-template-columns:80px 8px 1fr;gap:16px}html#sgv-public body .history-year{font-size:30px}html#sgv-public body .history-story p{font-size:16px}}
+/* v100 — the school's green identity and photographs determine the composition. */
+:root{--school-green:#165f50;--school-green-hover:#104b40;--school-photo-ratio:1;--control-radius:8px}
+html#sgv-public body .site-header{background:var(--white)}
+html#sgv-public body .utility-bar{background:var(--deep);padding-block:4px}
+html#sgv-public body .brand__mark{width:56px;height:64px}
+html#sgv-public body .brand__copy strong{font-size:14px;color:var(--school-green)}
+html#sgv-public body .header-row{min-height:104px}
+html#sgv-public body .site-nav a{font-size:14px;padding-block:12px}
+html#sgv-public body .site-nav :is(.current-menu-item>a,a[aria-current=page]){text-decoration-thickness:2px}
+html#sgv-public body .journal-hero--school{padding:64px 0 40px}
+html#sgv-public body .journal-hero--school .journal-hero__layout{display:grid;grid-template-columns:1fr auto;gap:0;align-items:center}
+html#sgv-public body .journal-hero--school .hero-intro{grid-column:1/-1;grid-row:1;padding:0 0 48px}
+html#sgv-public body .journal-hero--school .hero-intro__panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:80px;align-items:end}
+html#sgv-public body .journal-hero--school .hero-overline{margin-bottom:20px;color:var(--school-green)}
+html#sgv-public body .journal-hero--school h1{font-size:clamp(44px,4.7vw,68px);line-height:1.05;max-width:22ch;margin:0;color:var(--school-green);overflow-wrap:normal;word-break:normal;letter-spacing:-.025em}
+html#sgv-public body .journal-hero--school .hero-tamil{font-size:16px;margin:0 0 16px;color:var(--ink);max-width:none}
+html#sgv-public body .journal-hero--school .hero-lede{font:400 20px/1.6 Manrope,sans-serif;margin-bottom:24px;max-width:30ch;color:var(--muted)}
+html#sgv-public body .journal-hero--school .hero-actions{gap:24px;flex-wrap:wrap}
+html#sgv-public body .journal-hero--school .hero-actions a{font-size:14px}
+html#sgv-public body .journal-hero--school .hero-primary{background:var(--school-green);border-color:var(--school-green);border-radius:8px;padding:12px 20px;gap:16px}
+html#sgv-public body .journal-hero--school .hero-primary:hover{background:var(--school-green-hover)}
+html#sgv-public body .hero-primary svg{width:18px;height:18px;flex:none}
+html#sgv-public body .journal-hero--school .hero-gallery{grid-column:1/-1;grid-row:2;aspect-ratio:var(--school-slide-ratio,1920 / 1306);width:100%;height:auto;border-radius:8px;overflow:hidden;background:#eeeae1}
+html#sgv-public body .journal-hero--school .hero-gallery__frame{height:100%;width:100%;border-radius:0}
+html#sgv-public body .journal-hero--school .hero-slide img{width:100%;height:100%;object-fit:contain;background:#eeeae1}
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-slide img{object-fit:contain;background:var(--field)}
+html#sgv-public body .journal-hero--school .journal-hero__caption{grid-column:1;grid-row:3;font-size:12px;color:var(--muted);margin:20px 0 0;display:flex;gap:24px;align-items:center;max-width:none}
+html#sgv-public body .journal-hero--school .journal-hero__caption span{color:var(--ink)}
+html#sgv-public body .journal-hero--school .hero-controls{grid-column:2;grid-row:3;padding-top:16px;margin:0;gap:8px}
+html#sgv-public body .journal-hero--school .hero-controls button{border-radius:8px;min-height:44px}
+html#sgv-public body .journal-hero--school .hero-controls button:hover{background:var(--field);border-color:var(--school-green)}
+html#sgv-public body .atelier-quick-links{padding-block:32px 64px}
+html#sgv-public body .atelier-quick-links__grid{gap:0;border-block:1px solid var(--line)}
+html#sgv-public body .atelier-quick-link{min-height:144px;background:transparent;border-radius:0;padding:24px;gap:16px}
+html#sgv-public body .atelier-quick-link+.atelier-quick-link{border-left:1px solid var(--line)}
+html#sgv-public body .atelier-quick-link:hover{background:#f3f4ef;color:var(--school-green)}
+html#sgv-public body .atelier-quick-link__title{font:500 18px/28px Manrope,sans-serif}
+html#sgv-public body .atelier-quick-link__footer{align-items:center;gap:16px;color:var(--muted)}
+html#sgv-public body .atelier-quick-link__mark{color:var(--school-green)}
+html#sgv-public body .welcome{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:96px;align-items:center}
+html#sgv-public body .welcome .welcome-editorial-copy{padding-block:32px}
+html#sgv-public body .welcome .welcome-photo{--school-photo-ratio:1280 / 1979;aspect-ratio:var(--school-photo-ratio);height:auto;max-height:none;min-height:0;border-radius:8px;overflow:hidden}
+html#sgv-public body .welcome-photo img{width:100%;height:auto;object-fit:contain;display:block}
+html#sgv-public body .welcome h2{max-width:18ch;font-size:clamp(36px,3.8vw,56px)}
+html#sgv-public body .welcome .lead{max-width:44ch;font-size:18px}
+html#sgv-public body .founder-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:96px;align-items:center}
+html#sgv-public body .founder-photo{--school-photo-ratio:1096 / 1756;aspect-ratio:var(--school-photo-ratio);height:auto;max-height:none;min-height:0;border-radius:8px;overflow:hidden}
+html#sgv-public body .founder-photo img{width:100%;height:auto;object-fit:contain;display:block}
+html#sgv-public body .principal-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px}
+html#sgv-public body .principal-photo{--school-photo-ratio:2048 / 1285;aspect-ratio:var(--school-photo-ratio);height:auto;max-height:none;min-height:0;border-radius:8px;overflow:hidden}
+html#sgv-public body .principal-photo img{display:block;width:100%;height:auto;object-fit:contain}
+html#sgv-public body .principal-editorial-v85__layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:start}
+html#sgv-public body .principal-editorial-v85__portrait{--school-photo-ratio:2048 / 1285;aspect-ratio:var(--school-photo-ratio);height:auto;overflow:hidden;border-radius:8px}
+html#sgv-public body .principal-editorial-v85__portrait img{width:100%;height:auto;display:block;object-fit:contain}
+html#sgv-public body .stats-feature{background:var(--deep);padding:64px;border-radius:8px}
+html#sgv-public body .stats-feature :is(.atelier-student-kicker,.atelier-student-asof,.lead,.eyebrow){color:#d8dcd7}
+html#sgv-public body .stats-feature h2{max-width:none}
+html#sgv-public body .stats-feature .atelier-student-group{background:transparent;border:1px solid #c5d6bd55;border-radius:8px}
+html#sgv-public body .stats-feature .atelier-student-numbers dd{font:400 30px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+html#sgv-public body .stats-feature .atelier-student-numbers>div:last-child dd{font-size:48px}
+html#sgv-public body .value-card{border-radius:8px}
+html#sgv-public body .value-card h3{font-size:36px}
+html#sgv-public body .value-card--accent{background:#f3f4ef}
+html#sgv-public body :is(.event-card,.staff-card,.contact-form-panel,.quality-card,.annual-figures){border-radius:8px}
+html#sgv-public body :is(.contact-form-panel input,.contact-form-panel textarea,.sgv-bi-btn){border-radius:8px}
+html#sgv-public body .sgv-bi-btn:hover{border-color:var(--school-green)}
+html#sgv-public body .school-banner__sections{background:#f3f4ef}
+html#sgv-public body .school-banner__sections a:hover{color:var(--school-green)}
+html#sgv-public body .school-banner__copy h1{color:var(--school-green)}
+html#sgv-public body .details-section{background:#f0eee7}
+html#sgv-public body .footer-school{max-width:24ch}
+html#sgv-public body .site-footer{background:var(--deep)}
+@media(max-width:1100px){
+ html#sgv-public body .journal-hero--school .hero-intro__panel{gap:48px}
+ html#sgv-public body .journal-hero--school h1{font-size:56px}
+ html#sgv-public body .journal-hero--school .hero-actions{gap:12px}
+ html#sgv-public body :is(.welcome,.founder-grid){gap:64px}
+ html#sgv-public body .stats-feature{padding:48px}
+}
+@media(max-width:800px){
+ html#sgv-public body .journal-hero--school{padding-block:40px 24px}
+ html#sgv-public body .journal-hero--school .hero-intro{padding-bottom:32px}
+ html#sgv-public body .journal-hero--school .hero-intro__panel{grid-template-columns:1fr;gap:24px}
+ html#sgv-public body .journal-hero--school h1{font-size:clamp(40px,7.4vw,60px);max-width:24ch}
+ html#sgv-public body .journal-hero--school .hero-overline{margin-bottom:16px}
+ html#sgv-public body .journal-hero--school .hero-tamil{margin-bottom:12px}
+ html#sgv-public body .journal-hero--school .hero-lede{max-width:40ch;font-size:18px;margin-bottom:24px}
+ html#sgv-public body .journal-hero--school .journal-hero__caption{gap:8px 24px;flex-wrap:wrap;max-width:24ch;margin-top:16px}
+ html#sgv-public body .journal-hero--school .hero-controls{padding-top:16px}
+ html#sgv-public body :is(.welcome,.founder-grid,.principal-layout,.principal-editorial-v85__layout){grid-template-columns:1fr;gap:40px}
+ html#sgv-public body .welcome .welcome-photo{width:min(100%,460px);justify-self:center}
+ html#sgv-public body .founder-photo{width:min(100%,440px);justify-self:center}
+ html#sgv-public body .atelier-quick-link{padding:24px}
+ html#sgv-public body .atelier-quick-link:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+ html#sgv-public body .atelier-quick-link:nth-child(4){border-top:1px solid var(--line)}
+ html#sgv-public body .stats-feature .atelier-student-numbers>div:last-child dd{font-size:36px}
+}
+@media(max-width:540px){
+ html#sgv-public body .header-row{min-height:96px}
+ html#sgv-public body .brand__mark{width:40px;height:48px}
+ html#sgv-public body .brand__copy strong{font-size:12px}
+ html#sgv-public body .journal-hero--school h1{font-size:40px;line-height:1.08}
+ html#sgv-public body .journal-hero--school .hero-tamil{font-size:14px}
+ html#sgv-public body .journal-hero--school .hero-lede{font-size:16px}
+ html#sgv-public body .journal-hero--school .hero-actions{gap:20px}
+ html#sgv-public body .journal-hero--school .hero-actions a{font-size:12px}
+ html#sgv-public body .journal-hero--school .hero-primary{padding:12px 16px;gap:12px}
+ html#sgv-public body .journal-hero--school .journal-hero__caption{grid-column:1/-1;grid-row:3;max-width:none;justify-content:space-between;font-size:12px}
+ html#sgv-public body .journal-hero--school .hero-controls{grid-column:1/-1;grid-row:4;justify-self:end;padding:16px 0 0}
+ html#sgv-public body .atelier-quick-links{padding-block:24px 40px}
+ html#sgv-public body .atelier-quick-links__grid{gap:0}
+ html#sgv-public body .atelier-quick-link{min-height:144px;padding:20px 16px}
+ html#sgv-public body .atelier-quick-link__title{font-size:16px;line-height:24px}
+ html#sgv-public body .welcome .welcome-editorial-copy{padding:0}
+ html#sgv-public body .stats-feature{padding:32px 24px}
+ html#sgv-public body .stats-feature .atelier-student-group{padding:24px 16px}
+ html#sgv-public body .stats-feature .atelier-student-numbers dd{font-size:24px}
+ html#sgv-public body .stats-feature .atelier-student-numbers>div:last-child dd{font-size:30px}
+}
+/* When the site has not selected a photograph, keep the illustrated fallback compact. */
+@media(min-width:801px){
+ html#sgv-public body .journal-hero--school.hero--no-photo .journal-hero__layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0 64px}
+ html#sgv-public body .journal-hero--school.hero--no-photo .hero-intro{grid-column:1;grid-row:1;padding:0}
+ html#sgv-public body .journal-hero--school.hero--no-photo .hero-intro__panel{display:block}
+ html#sgv-public body .journal-hero--school.hero--no-photo h1{font-size:clamp(44px,4.3vw,64px);margin-bottom:24px}
+ html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery{grid-column:2;grid-row:1;aspect-ratio:1122 / 1402}
+ html#sgv-public body .journal-hero--school.hero--no-photo .journal-hero__caption{grid-column:2;grid-row:2;justify-content:space-between}
+}
+@media(max-width:800px){html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery{aspect-ratio:4/3}html#sgv-public body .journal-hero--school.hero--no-photo .hero-slide img{object-fit:cover;object-position:center 65%}}
+/* Natural image height also preserves the whole photograph without JavaScript. */
+html#sgv-public body :is(.welcome-photo,.founder-photo,.principal-photo,.principal-editorial-v85__portrait,.school-profile-portrait):has(img){aspect-ratio:auto;height:auto;min-height:0;max-height:none}
+html#sgv-public body :is(.welcome-photo,.founder-photo,.principal-photo,.principal-editorial-v85__portrait,.school-profile-portrait)>img{width:100%;height:auto;max-height:none;object-fit:contain}
+/* v101 — crisp school green as an accent, with neutral reading surfaces. */
+html#sgv-public body .utility-bar{background:#f2f3ee;color:var(--muted);border-bottom:1px solid var(--line)}
+html#sgv-public body .brand__copy strong{color:var(--ink)}
+html#sgv-public body .journal-hero--school h1,html#sgv-public body .school-banner__copy h1{color:var(--ink)}
+html#sgv-public body .eyebrow{color:var(--muted)}
+html#sgv-public body .journal-hero--school .hero-overline{color:var(--school-green)}
+html#sgv-public body .journal-hero--school .hero-primary{color:#fff}
+html#sgv-public body .journal-hero--school .hero-secondary{color:var(--ink)}
+html#sgv-public body .site-header .site-nav a:hover{color:var(--school-green)}
+html#sgv-public body .school-banner__sections{background:#f2f3ee}
+html#sgv-public body .school-banner__copy h1{font-size:clamp(44px,5.4vw,76px);line-height:1.08}
+html#sgv-public body .profile-student-section{background:#f3f4ee}
+html#sgv-public body .school-profile-v8{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.65fr);gap:80px;align-items:start;padding-block:80px}
+html#sgv-public body .school-profile-v8>.school-profile-heading{display:block;margin:0;padding-top:8px;min-width:0}
+html#sgv-public body .school-profile-heading .eyebrow{margin-bottom:16px;color:var(--school-green)}
+html#sgv-public body .school-profile-heading h2{font-size:40px;line-height:1.12;letter-spacing:-.02em;max-width:12ch;margin:0 0 24px;color:var(--ink)}
+html#sgv-public body .school-profile-heading__note{font-size:14px;line-height:1.8;color:var(--muted);max-width:28ch;margin:0}
+html#sgv-public body .school-profile-v8 .school-profile-introduction{display:block;max-width:none;width:100%;min-width:0;margin:0}
+html#sgv-public body .school-profile-v8 .school-profile-information{min-width:0}
+html#sgv-public body .school-information-grid.school-facts-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;row-gap:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:visible}
+html#sgv-public body .school-facts-ledger>.school-fact{background:transparent;border:0;border-bottom:1px solid var(--line);padding:28px 0 24px;min-width:0;display:flex;flex-direction:column;gap:8px}
+html#sgv-public body .school-facts-ledger>.school-fact--address{grid-column:1/-1;padding:0 0 28px;gap:12px}
+html#sgv-public body .school-information-grid.school-facts-ledger dt{margin:0;font:400 12px/20px Manrope,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+html#sgv-public body .school-information-grid.school-facts-ledger dd{margin:0;font:500 16px/28px Manrope,sans-serif;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}
+html#sgv-public body .school-information-grid.school-facts-ledger .school-fact--address dd{font:400 24px/1.45 Manrope,sans-serif;max-width:36ch;color:var(--ink)}
+/* A real profile photo is its own image, outside the information ledger. */
+html#sgv-public body .school-profile-v8:has(.school-profile-portrait img){display:block}
+html#sgv-public body .school-profile-v8:has(.school-profile-portrait img)>.school-profile-heading{margin-bottom:40px}
+html#sgv-public body .school-profile-v8:has(.school-profile-portrait img) .school-profile-introduction{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+html#sgv-public body .school-profile-v8:has(.school-profile-portrait img) .school-facts-ledger{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+html#sgv-public body .school-profile-portrait{border-radius:4px;overflow:hidden;background:transparent}
+html#sgv-public body .stats-feature{background:#ffffff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:64px}
+html#sgv-public body .stats-feature :is(h2,h3){color:var(--ink)}
+html#sgv-public body .stats-feature :is(.lead,.muted,.eyebrow,.atelier-student-kicker,.atelier-student-asof){color:var(--muted)}
+html#sgv-public body .stats-feature .atelier-student-group{background:#f8f8f3;border:1px solid var(--line);color:var(--ink)}
+html#sgv-public body .stats-feature .atelier-student-group--whole{background:#fff;border-color:var(--school-green)}
+html#sgv-public body .stats-feature .atelier-student-group--whole h3{color:var(--school-green)}
+html#sgv-public body .stats-feature .atelier-student-numbers>div:last-child{border-color:var(--line)}
+html#sgv-public body .stats-feature .text-link{color:var(--school-green)}
+html#sgv-public body .value-card{background:#f0f0e9}
+html#sgv-public body .value-card--accent{background:#f2f4ef}
+html#sgv-public body .value-card h3{color:var(--ink)}
+html#sgv-public body .value-card p{color:var(--ink)}
+html#sgv-public body .home-values-v86__motto{background:transparent}
+html#sgv-public body .home-values-v86__motto h3{color:var(--muted)}
+html#sgv-public body .welcome:has(.photo-placeholder)::after{color:var(--ink)}
+html#sgv-public body .hymn-section{background:#292e29}
+html#sgv-public body .footer-school{color:#f7f7f0}
+html#sgv-public body .footer-main h3{color:#d8dcd7}
+html#sgv-public body .school-information-grid.school-facts-ledger>.school-fact:nth-last-child(-n+3):not(.school-fact--address){border-bottom-color:transparent}
+@media(max-width:1100px){
+ html#sgv-public body .school-profile-v8{grid-template-columns:minmax(0,.65fr) minmax(0,1.5fr);gap:48px}
+ html#sgv-public body .school-information-grid.school-facts-ledger{column-gap:24px}
+ html#sgv-public body .school-profile-heading h2{font-size:36px}
+ html#sgv-public body .school-information-grid.school-facts-ledger dd{font-size:16px}
+}
+@media(max-width:800px){
+ html#sgv-public body .school-profile-v8{display:block;padding-block:64px}
+ html#sgv-public body .school-profile-v8>.school-profile-heading{padding:0;margin-bottom:40px}
+ html#sgv-public body .school-profile-heading h2{max-width:none;margin-bottom:16px}
+ html#sgv-public body .school-profile-heading__note{max-width:46ch}
+ html#sgv-public body .school-profile-v8:has(.school-profile-portrait img) .school-profile-introduction{grid-template-columns:1fr;gap:40px}
+ html#sgv-public body .school-profile-v8:has(.school-profile-portrait img) .school-facts-ledger{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html#sgv-public body .school-profile-portrait{max-width:600px}
+ html#sgv-public body .stats-feature{padding:40px}
+}
+@media(max-width:540px){
+ html#sgv-public body .school-information-grid.school-facts-ledger,html#sgv-public body .school-profile-v8:has(.school-profile-portrait img) .school-facts-ledger{grid-template-columns:1fr 1fr;column-gap:24px}
+ html#sgv-public body .school-facts-ledger>.school-fact{padding:24px 0}
+ html#sgv-public body .school-facts-ledger>.school-fact--address{padding:0 0 24px}
+ html#sgv-public body .school-information-grid.school-facts-ledger .school-fact--address dd{font-size:20px;line-height:1.5}
+ html#sgv-public body .school-profile-heading h2{font-size:36px}
+ html#sgv-public body .school-information-grid.school-facts-ledger>.school-fact:nth-last-child(-n+3):not(.school-fact--address){border-bottom-color:var(--line)}
+ html#sgv-public body .school-information-grid.school-facts-ledger>.school-fact:nth-last-child(-n+2):not(.school-fact--address){border-bottom-color:transparent}
+ html#sgv-public body .stats-feature{padding:32px 24px}
+}
+html#sgv-public body .school-information-grid.school-facts-ledger dt{overflow-wrap:anywhere}
+/* v102 — native article flow: text starts alongside the photograph and then spans below it. */
+html#sgv-public body .founder-grid,
+html#sgv-public body .principal-layout,
+html#sgv-public body .principal-editorial-v85__layout,
+html#sgv-public body .welcome{display:flow-root;max-width:1120px;margin-inline:auto}
+html#sgv-public body .founder-photo{float:left;width:34%;max-width:380px;margin:0 48px 24px 0;align-self:auto}
+html#sgv-public body .principal-editorial-v85__portrait-col{float:left;width:46%;max-width:520px;margin:0 48px 24px 0;min-width:0}
+html#sgv-public body .principal-editorial-v85__portrait{margin:0 0 16px}
+html#sgv-public body .principal-editorial-v85__identity{margin:0;line-height:1.6}
+html#sgv-public body .welcome .welcome-photo{float:right;width:34%;max-width:380px;margin:0 0 24px 48px}
+html#sgv-public body .principal-photo{float:right;width:46%;max-width:520px;margin:0 0 24px 48px}
+html#sgv-public body .founder-copy,
+html#sgv-public body .principal-copy,
+html#sgv-public body .principal-editorial-v85__article,
+html#sgv-public body .welcome-editorial-copy{display:block;width:auto;max-width:none;min-width:0;padding:0;overflow:visible;contain:none}
+html#sgv-public body :is(.founder-copy,.principal-copy,.principal-editorial-v85__article,.welcome-editorial-copy) :is(.sgv-bi,.sgv-bi-pane,.principal-editorial-v85__message){overflow:visible;contain:none;display:block;max-width:none;width:auto}
+html#sgv-public body :is(.founder-copy,.principal-copy,.principal-editorial-v85__article,.welcome-editorial-copy) :is(p,blockquote){max-width:none;clear:none}
+html#sgv-public body .principal-copy blockquote{font:400 24px/1.6 var(--serif);margin:24px 0}
+html#sgv-public body .principal-copy :is(strong,span){max-width:none}
+html#sgv-public body .welcome h2{max-width:none}
+html#sgv-public body .welcome .lead{max-width:none}
+html#sgv-public body .welcome:has(.photo-placeholder)::after{display:none}
+html#sgv-public body :is(.founder-photo,.welcome-photo,.principal-photo):has(.photo-placeholder){display:none;float:none;margin:0}
+html#sgv-public body .principal-editorial-v85__portrait-col:has(.photo-placeholder){display:none;float:none;margin:0}
+html#sgv-public body .principal-editorial-v85__article h2{font-size:clamp(32px,3.2vw,44px);line-height:1.15;margin:0 0 24px}
+html#sgv-public body .founder-copy .founder-role{margin-bottom:24px}
+/* Avoid grid track sizing and percentage-height interactions in Safari/Customizer previews. */
+html#sgv-public body .journal-hero--school,
+html#sgv-public body .journal-hero--school.hero--no-photo{padding-block:48px 32px}
+html#sgv-public body .journal-hero--school .journal-hero__layout,
+html#sgv-public body .journal-hero--school.hero--no-photo .journal-hero__layout{display:flow-root;grid-template-columns:none;gap:0}
+html#sgv-public body .journal-hero--school .hero-gallery,
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery{display:block;float:right;position:relative;width:52%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;margin:0 0 24px 48px;border-radius:6px;overflow:hidden;grid-area:auto}
+html#sgv-public body .journal-hero--school .hero-gallery__frame{display:block;position:relative;width:100%;height:auto;min-height:0;aspect-ratio:var(--school-slide-ratio,1920 / 1306);margin:0;padding:0}
+html#sgv-public body .journal-hero--school .hero-slide{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;display:block}
+html#sgv-public body .journal-hero--school .hero-slide img{display:block;position:static;width:100%;height:100%;margin:0;padding:0;object-fit:contain;object-position:center}
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery__frame{aspect-ratio:1122 / 1402}
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-slide img{object-fit:contain;object-position:center}
+html#sgv-public body .journal-hero--school .hero-intro,
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-intro{display:block;position:static;width:auto;max-width:none;min-width:0;padding:0;overflow:visible;grid-area:auto}
+html#sgv-public body .journal-hero--school .hero-intro__panel,
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-intro__panel{display:block;width:auto;max-width:none;padding:0;overflow:visible}
+html#sgv-public body .journal-hero--school .journal-hero__heading,
+html#sgv-public body .journal-hero--school .journal-hero__summary{display:block;max-width:none;width:auto;overflow:visible}
+html#sgv-public body .journal-hero--school h1,
+html#sgv-public body .journal-hero--school.hero--no-photo h1{font-size:clamp(40px,4.2vw,60px);line-height:1.06;max-width:none;margin:0 0 24px;color:var(--ink)}
+html#sgv-public body .journal-hero--school .hero-overline{font-size:12px;line-height:20px;margin:0 0 16px}
+html#sgv-public body .journal-hero--school .hero-tamil{max-width:none;margin:0 0 16px;font-size:16px;line-height:1.9}
+html#sgv-public body .journal-hero--school .hero-lede{max-width:none;font-size:18px;line-height:1.6;margin:0 0 24px}
+html#sgv-public body .journal-hero--school .hero-actions{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin:0;padding:0}
+html#sgv-public body .journal-hero--school .hero-actions a{margin:0;max-width:100%;min-height:48px;line-height:24px}
+html#sgv-public body .journal-hero--school .hero-primary{padding:12px 20px;background:var(--school-green);border-color:var(--school-green);border-radius:6px;font-size:14px}
+html#sgv-public body .journal-hero--school .hero-secondary{font-size:14px;padding:12px 0}
+html#sgv-public body .journal-hero__footer{clear:both;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:16px}
+html#sgv-public body .journal-hero--school .journal-hero__caption,
+html#sgv-public body .journal-hero--school.hero--no-photo .journal-hero__caption{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-start;max-width:none;width:auto;margin:0;font-size:12px;line-height:20px}
+html#sgv-public body .journal-hero--school .hero-controls{position:static;display:flex;gap:8px;margin:0;padding:0;float:none;flex:none}
+@media(max-width:1100px) and (min-width:801px){
+ html#sgv-public body .journal-hero--school .hero-gallery{width:50%;margin-left:32px}
+ html#sgv-public body .journal-hero--school h1{font-size:44px}
+ html#sgv-public body .journal-hero--school .hero-actions{gap:12px}
+ html#sgv-public body .journal-hero--school .hero-primary{padding-inline:16px;font-size:12px}
+ html#sgv-public body .journal-hero--school .hero-secondary{font-size:12px}
+}
+@media(max-width:800px){
+ html#sgv-public body :is(.founder-photo,.principal-photo,.principal-editorial-v85__portrait-col),
+ html#sgv-public body .welcome .welcome-photo{float:none;width:100%;max-width:none;margin:0 0 32px}
+ html#sgv-public body .founder-photo,html#sgv-public body .welcome .welcome-photo{width:min(100%,420px);margin-inline:auto}
+ html#sgv-public body .principal-editorial-v85__article h2{font-size:36px}
+ html#sgv-public body .journal-hero--school,
+ html#sgv-public body .journal-hero--school.hero--no-photo{padding-block:32px 24px}
+ html#sgv-public body .journal-hero--school .journal-hero__layout,
+ html#sgv-public body .journal-hero--school.hero--no-photo .journal-hero__layout{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ html#sgv-public body .journal-hero--school .hero-intro{order:1;flex:none}
+ html#sgv-public body .journal-hero--school .hero-gallery,
+ html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery{order:2;float:none;flex:none;width:100%;margin:32px 0 0;aspect-ratio:auto}
+ html#sgv-public body .journal-hero__footer{order:3;flex:none;padding-top:16px;gap:12px}
+ html#sgv-public body .journal-hero--school h1,
+ html#sgv-public body .journal-hero--school.hero--no-photo h1{font-size:clamp(36px,6.6vw,52px);line-height:1.08;margin-bottom:20px}
+ html#sgv-public body .journal-hero--school .hero-tamil{font-size:14px;margin-bottom:12px}
+ html#sgv-public body .journal-hero--school .hero-lede{font-size:16px;margin-bottom:24px}
+ html#sgv-public body .journal-hero--school .hero-actions{gap:12px 24px}
+ html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery__frame{aspect-ratio:4/3}
+ html#sgv-public body .journal-hero--school.hero--no-photo .hero-slide img{object-fit:cover;object-position:center 65%}
+}
+@media(max-width:540px){
+ html#sgv-public body .journal-hero--school .hero-actions{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;align-items:center}
+ html#sgv-public body .journal-hero--school .hero-actions a{font-size:12px;min-height:48px;white-space:normal}
+ html#sgv-public body .journal-hero--school .hero-primary{padding:12px 16px;gap:12px}
+ html#sgv-public body .journal-hero--school .hero-secondary{justify-self:start;line-height:20px}
+ html#sgv-public body .journal-hero--school .hero-controls{margin-left:auto}
+ html#sgv-public body .journal-hero--school .journal-hero__caption{gap:8px 16px}
+ html#sgv-public body .principal-editorial-v85__article h2{font-size:32px}
+}
+@media(max-width:359px){
+ html#sgv-public body .journal-hero--school .hero-actions{grid-template-columns:1fr;gap:8px}
+ html#sgv-public body .journal-hero--school .hero-primary{justify-self:start}
+ html#sgv-public body .journal-hero--school .hero-gallery{margin-top:24px}
+}
+/* The illustration is a fallback composition, separate from real-photo containment. */
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-gallery__frame{aspect-ratio:4/3}
+html#sgv-public body .journal-hero--school.hero--no-photo .hero-slide img{object-fit:cover;object-position:center 65%}
+/* v103 — retain the school hymn as a complete homepage section, even before lyrics are entered. */
+html#sgv-public body .hymn-section{padding-block:80px;background:#f0f1eb;border-block:1px solid var(--line);color:var(--ink)}
+html#sgv-public body .hymn-section .hymn-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:80px;align-items:start}
+html#sgv-public body .hymn-section :is(h2,h3){color:var(--ink)}
+html#sgv-public body .hymn-section h2{font-size:clamp(36px,4vw,52px);line-height:1.1;margin-bottom:24px}
+html#sgv-public body .hymn-section .eyebrow{color:var(--muted);margin-bottom:16px}
+html#sgv-public body .hymn-section .hymn-introduction>p:not(.eyebrow){font-size:16px;line-height:1.8;max-width:36ch;color:var(--muted)}
+html#sgv-public body .hymn-section .hymn-words{border:0;padding:0 0 0 48px;border-left:1px solid var(--line);background:none}
+html#sgv-public body .hymn-section .hymn-words h3{font:500 14px/24px Manrope,sans-serif;color:var(--muted);margin:0 0 24px}
+html#sgv-public body .hymn-section .hymn-lyrics{font-size:18px;line-height:1.9;max-width:none;color:var(--ink);margin:0}
+html#sgv-public body .hymn-section .hymn-pending{font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+html#sgv-public body .hymn-section audio{width:100%;max-width:440px;min-height:48px;margin-top:16px;accent-color:var(--school-green)}
+@media(max-width:800px){html#sgv-public body .hymn-section{padding-block:64px}html#sgv-public body .hymn-section .hymn-grid{grid-template-columns:1fr;gap:32px}html#sgv-public body .hymn-section .hymn-words{padding:32px 0 0;border-left:0;border-top:1px solid var(--line)}}
+/* v104 — the requested jade is shared by the footer, primary buttons and school accents. */
+html#sgv-public body .site-footer{background:#165f50;color:#fff}
+html#sgv-public body :is(.button,.contact-form-panel button,.locked-panel button,input[type=submit],.wp-block-button__link){background:var(--school-green);border-color:var(--school-green);color:#fff}
+html#sgv-public body :is(.button,.contact-form-panel button,.locked-panel button,input[type=submit],.wp-block-button__link):hover{background:var(--school-green-hover);border-color:var(--school-green-hover);color:#fff}
+html#sgv-public body .sgv-bi-btn[aria-pressed=true]{background:var(--school-green);border-color:var(--school-green);color:#fff}
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child){border-color:var(--school-green);color:var(--school-green)}
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):hover{background:var(--school-green);border-color:var(--school-green);color:#fff}
+html#sgv-public body .timeline-arrow{background:var(--school-green);border-color:var(--school-green);color:#fff}
+html#sgv-public body .sgv-cc button:not(.line){background:var(--school-green);border-color:var(--school-green);color:#fff}
+
+/* Mobile navigation polish, following Unslop by Damir Sokolovsky
+   (@heydamir), CC BY 4.0. Retain the school's existing visual system. */
+@media (max-width:640px){
+ html#sgv-public body .atelier-quick-links{padding-block:24px 32px}
+ html#sgv-public body .atelier-quick-links__grid{grid-template-columns:minmax(0,1fr);gap:0;border-inline:0}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:96px;gap:4px;padding:20px 48px 20px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;transform:none}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:last-child{border-bottom:0}
+ html#sgv-public body .atelier-quick-link__title{font-size:20px;line-height:28px;font-weight:500;letter-spacing:0}
+ html#sgv-public body .atelier-quick-link__footer{display:block;font-size:14px;line-height:20px}
+ html#sgv-public body .atelier-quick-link__footer small{display:block;font-size:14px;line-height:20px;overflow-wrap:break-word}
+ html#sgv-public body .atelier-quick-link__mark{display:block;position:absolute;right:16px;top:50%;width:18px;height:18px;transform:translateY(-50%)}
+ html#sgv-public body .atelier-quick-link:focus-visible{outline:2px solid var(--school-green);outline-offset:-3px}
+ html#sgv-public body .school-banner__sections>.shell{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-block:8px}
+ html#sgv-public body .school-banner__sections a{display:flex;justify-content:space-between;align-items:center;min-width:0;min-height:64px;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:24px;overflow-wrap:break-word;letter-spacing:0}
+ html#sgv-public body .school-banner__sections a:last-child{border-bottom:0}
+ html#sgv-public body .school-banner__section-arrow{display:block;flex:0 0 20px;width:20px;text-align:center}
+ html#sgv-public body .school-banner__sections a:focus-visible{outline:2px solid var(--school-green);outline-offset:4px}
+}
+
+/* School Profile: useful educational links */
+.sgv-useful-links{scroll-margin-top:7rem}
+.sgv-useful-links__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;list-style:none;margin:1.5rem 0 0;padding:0}
+.sgv-useful-links__grid li{margin:0;min-width:0}
+.sgv-useful-links__card{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;height:100%;padding:1.2rem;border:1px solid currentColor;border-radius:.5rem;text-decoration:none;color:inherit;overflow-wrap:anywhere;box-sizing:border-box}
+.sgv-useful-links__card:hover,.sgv-useful-links__card:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.sgv-useful-links__description{display:block;margin-top:.4rem;font-size:.92em;font-weight:400;line-height:1.55}
+.sgv-useful-links__arrow{flex:none;font-size:1.2rem;line-height:1}

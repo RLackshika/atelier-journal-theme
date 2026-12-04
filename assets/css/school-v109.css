@@ -1,0 +1,33 @@
+/* A compact portrait archive; unused space stays after the entries rather than
+   being distributed as wide spaces between two small photographs. */
+html#sgv-public body .former-principals-list{display:grid;grid-template-columns:repeat(auto-fill,208px);justify-content:start;align-items:stretch;gap:24px}
+html#sgv-public body .former-principal{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;margin:0;padding:16px;background:#fff;border:0;border-radius:8px;box-shadow:none;gap:0}
+html#sgv-public body .former-principal h3{order:0;font:400 20px/28px var(--serif);margin:0 0 16px;min-height:56px;overflow-wrap:anywhere}
+html#sgv-public body .former-principal>.school-photo-privacy{order:1;display:block;width:100%;max-width:none;height:auto;aspect-ratio:4/5;overflow:hidden;margin:0 0 16px;background:var(--paper,#f3f2ec);border:0;border-radius:4px}
+html#sgv-public body .former-principal img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 35%;border:0;border-radius:0}
+html#sgv-public body .former-principal>.former-principal__details{order:2;display:block}
+html#sgv-public body .former-principal p{font-size:14px;line-height:20px;margin:0 0 8px}
+html#sgv-public body .former-principal p:last-child{margin-bottom:0}
+html#sgv-public body .former-principal .former-principal__period{font-size:14px;line-height:20px}
+html#sgv-public body .library-password-panel{width:min(100%,480px);max-width:480px;margin:24px auto 40px;padding:36px!important;text-align:left;background:var(--white);border:1px solid var(--line)!important;border-radius:12px;box-shadow:none}
+html#sgv-public body .library-password-panel h2{font:400 32px/40px var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+html#sgv-public body .library-password-panel>p{font:400 16px/26px Manrope,sans-serif;color:var(--muted);margin:0}
+html#sgv-public body .library-password-panel .quality-unlock-form{display:grid!important;grid-template-columns:minmax(0,1fr);gap:12px;margin:28px 0 0;align-items:stretch;justify-content:stretch}
+html#sgv-public body .library-password-panel label{display:block;font:500 14px/22px Manrope,sans-serif;color:var(--ink);margin:0}
+html#sgv-public body .library-password-field{display:flex;min-width:0;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;transition:border-color 150ms ease}
+html#sgv-public body .library-password-field:focus-within{outline:2px solid var(--school-green);outline-offset:2px;border-color:var(--school-green)}
+html#sgv-public body .library-password-panel .library-password-field input{display:block;width:100%;min-width:0;flex:1;margin:0;padding:14px 16px;min-height:52px;border:0!important;border-radius:8px;background:transparent;box-shadow:none;outline:none;font:400 16px/24px Manrope,sans-serif;color:var(--ink)}
+html#sgv-public body .library-password-panel .library-password-field input::placeholder{color:#6c7169;opacity:1}
+html#sgv-public body .library-password-panel .quality-password-toggle{display:block;flex:none;width:auto;min-width:56px;min-height:44px;height:auto;margin:4px;padding:8px 12px!important;border:0!important;border-radius:4px;background:transparent!important;color:var(--school-green)!important;font:500 14px/24px Manrope,sans-serif;box-shadow:none}
+html#sgv-public body .quality-password-toggle[hidden]{display:none!important}
+html#sgv-public body .library-password-panel .quality-unlock-form>button[type=submit]{display:block;width:100%;min-height:52px;border-radius:8px;margin:8px 0 0;padding:12px 20px;font:500 16px/24px Manrope,sans-serif}
+html#sgv-public body .library-password-panel button:disabled{opacity:.5;cursor:not-allowed}
+html#sgv-public body .library-password-panel :is(.form-notice,[role=alert]){margin-top:20px;font:400 14px/22px Manrope,sans-serif}
+html#sgv-public body .library-password-panel [role=alert]{color:#9a3028}
+@media(max-width:540px){
+ html#sgv-public body .former-principals-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ html#sgv-public body .former-principal h3{font-size:18px;line-height:26px;min-height:52px}
+ html#sgv-public body .former-principal{padding:12px}
+ html#sgv-public body .library-password-panel{margin:8px auto 24px;padding:28px 24px!important}
+ html#sgv-public body .library-password-panel h2{font-size:28px;line-height:36px}
+}

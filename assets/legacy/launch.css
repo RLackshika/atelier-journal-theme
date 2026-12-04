@@ -1,0 +1,38 @@
+
+
+:root{--mute:#56635b}
+.lead{color:var(--mute)}
+.big404{color:var(--gd,#1F4A39)}
+::placeholder{color:#5c6962;opacity:1}
+
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--gd,#1F4A39);outline-offset:2px}
+.tb a:focus-visible,.foot a:focus-visible,.pagehead a:focus-visible,.cta a:focus-visible,.sgv-cc a:focus-visible{outline-color:#fff}
+
+html body .unified-contact-form .form-input,
+html body .gate2-form input,
+html body .pb-search input{font-size:16px}
+.btn,.btn-submit-unified,.sgv-cc button{min-height:44px}
+.flinks a,.flegal a,.totop{display:inline-block;padding:8px 4px}
+
+.cf-err{display:block;margin:6px 0 0;color:#9a2a1a;font-size:.88rem;line-height:1.4;min-height:0}
+.cf-err:empty{display:none}
+.form-input[aria-invalid="true"]{border-color:#9a2a1a!important;box-shadow:0 0 0 1px #9a2a1a}
+.cf-summary{margin:0 0 16px;padding:12px 14px;border:1px solid #9a2a1a;border-radius:6px;background:#fdf1ee;color:#6b1d12;font-size:.92rem}
+.cf-summary[hidden]{display:none}
+.contact-form-alert.is-fail{color:#6b1d12}
+
+.sgv-cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--gd,#1F4A39);color:#fff;border:1px solid rgba(255,255,255,.25);border-left:4px solid var(--gold,#D4B567);border-radius:6px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:.95rem;line-height:1.5}
+.sgv-cc[hidden]{display:none}
+.sgv-cc p{margin:0;flex:1 1 280px;color:#fff}
+.sgv-cc a{color:#fff;text-decoration:underline}
+.sgv-cc-btns{display:flex;gap:10px;flex:0 0 auto}
+.sgv-cc .btn.line{background:transparent;color:#fff;border:1.5px solid #fff}
+@media(max-width:520px){.sgv-cc{left:8px;right:8px;bottom:8px}.sgv-cc-btns{width:100%}.sgv-cc-btns .btn{flex:1}}
+@media print{.sgv-cc{display:none}}
+
+.sgv-404-search{margin:22px auto 8px;max-width:460px;display:flex;gap:8px}
+.sgv-404-search input{flex:1}
+.sgv-404-links{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.sgv-404-links a{display:inline-block;padding:8px 2px}
+
+.screen-reader-text{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}

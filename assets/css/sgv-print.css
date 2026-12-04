@@ -1,0 +1,50 @@
+/* v116 print stylesheet. Photographs stay hidden when printing (existing school privacy rule in ui-v115.css). */
+@page{margin:18mm 16mm}
+
+html#sgv-public,html#sgv-public body{background:#fff!important;color:#000!important}
+html#sgv-public body{font:11pt/1.55 Georgia,'Times New Roman',serif!important;overflow:visible!important}
+html#sgv-public body *{background:transparent!important;color:#000!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+
+/* Things that make no sense on paper */
+html#sgv-public body :is(.utility-bar,.site-header .site-nav,.menu-toggle,.header-tools,.sgv-progress,.sgv-dock,.sgv-cc,.skip-link,dialog,.hero-controls,.hero-gallery,.school-announcement,.contact-map,.contact-form-panel,.sgv-share,.sgv-copy,.sgv-faq__toggle,.sgv-search-form,.navigation.pagination,iframe,video,audio,.sgv-top,.atelier-quick-links,.reveal-hidden){display:none!important}
+
+/* Letterhead */
+html#sgv-public body .site-header{position:static!important;border:0!important;border-bottom:1px solid #000!important;margin-bottom:12pt}
+html#sgv-public body .site-header .header-row{min-height:0!important;padding:0 0 8pt}
+html#sgv-public body .sgv-print-banner{display:flex!important;justify-content:space-between;gap:12pt;align-items:baseline;margin:0 0 6pt;font:9pt/1.3 Arial,sans-serif;border-bottom:1px solid #999;padding-bottom:4pt}
+html#sgv-public body .sgv-print-banner strong{font-size:10pt}
+
+/* Layout */
+html#sgv-public body :is(.shell,.section,.page-heading,.prose-page){width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html#sgv-public body :is(.section,.page-heading){padding-block:8pt!important}
+html#sgv-public body :is(.contact-layout,.contact-grid,.two-col,.event-grid,.details-grid){display:block!important}
+html#sgv-public body main{display:block!important;animation:none!important}
+
+/* Type */
+html#sgv-public body :is(h1,h2,h3,h4){font-family:Georgia,'Times New Roman',serif!important;line-height:1.2!important;break-after:avoid;page-break-after:avoid;letter-spacing:0!important}
+html#sgv-public body h1{font-size:22pt!important;margin:0 0 6pt}
+html#sgv-public body h2{font-size:16pt!important;margin:14pt 0 5pt}
+html#sgv-public body h3{font-size:13pt!important;margin:10pt 0 4pt}
+html#sgv-public body p{max-width:none!important;orphans:3;widows:3;margin:0 0 7pt!important}
+html#sgv-public body a{text-decoration:underline!important}
+
+/* Show where links go, for body text only */
+html#sgv-public body :is(main p,main li,main .contact-detail) a[href^="http"]:not([href*="#"])::after{content:" (" attr(href) ")";font:9pt Arial,sans-serif;word-break:break-all}
+html#sgv-public body main .contact-detail a[href^="mailto:"]::after{content:""}
+
+/* Keep blocks together */
+html#sgv-public body :is(.event-card,.staff-card,.value-card,.news-line,.contact-detail,.sgv-faq__item,details,figure,blockquote,tr){break-inside:avoid;page-break-inside:avoid}
+html#sgv-public body :is(.event-card,.staff-card,.value-card,.contact-detail){border:1px solid #999!important;padding:6pt 8pt!important;margin:0 0 8pt!important}
+
+/* FAQ: every answer printed in full */
+html#sgv-public body details>summary{list-style:none;font-weight:bold;font-size:11pt!important}
+html#sgv-public body details>summary::after{display:none!important}
+html#sgv-public body .sgv-faq__item{border-bottom:1px solid #bbb!important}
+
+/* Footer */
+html#sgv-public body .site-footer{border-top:1px solid #000!important;margin-top:14pt;padding-top:6pt;font-size:9pt}
+html#sgv-public body .site-footer :is(.footer-main>div:nth-child(2),.footer-bottom>div:last-child){display:none!important}
+html#sgv-public body .footer-main{display:block!important}
+
+/* Photographs: unchanged privacy rule */
+html#sgv-public body img[data-sgv-protected]{display:none!important}

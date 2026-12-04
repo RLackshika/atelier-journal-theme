@@ -1,0 +1,75 @@
+/* v115: names never chopped, small event photographs, photograph protection. */
+
+/* 1. Names and card headings: wrap whole words, hyphenate only as a last resort. */
+html#sgv-public body :is(.former-principal,.staff-card,.event-card,.profile-achievement,.value-card,.atelier-student-card,.atelier-event-tile,.news-line) :is(h2,h3,h4,strong){
+ overflow:visible;text-overflow:clip;max-height:none;-webkit-line-clamp:unset;
+ overflow-wrap:break-word;word-break:normal;-webkit-hyphens:auto;hyphens:auto;text-wrap:balance}
+html#sgv-public body .journal-hero--school.hero-screen h1{overflow-wrap:break-word}
+
+/* Former principals: wider cards on desktop (text area 208px instead of 176px). */
+html#sgv-public body .former-principals-list{grid-template-columns:repeat(auto-fill,240px);gap:24px}
+html#sgv-public body .former-principal h3{font-size:20px;line-height:28px;overflow-wrap:break-word}
+
+/* Phones: one card per row, photo at the side, so a long name has ~200px instead of 136px. */
+@media(max-width:600px){
+ html#sgv-public body .former-principals-list{grid-template-columns:1fr;gap:12px}
+ html#sgv-public body .former-principal{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;align-items:start;padding:14px}
+ html#sgv-public body .former-principal>.school-photo-privacy{grid-column:1;grid-row:1/span 2;width:88px;margin:0}
+ html#sgv-public body .former-principal h3{grid-column:2;grid-row:1;margin:0 0 8px;min-height:0;font-size:19px;line-height:26px}
+ html#sgv-public body .former-principal>div.former-principal__details{display:block;grid-column:2;grid-row:2}
+}
+
+/* 2. Event photographs: small everywhere, smaller still on phones. */
+html#sgv-public body .atelier-event-cover{display:block;max-width:360px;margin:0 0 32px;padding:0;background:var(--field)}
+html#sgv-public body .atelier-event-cover img{display:block;width:100%;height:auto;max-height:240px;object-fit:cover}
+html#sgv-public body .atelier-editorial-gallery{display:grid;columns:auto;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:32px 0}
+html#sgv-public body .atelier-editorial-gallery figure{margin:0;padding:0;background:var(--field)}
+html#sgv-public body .atelier-editorial-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:180px;object-fit:cover}
+
+@media(max-width:600px){
+ html#sgv-public body .event-approved-photos,
+ html#sgv-public body .atelier-editorial-gallery{columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ html#sgv-public body .event-approved-photos img,
+ html#sgv-public body .atelier-editorial-gallery img{aspect-ratio:1/1;height:auto;max-height:112px;object-fit:cover}
+ html#sgv-public body .atelier-event-cover{max-width:160px;margin-bottom:24px}
+ html#sgv-public body .atelier-event-cover img{max-height:120px}
+ /* cover thumbnail on event cards (homepage, lists) */
+ html#sgv-public body .event-card .event-card__image{display:block;width:112px;height:112px;aspect-ratio:1/1;max-height:none;margin:16px}
+ html#sgv-public body .event-card .event-card__image img{width:100%;height:100%;max-height:none;object-fit:cover}
+ html#sgv-public body .event-card .event-card__image:empty{display:none}
+ /* events page tiles: two per row */
+ html#sgv-public body .atelier-event-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ html#sgv-public body .atelier-event-mosaic .atelier-event-image{aspect-ratio:1/1!important;max-height:140px}
+ html#sgv-public body .atelier-event-mosaic .atelier-event-image img{max-height:140px}
+ html#sgv-public body .atelier-event-mosaic .atelier-event-tile strong{font-size:17px;line-height:1.3}
+ /* homepage school gallery */
+ html#sgv-public body .school-gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ html#sgv-public body .school-gallery__grid .school-photo-privacy{aspect-ratio:1/1;max-height:140px}
+ html#sgv-public body .school-gallery__grid img{max-height:140px;object-fit:cover}
+}
+
+/* 3. Photograph protection: images ignore touch/pointer, no callout, no selection. */
+html#sgv-public body img[data-sgv-protected]{
+ pointer-events:none;-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+html#sgv-public body :is(.school-photo-privacy,.event-card__image,.atelier-event-image):has(img[data-sgv-protected]){
+ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* Shield: all photographs go blank when the page loses focus, on screenshot keys and in print. */
+html#sgv-public.sgv-shield body img[data-sgv-protected]{filter:blur(28px) brightness(.35);transition:none}
+html#sgv-public.sgv-shield body :is(.event-card__image,.atelier-event-image,.school-photo-privacy,.atelier-event-cover,.atelier-editorial-gallery figure,.event-approved-photos figure):has(img[data-sgv-protected]){background:#111!important}
+@media print{html#sgv-public body img[data-sgv-protected]{display:none!important}}
+
+/* 4. Page links (News and Achievements): large, easy to tap. */
+html#sgv-public body .navigation.pagination{display:block;clear:both;width:100%;margin:40px 0 0}
+html#sgv-public body .navigation.pagination .screen-reader-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html#sgv-public body .nav-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+html#sgv-public body .nav-links .page-numbers{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:48px;min-height:48px;padding:0 16px;border:1px solid var(--line,#c9cbc3);border-radius:8px;background:#fff;color:var(--ink,#1d1f1c);font:600 16px/1 Manrope,sans-serif;text-decoration:none}
+html#sgv-public body .nav-links a.page-numbers:hover,html#sgv-public body .nav-links a.page-numbers:focus-visible{background:var(--ink,#1d1f1c);border-color:var(--ink,#1d1f1c);color:#fff;outline:0}
+html#sgv-public body .nav-links .page-numbers.current{background:var(--ink,#1d1f1c);border-color:var(--ink,#1d1f1c);color:#fff}
+html#sgv-public body .nav-links .page-numbers.dots{border-color:transparent;background:transparent;min-width:24px;padding:0}
+html#sgv-public body .nav-links .page-numbers:is(.prev,.next){min-width:112px}
+@media(max-width:600px){html#sgv-public body .nav-links .page-numbers:is(.prev,.next){flex:1 1 40%}}
+
+/* v115.4: Extend the existing desktop/focus privacy shield to inline CSS photo backgrounds.
+   This is a best-effort deterrent, not iPhone screenshot prevention. */
+/* v133: inline CSS photo backgrounds are no longer protected. */

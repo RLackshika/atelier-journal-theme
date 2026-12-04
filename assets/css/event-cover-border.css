@@ -1,0 +1,433 @@
+/* v144: event cards and staff group photo cards.
+   - Event cards: every cover is the same 4:3 size, the photograph fills it edge to edge; title, date badge and
+     arrow line up across each row.
+   - Event cards: green border on the cover, soft shadow, and on hover / tap / keyboard focus the card lifts,
+     a dark forest line draws across the top, a light sweeps over the photograph and the photograph eases in.
+   - Staff group photos sit in an elegant card with padding on every side, so no text touches the border.
+   Loaded after every other stylesheet. Movement is switched off for visitors who prefer reduced motion. */
+
+/* ======================================================= Event cards */
+/* Every cover is the same 4:3 size. The photograph fills it edge to edge (no empty bands). Titles, date badges
+   and the arrow line up across a row; the arrow is pinned to the bottom so no card looks empty. */
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed){
+  position:relative;overflow:hidden!important;outline:0!important;
+  display:flex!important;flex-direction:column;
+  padding:clamp(12px,1.3vw,16px)!important;
+  background:linear-gradient(165deg,#f7fcf9 0%,#cfe5d8 50%,#9ec9b0 100%)!important;
+  border-radius:14px!important;
+  border:1px solid #9fc4b0!important;
+  box-shadow:0 1px 2px rgba(14,58,45,.06),0 12px 24px -18px rgba(14,58,45,.4)!important;
+  text-align:center;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease;
+}
+/* the link of a home-page card fills the card */
+html#sgv-public:root:root:root body .event-card.event-card--framed>.sgv-event-link{display:flex;flex-direction:column;flex:1;align-items:stretch;min-width:0}
+/* top line: dark forest, draws across on hover / tap */
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed)::before{
+  content:""!important;display:block!important;position:absolute;inset:0 0 auto 0;width:auto!important;height:3px!important;margin:0!important;border:0!important;border-radius:0!important;z-index:3;pointer-events:none;
+  background:#0e3a2d;
+  transform:scaleX(.18);transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within){
+  transform:translateY(-5px)!important;border-color:#0e3a2d!important;
+  box-shadow:0 2px 4px rgba(14,58,45,.08),0 22px 34px -18px rgba(14,58,45,.5)!important;
+}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within)::before{transform:scaleX(1)}
+
+/* cover: same size on every card */
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):has(img){
+  box-sizing:border-box!important;order:-1;
+  position:relative;display:block!important;container-type:normal!important;
+  inline-size:100%!important;width:100%!important;max-width:100%!important;
+  aspect-ratio:4/3!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0 0 16px!important;padding:0!important;overflow:hidden!important;
+  border:2px solid var(--event-ring,#0e3a2d)!important;border-radius:8px!important;
+  background:#e3eee7!important;
+  box-shadow:0 10px 18px -12px rgba(14,58,45,.6)!important;
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>.sgv-plate{display:contents!important}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>img,
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>.sgv-plate>img{
+  position:absolute!important;inset:0!important;display:block!important;
+  inline-size:100%!important;block-size:100%!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;aspect-ratio:auto!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+  object-fit:cover!important;object-position:center 35%!important;
+  transform:scale(1)!important;transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+/* light sweep over the photograph */
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):has(img)::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);
+  transform:translateX(-130%);
+}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within) :is(.atelier-event-image,.event-card__image)>:is(img,.sgv-plate>img){transform:scale(1.06)!important}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within) :is(.atelier-event-image,.event-card__image):has(img){border-color:#0e3a2d!important;box-shadow:0 14px 22px -12px rgba(14,58,45,.7)!important}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within) :is(.atelier-event-image,.event-card__image):has(img)::after{transform:translateX(130%);transition:transform .9s ease}
+
+/* text block: title in two reserved lines, date as a badge */
+html#sgv-public:root:root:root body .event-card.event-card--framed .event-card__body{display:flex;flex-direction:column;align-items:center;flex:1;text-align:center;gap:10px;padding:0!important}
+html#sgv-public:root:root:root body .event-card.event-card--framed .event-card__heading{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed) :is(.atelier-event-tile>strong,.event-card__heading h3,h3){
+  display:flex;align-items:center;justify-content:center;width:100%;
+  min-height:2.7em;margin:0 0 10px!important;padding:0!important;
+  font-size:clamp(17px,1.5vw,21px)!important;line-height:1.35!important;text-align:center;
+  overflow-wrap:anywhere;color:#14291f;transition:color .3s ease;
+}
+html#sgv-public:root:root:root body .atelier-event-tile>strong{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:2.7em;margin:0 0 10px!important;padding:0!important;font-size:clamp(17px,1.5vw,21px)!important;line-height:1.35!important;text-align:center;overflow-wrap:anywhere;color:#14291f;transition:color .3s ease}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within) :is(strong,h3){color:#0e3a2d}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed) :is(.atelier-event-tile>small,.event-card__date,.event-card__place){
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+  width:auto!important;max-width:100%;margin:0 auto!important;padding:4px 14px!important;
+  border:1px solid #c3d8cc!important;border-radius:999px!important;background:#eef5f0!important;
+  color:#0e3a2d!important;font:600 13px/20px Manrope,system-ui,sans-serif!important;letter-spacing:.02em;text-align:center;
+}
+html#sgv-public:root:root:root body .atelier-event-tile>small{margin:0 auto 16px!important}
+/* arrow button, pinned to the bottom of every card (no words, so it works in English and Tamil) */
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)::after{
+  content:"\2192"!important;display:grid!important;place-items:center;flex:none;order:5;
+  width:34px;height:34px;margin:auto auto 0!important;padding:0!important;position:static!important;inset:auto!important;
+  border:1px solid #c3d8cc;border-radius:50%;background:#fff;color:#0e3a2d;
+  font:600 17px/1 system-ui,sans-serif;
+  transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease;
+}
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within) :is(.sgv-event-link,.atelier-event-tile)::after,
+html#sgv-public:root:root:root body .atelier-event-tile:is(:hover,.sgv-tap,:focus-visible)::after{background:#0e3a2d;border-color:#0e3a2d;color:#fff;transform:translateX(3px)}
+
+/* soft entrance (fill-mode "backwards" so hover is never blocked afterwards) */
+@keyframes sgv-card-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed){animation:sgv-card-rise .6s cubic-bezier(.2,.7,.2,1) backwards}
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):nth-child(2){animation-delay:.07s}
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):nth-child(3){animation-delay:.14s}
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):nth-child(4){animation-delay:.21s}
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):nth-child(n+5){animation-delay:.28s}
+}
+@media (prefers-reduced-motion:reduce){
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed){transition:none}
+  html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed):is(:hover,.sgv-tap,:focus-within){transform:none!important}
+  html#sgv-public:root:root:root body :is(.atelier-event-image,.event-card__image)>:is(img,.sgv-plate>img){transform:none!important;transition:none}
+  html#sgv-public:root:root:root body :is(.atelier-event-image,.event-card__image):has(img)::after{display:none}
+}
+
+/* ======================================================= Photographs inside an event page */
+/* Justified rows: photographs in a row share one height and the row fills the full width, with one small equal gap
+   between neighbours. Each figure carries its photograph's ratio (--r, written by the server), so this works before
+   any script runs; assets/js/photo-layout.js only keeps a short last row from stretching. */
+html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery){
+  --h:clamp(90px,9vw,125px);--g:6px;max-width:min(100%,720px);
+  display:flex!important;flex-flow:row wrap;align-items:flex-start;justify-content:flex-start;
+  gap:var(--g)!important;column-gap:var(--g)!important;row-gap:var(--g)!important;columns:auto!important;grid-template-columns:none!important;
+  margin:0 0 32px!important;
+}
+html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure{
+  --r:1.3333;
+  position:relative;display:block!important;box-sizing:border-box;container-type:normal!important;
+  flex:var(--r) 1 calc(var(--r) * var(--h))!important;
+  width:auto!important;min-width:0!important;max-width:calc(var(--r) * var(--h) * 1.4)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:var(--r)!important;
+  margin:0!important;padding:0!important;overflow:hidden;line-height:0;
+  background:#e3eee7!important;
+  border:0!important;border-radius:6px!important;
+  box-shadow:0 1px 3px rgba(24,40,32,.18)!important;--mat:0px;
+}
+html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure.sgv-last-row{flex-grow:0!important}
+html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure>.sgv-plate{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure>img,
+html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure>.sgv-plate>img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;
+  object-fit:cover!important;object-position:center!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+@media (max-width:600px){
+  html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery){--h:clamp(80px,26vw,118px);--g:5px}
+  html#sgv-public:root:root:root:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure{max-width:calc(var(--r) * var(--h) * 1.45)!important}
+}
+
+/* ======================================================= Staff group photo card */
+html#sgv-public:root:root body .teacher-album{
+  position:relative;box-sizing:border-box;
+  width:fit-content;max-width:100%;min-width:0;
+  margin:0 0 clamp(22px,3vw,38px);
+  padding:clamp(20px,2.6vw,32px)!important;
+  background:linear-gradient(165deg,#fff 0%,#f2f8f4 52%,#e2eee7 100%)!important;
+  border:1px solid #c3d8cc!important;border-radius:16px;
+  box-shadow:0 1px 2px rgba(14,58,45,.06),0 18px 34px -24px rgba(14,58,45,.45)!important;
+  overflow:hidden;
+  transition:box-shadow .35s ease,border-color .35s ease,transform .35s cubic-bezier(.2,.7,.2,1);
+}
+html#sgv-public:root:root body .teacher-album::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;
+  background:#0e3a2d;
+}
+html#sgv-public:root:root body .teacher-album:is(:hover,.sgv-tap,:focus-within){
+  border-color:#0e3a2d!important;
+  box-shadow:0 2px 4px rgba(14,58,45,.08),0 24px 40px -22px rgba(14,58,45,.5)!important;
+  transform:translateY(-3px);
+}
+/* title and year: padded, wrap inside the card, and never widen it */
+html#sgv-public:root:root body .teacher-album>header{
+  width:0;min-width:100%;box-sizing:border-box;
+  margin:0 0 18px!important;padding:0 0 14px!important;
+  border:0!important;border-bottom:1px solid #dfeae3!important;background:none!important;
+}
+html#sgv-public:root:root body .teacher-album>header h3{margin:0 0 8px!important;padding:0;overflow-wrap:anywhere;word-break:normal;color:#14291f}
+html#sgv-public:root:root body .teacher-album>header .teacher-album__year{
+  display:inline-block;margin:0!important;padding:3px 14px;
+  border:1px solid #c3d8cc;border-radius:999px;background:#eef5f0;color:#0e3a2d;
+  font:600 14px/22px Manrope,system-ui,sans-serif;letter-spacing:.02em;
+}
+html#sgv-public:root:root body .teacher-album>.teacher-album__photos{display:grid;gap:18px;justify-items:start;min-width:0}
+/* the photograph: framed, exactly its own size */
+html#sgv-public:root:root body .teacher-album__photos figure{
+  --cap:380px;--mat:0px;
+  display:block;box-sizing:border-box;width:fit-content!important;max-width:100%!important;height:auto!important;
+  margin:0;padding:0!important;line-height:0;overflow:hidden;
+  background:transparent!important;
+  border:2px solid var(--event-ring,#0e3a2d)!important;border-radius:8px!important;
+  box-shadow:0 10px 18px -14px rgba(14,58,45,.55)!important;
+}
+html#sgv-public:root:root body .teacher-album__photos figure img{
+  display:block;box-sizing:border-box;
+  width:calc(var(--cap,380px) * var(--r,1.3333))!important;max-width:100%!important;
+  height:auto!important;max-height:none!important;aspect-ratio:auto!important;
+  object-fit:fill!important;margin:0;border:0!important;border-radius:0!important;
+}
+/* description under the photographs */
+html#sgv-public:root:root body .teacher-album>p:not(.teacher-album__year){
+  width:0;min-width:100%;box-sizing:border-box;
+  margin:18px 0 0!important;padding:14px 0 0!important;
+  border-top:1px solid #dfeae3;overflow-wrap:anywhere;color:var(--muted,#4b5f55);
+}
+@media (max-width:600px){
+  html#sgv-public:root:root body .teacher-album{padding:18px!important;border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html#sgv-public:root:root body .teacher-album{transition:none}
+  html#sgv-public:root:root body .teacher-album:is(:hover,.sgv-tap,:focus-within){transform:none}
+}
+@media print{
+  html#sgv-public:root:root:root body :is(.atelier-event-image,.event-card__image):has(img){box-shadow:none!important}
+  html#sgv-public:root:root body .teacher-album{box-shadow:none!important}
+}
+
+/* v148: hover / tap on event cards and staff group photo cards is dark forest only (no gold outline or border). */
+html#sgv-public:root:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed,.teacher-album):is(:hover,.sgv-tap,:focus-within){outline:0!important;outline-offset:0!important}
+
+/* ======================================================= Page navigation: dark forest line, no gold */
+html#sgv-public:root:root:root body .site-nav .atelier-nav-list>li>a::after{background:#0e3a2d!important}
+html#sgv-public:root:root:root body .site-nav a:is(:hover,:focus-visible,.sgv-tap),
+html#sgv-public:root:root:root body .site-nav :is(.current-menu-item>a,a[aria-current=page]){text-decoration-color:#0e3a2d!important}
+
+/* ======================================================= Reading-progress lines: dark forest, no gold */
+html#sgv-public:root:root:root body .hm-reading-meter>span,
+html#sgv-public:root:root:root body .hm-timeline-meter>span{background:#0e3a2d!important}
+html#sgv-public:root:root:root body .hm-timeline-meter{background:rgba(14,58,45,.15)!important}
+html#sgv-public:root:root:root body .sgv-progress i{background:#0e3a2d!important}
+
+/* ======================================================= School book cards: gradient card with a dark forest hover */
+html#sgv-public:root:root:root body .sgv-book{
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#fff 0%,#e6f2eb 52%,#c9e0d3 100%)!important;
+  border:1px solid #b5d2c2!important;border-radius:14px!important;
+  box-shadow:0 1px 2px rgba(14,58,45,.06),0 12px 24px -18px rgba(14,58,45,.4);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease;
+}
+html#sgv-public:root:root:root body .sgv-book::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;z-index:3;pointer-events:none;
+  background:#0e3a2d;transform:scaleX(.18);transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+html#sgv-public:root:root:root body .sgv-book:is(:hover,.sgv-tap,:focus-visible){
+  transform:translateY(-5px);border-color:#0e3a2d!important;outline:0!important;
+  box-shadow:0 2px 4px rgba(14,58,45,.08),0 22px 34px -18px rgba(14,58,45,.5)!important;
+}
+html#sgv-public:root:root:root body .sgv-book:is(:hover,.sgv-tap,:focus-visible)::before{transform:scaleX(1)}
+html#sgv-public:root:root:root body .sgv-book__text strong{color:#14291f}
+html#sgv-public:root:root:root body .sgv-book__go{color:#0e3a2d;text-decoration-color:#0e3a2d}
+@media(prefers-reduced-motion:reduce){
+  html#sgv-public:root:root:root body .sgv-book{transition:none}
+  html#sgv-public:root:root:root body .sgv-book:is(:hover,.sgv-tap,:focus-visible){transform:none}
+}
+@media print{html#sgv-public:root:root:root body .sgv-book{box-shadow:none}html#sgv-public:root:root:root body .sgv-book::before{display:none}}
+
+/* ======================================================= School Profile page: information, student figures, achievements */
+/* School information: one gradient panel holding lifted fact cards */
+html#sgv-public:root:root:root body .school-profile-v8 .school-information-grid.school-facts-ledger{
+  background:linear-gradient(165deg,#f7fcf9 0%,#e2eee7 100%);
+  border:1px solid #c3d8cc;border-radius:16px;
+  box-shadow:0 1px 2px rgba(14,58,45,.06),0 18px 34px -24px rgba(14,58,45,.45);
+}
+html#sgv-public:root:root:root body .school-profile-v8 .school-facts-ledger>.school-fact:not(.school-fact--address){
+  background:linear-gradient(165deg,#fff 0%,#e6f2eb 100%);
+  border:1px solid #b5d2c2;border-top:4px solid #0e3a2d;border-radius:12px;
+  box-shadow:0 1px 2px rgba(14,58,45,.05),0 10px 18px -16px rgba(14,58,45,.4);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;
+}
+html#sgv-public:root:root:root body .school-profile-v8 .school-facts-ledger>.school-fact:not(.school-fact--address):is(:hover,.sgv-tap,:focus-within){
+  transform:translateY(-4px);border-color:#0e3a2d;outline:0;
+  box-shadow:0 2px 4px rgba(14,58,45,.08),0 18px 28px -16px rgba(14,58,45,.5);
+}
+/* the address tile: dark forest gradient */
+html#sgv-public:root:root:root:root:root:root:root:root:root:root body .school-profile-v8 .school-facts-ledger>.school-fact--address{
+  background:linear-gradient(135deg,#165f50 0%,#0e3a2d 60%,#0a2d23 100%)!important;
+  border-color:#0e3a2d!important;border-radius:12px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 24px -16px rgba(14,58,45,.7)!important;
+}
+
+/* Student figures: section cards, annual records and number tiles */
+html#sgv-public:root:root:root body .profile-student-section :is(.atelier-student-group,.annual-figures){
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#fff 0%,#f2f8f4 52%,#e2eee7 100%)!important;
+  border:1px solid #c3d8cc!important;border-radius:14px!important;
+  box-shadow:0 1px 2px rgba(14,58,45,.06),0 14px 26px -20px rgba(14,58,45,.45)!important;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;
+}
+html#sgv-public:root:root:root body .profile-student-section :is(.atelier-student-group,.annual-figures)::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;background:#0e3a2d;pointer-events:none;
+}
+html#sgv-public:root:root:root body .profile-student-section :is(.atelier-student-group,.annual-figures):is(:hover,.sgv-tap,:focus-within){
+  transform:translateY(-4px);border-color:#0e3a2d!important;
+  box-shadow:0 2px 4px rgba(14,58,45,.08),0 22px 34px -20px rgba(14,58,45,.5)!important;
+}
+html#sgv-public:root:root:root body .profile-student-section .annual-figures{padding-top:clamp(24px,3vw,36px)}
+html#sgv-public:root:root:root body .profile-student-section .annual-heading h3{color:#0e3a2d}
+html#sgv-public:root:root:root body .profile-student-section .annual-heading span{
+  padding:4px 14px;border:1px solid #c3d8cc;border-radius:999px;background:#eef5f0;color:#0e3a2d;font:600 13px/20px Manrope,system-ui,sans-serif;
+}
+html#sgv-public:root:root:root body .profile-student-section .profile-facts>div{
+  padding:14px 16px;border:1px solid #c3d8cc;border-radius:12px;background:#fff;
+  box-shadow:0 8px 14px -12px rgba(14,58,45,.4);
+}
+html#sgv-public:root:root:root body .profile-student-section :is(.profile-facts strong,.atelier-student-numbers dd){color:#0e3a2d}
+
+/* School achievements on the profile page: each one a lifted gradient card */
+html#sgv-public:root:root:root body .profile-achievements .school-achievement-grid{display:grid;gap:clamp(14px,2vw,22px)}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement{
+  position:relative;overflow:hidden;box-sizing:border-box;
+  gap:clamp(16px,2.4vw,32px);padding:clamp(16px,2.2vw,26px);
+  background:linear-gradient(165deg,#fff 0%,#f2f8f4 52%,#e2eee7 100%);
+  border:1px solid #c3d8cc;border-radius:14px;
+  box-shadow:0 1px 2px rgba(14,58,45,.06),0 14px 26px -20px rgba(14,58,45,.45);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease;
+}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:4px;background:#0e3a2d;transform:scaleX(.18);transform-origin:center;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);pointer-events:none;
+}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement:is(:hover,.sgv-tap,:focus-within){
+  transform:translateY(-4px);border-color:#0e3a2d;outline:0;
+  box-shadow:0 2px 4px rgba(14,58,45,.08),0 22px 34px -20px rgba(14,58,45,.5);
+}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement:is(:hover,.sgv-tap,:focus-within)::before{transform:scaleX(1)}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement h3 a{color:#0e3a2d;text-decoration:none}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement .achievement-date{
+  display:inline-block;margin:0 0 10px;padding:3px 12px;border:1px solid #c3d8cc;border-radius:999px;background:#eef5f0;color:#0e3a2d;font:600 13px/20px Manrope,system-ui,sans-serif;
+}
+html#sgv-public:root:root:root body .profile-achievements .profile-achievement .text-link{color:#0e3a2d}
+@media(prefers-reduced-motion:reduce){
+  html#sgv-public:root:root:root body :is(.school-profile-v8 .school-fact,.profile-student-section :is(.atelier-student-group,.annual-figures),.profile-achievements .profile-achievement){transition:none}
+  html#sgv-public:root:root:root body :is(.school-profile-v8 .school-fact,.profile-student-section :is(.atelier-student-group,.annual-figures),.profile-achievements .profile-achievement):is(:hover,.sgv-tap,:focus-within){transform:none}
+}
+@media print{
+  html#sgv-public:root:root:root body :is(.school-profile-v8 .school-facts-ledger,.school-profile-v8 .school-fact,.profile-student-section :is(.atelier-student-group,.annual-figures),.profile-achievements .profile-achievement){box-shadow:none!important}
+}
+
+/* ======================================================= Milestones (About page): a paper register */
+/* No panel and no boxes. The years are the one rich element: large serif numerals in #324D3E, hung in a left column like a
+   register. A fine line and small solid dots join the entries; a hairline separates the text of each entry. */
+html#sgv-public:root:root:root:root body .atelier-milestones .school-history{
+  --ms-green:#324D3E;--ms-ink:#1f2e26;--ms-rule:rgba(50,77,62,.16);--ms-line:rgba(50,77,62,.4);
+  --ms-year:168px;--ms-gap:28px;--ms-dot:16px;
+  position:relative;margin:clamp(8px,1.4vw,16px) 0 0;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;transition:none;overflow:visible;
+}
+html#sgv-public:root:root:root:root body .atelier-milestones .school-history::before{display:none}
+/* first and last year: a small ruler above the register */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-range{display:flex;align-items:center;gap:16px;margin:0 0 clamp(8px,1.2vw,16px)}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-range span:not(.history-range-line){
+  flex:none;padding:0;border:0;background:none;
+  font:500 14px/20px Manrope,system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-range-line{flex:1;height:1px;background:var(--ms-line);opacity:1}
+/* entries */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-route{list-style:none;margin:0;padding:0}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop{
+  position:relative;display:grid;
+  grid-template-columns:var(--ms-year) var(--ms-dot) minmax(0,1fr);column-gap:var(--ms-gap);
+  align-items:center;padding-block:clamp(16px,2vw,24px);border:0;
+}
+/* the line through the dots */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop::before{
+  content:"";position:absolute;pointer-events:none;
+  left:calc(var(--ms-year) + var(--ms-gap) + var(--ms-dot) / 2 - .5px);top:0;bottom:0;width:1px;background:var(--ms-line);
+}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:first-child::before{top:50%}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:last-child::before{bottom:50%}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:only-child::before{display:none}
+/* the hairline under the text of each entry (not under the year, not on the last entry) */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop::after{
+  content:"";position:absolute;pointer-events:none;
+  left:calc(var(--ms-year) + var(--ms-gap) * 2 + var(--ms-dot));right:0;bottom:0;height:1px;background:var(--ms-rule);
+}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:last-child::after{display:none}
+/* the dot */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-pin{
+  position:relative;z-index:1;justify-self:center;align-self:center;box-sizing:border-box;
+  width:9px!important;height:9px!important;border-radius:50%;
+  background:var(--ms-green)!important;border:0;box-shadow:none;transition:none;
+}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-pin>span{display:none}
+/* the year: large serif numerals, no box. An unknown year leaves the slot empty so rows still line up. */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-date{min-width:0;text-align:right}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-year{
+  display:block;margin:0;padding:0;min-height:1em;
+  background:none;border:0;border-radius:0;box-shadow:none;transform:none;
+  font:400 clamp(34px,4vw,52px)/1.1 var(--serif,Newsreader,Georgia,serif);
+  font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;text-align:right;
+}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-year::before,
+html#sgv-public:root:root:root:root body .atelier-milestones .history-year::after{content:none;display:none}
+/* the text: serif, comfortable, plain */
+html#sgv-public:root:root:root:root body .atelier-milestones .history-story{padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+html#sgv-public:root:root:root:root body .atelier-milestones .history-story p{
+  margin:0;max-width:60ch;
+  font:400 clamp(18px,1.6vw,21px)/1.55 var(--serif,Newsreader,Georgia,serif);letter-spacing:0;
+}
+/* colour, with extra weight so no other colour rule can change it */
+html#sgv-public:root:root:root:root:root body .atelier-milestones .school-history .history-year{
+  color:#324D3E!important;-webkit-text-fill-color:#324D3E!important;
+}
+html#sgv-public:root:root:root:root:root body .atelier-milestones .school-history :is(.history-story,.history-story p){
+  color:#1f2e26!important;-webkit-text-fill-color:#1f2e26!important;transition:color .2s ease;
+}
+html#sgv-public:root:root:root:root:root body .atelier-milestones .school-history .history-range span:not(.history-range-line){
+  color:#324D3E!important;-webkit-text-fill-color:#324D3E!important;
+}
+@media(hover:hover){
+  html#sgv-public:root:root:root:root:root body .atelier-milestones .school-history .history-stop:hover .history-story p{color:#0e3a2d!important;-webkit-text-fill-color:#0e3a2d!important}
+}
+/* phones: the line and dots on the left, the year above its text */
+@media(max-width:600px){
+  html#sgv-public:root:root:root:root body .atelier-milestones .school-history{--ms-dot:9px;--ms-gap:16px}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop{
+    grid-template-columns:var(--ms-dot) minmax(0,1fr);grid-template-areas:"pin date" "pin story";
+    row-gap:4px;align-items:start;padding-block:16px;
+  }
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop>.history-pin{grid-area:pin;align-self:start;margin-top:12px}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop>.history-date{grid-area:date;text-align:left}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop>.history-story{grid-area:story}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop::before{left:calc(var(--ms-dot) / 2 - .5px)}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:first-child::before{top:32px}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:last-child::before{top:0;bottom:auto;height:32px}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop::after{left:calc(var(--ms-dot) + var(--ms-gap))}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-year{font-size:32px;text-align:left;min-height:0}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:has(.history-year:empty)>.history-date{display:none}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:has(.history-year:empty)>.history-pin{align-self:center;margin-top:0}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-stop:has(.history-year:empty){grid-template-areas:"pin story"}
+  html#sgv-public:root:root:root:root body .atelier-milestones .history-story p{font-size:18px}
+}
+@media print{
+  html#sgv-public:root:root:root:root:root body .atelier-milestones .school-history :is(.history-year,.history-story,.history-story p,.history-range span:not(.history-range-line)){color:#000!important;-webkit-text-fill-color:#000!important}
+}

@@ -1,0 +1,29 @@
+/* v129: the former-principal hover effect for the Vision, Mission, Motto and Curriculum cards.
+   On hover (or keyboard focus inside the card): the card lifts, a gold keyline appears,
+   the shadow deepens and a green-and-gold ribbon slides across the top edge.
+   The gold keyline is an inset shadow, so nothing moves or resizes. */
+
+html#sgv-public body :is(.value-card,.details-grid>article){
+ position:relative;overflow:hidden;border-radius:12px;
+ transition:transform .28s var(--ease,cubic-bezier(.22,1,.36,1)),box-shadow .28s var(--ease,cubic-bezier(.22,1,.36,1))}
+html#sgv-public body :is(.value-card,.details-grid>article)::before{
+ content:"";position:absolute;inset:0 0 auto 0;height:6px;pointer-events:none;z-index:1;
+ background:linear-gradient(90deg,#244a3e 0 30%,#d8be88 30% 70%,#244a3e 70% 100%);
+ transform:scaleX(0);transform-origin:center;transition:transform .35s var(--ease,cubic-bezier(.22,1,.36,1))}
+
+@media(hover:hover){
+ html#sgv-public body :is(.value-card,.details-grid>article):hover{
+  transform:translateY(-4px);border-color:#d8be88;
+  box-shadow:inset 0 0 0 1px #d8be88,0 2px 4px rgba(24,57,47,.08),0 26px 40px -18px rgba(24,57,47,.45)}
+ html#sgv-public body :is(.value-card,.details-grid>article):hover::before{transform:scaleX(1)}
+}
+html#sgv-public body :is(.value-card,.details-grid>article):focus-within{
+ box-shadow:inset 0 0 0 1px #d8be88,0 2px 4px rgba(24,57,47,.08),0 26px 40px -18px rgba(24,57,47,.45)}
+html#sgv-public body :is(.value-card,.details-grid>article):focus-within::before{transform:scaleX(1)}
+
+@media(prefers-reduced-motion:reduce){
+ html#sgv-public body :is(.value-card,.details-grid>article),
+ html#sgv-public body :is(.value-card,.details-grid>article)::before{transition:none}
+ html#sgv-public body :is(.value-card,.details-grid>article):hover{transform:none}
+}
+@media print{html#sgv-public body :is(.value-card,.details-grid>article)::before{display:none}}

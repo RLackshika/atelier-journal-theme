@@ -1,0 +1,47 @@
+/* v117: link double-line fix, photograph zoom lock, protection message. */
+
+/* 1. One line under links, not two.
+   "Read more", "View event", "Open school profile" and similar links had a bottom
+   border (main.css, ui-v113.css) AND an underline (atelier-journal.css). The
+   underline is kept; the extra border is removed everywhere. */
+html#sgv-public body :is(.text-link,.strip-link),
+html#sgv-public body :is(.welcome,.principal-copy,.stats-feature,.values-section,.upcoming-section,.event-card,.atelier-highlight) :is(.text-link,.strip-link){
+ border-bottom:0!important;border-bottom-width:0!important;box-shadow:none!important;background-image:none!important}
+
+/* 2. Zoom lock on pages that contain protected photographs (class added by photo-protect.js). */
+html#sgv-public.sgv-no-zoom,html#sgv-public.sgv-no-zoom body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html#sgv-public body img[data-sgv-protected]{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* 3. Short message shown when zoom, saving or a screenshot is attempted. */
+.sgv-guard-toast{position:fixed;left:50%;bottom:24px;z-index:2147483000;max-width:min(92vw,420px);padding:12px 18px;border-radius:10px;background:#1d1f1c;color:#fff;font:600 15px/22px Manrope,system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.sgv-guard-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.sgv-guard-toast{transition:none}}
+
+/* 4. While the photographs are blurred, keep the blur above any hover or reveal effect. */
+html#sgv-public.sgv-shield body img[data-sgv-protected],html#sgv-public.sgv-zoomed body img[data-sgv-protected]{filter:blur(26px) brightness(.08)!important;transition:none!important}
+
+/* 5. v118: navigation links - one line only. The old hover border plus the underline made two. */
+html#sgv-public body .site-nav a,
+html#sgv-public body .site-nav a:hover,
+html#sgv-public body .site-nav a:focus-visible,
+html#sgv-public body .site-nav a[aria-current=page]{border-bottom:0!important;box-shadow:none}
+
+/* 6. v118: open mobile menu - never trap the page. */
+@media(max-width:1100px){
+ html#sgv-public body .site-nav{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ html#sgv-public.sgv-nav-open body::after{pointer-events:none}
+ html#sgv-public.sgv-nav-open,html#sgv-public.sgv-nav-open body{overflow:visible;height:auto}
+}
+
+/* 7. v119: restore the full box border on the Contact button in the menu (section 5 had removed its bottom edge). */
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child),
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):hover,
+html#sgv-public body .site-nav :is(.atelier-contact-menu>a,>a:last-child):focus-visible{border:1px solid var(--school-green)!important;border-radius:var(--control-radius)}
+
+/* 8. v133: backup watermark. If a protected copy could not be made on the server, the emblem is
+   tiled faintly over the photograph itself (photo-fit.css draws it, sized to the photograph only).
+   Photographs that already carry the built-in watermark (img.sgv-wm-photo) get no extra layer. */
+
+/* 9. v123: protected photographs are stored at very low resolution and stretched to fit,
+   so a screenshot (or a zoomed screenshot) holds only a few pixels of detail. */
+html#sgv-public body img.sgv-wm-photo{width:100%;height:auto;image-rendering:auto}

@@ -1,0 +1,570 @@
+/* About Us: elegant green editorial layer matching the Home page UI.
+   Loads last; scoped strictly to the About Us page (body.sgv-about-page).
+   Uses 8 :root selectors + !important on surface/ink pairs to beat Customizer
+   inline rules (7 :root) so text always has high contrast against its background. */
+
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page{
+ --ab-deep:#0e3a2d;
+ --ab-night:#0a2d23;
+ --ab-forest:#165f50;
+ --ab-sage:#dcebe3;
+ --ab-mist:#e7f1ec;
+ --ab-paper:#f4f9f6;
+ --ab-card:#fbfdfc;
+ --ab-ink:#14291f;
+ --ab-body:#24392f;
+ --ab-muted:#3b5246;
+ --ab-gold:#c5a46d;
+ --ab-gold-light:#e6d49b;
+ --ab-rule:rgba(14,58,45,.14);
+ --ab-shadow:0 1px 2px rgba(10,45,35,.05),0 14px 28px -22px rgba(10,45,35,.45);
+ --ab-shadow-up:0 2px 4px rgba(10,45,35,.06),0 26px 40px -24px rgba(10,45,35,.5);
+ --ab-ease:cubic-bezier(.22,1,.36,1);
+ background:var(--ab-paper)!important;
+ color:var(--ab-body)!important;
+}
+
+/* Typography & Eyebrows (aligned with Home page) */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page :is(.section-top h2,.values-section h2,.details-section h2,.sgv-person-section h2,.atelier-former-principals h2){
+ font-family:var(--serif,Georgia,serif);
+ font-weight:400;
+ letter-spacing:-.025em;
+ color:var(--ab-deep)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .section-top{
+ margin-bottom:clamp(28px,4vw,48px);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .section-top h2,
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .values-section h2,
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-section h2{
+ font-size:clamp(30px,3.6vw,48px);
+ line-height:1.14;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .eyebrow{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.14em;
+ text-transform:uppercase;
+ text-decoration:none;
+ color:var(--ab-forest)!important;
+ margin-bottom:14px;
+}
+
+/* ==================================================================
+   1. HERO (.page-heading) — Split editorial forest banner
+   ================================================================== */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ background-color:var(--ab-deep)!important;
+ background-image:
+  linear-gradient(to top,rgba(6,32,24,.84),transparent 65%),
+  linear-gradient(100deg,rgba(6,32,24,.88),rgba(8,39,30,.65) 44%,rgba(8,39,30,.18) 78%),
+  var(--ab-banner-photo,url("../images/about-assembly.webp"))!important;
+ background-size:cover!important;
+ background-position:center 56%!important;
+ background-repeat:no-repeat!important;
+ border-bottom:1px solid rgba(230,212,155,.2);
+ padding-block:clamp(56px,7.5vw,108px) clamp(52px,6vw,88px);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading>.sgv-dots-canvas{
+ display:none!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading::before{
+ content:"";
+ display:block;
+ position:absolute;
+ inset:0;
+ z-index:0;
+ background:rgba(17,55,42,.08);
+ box-shadow:inset 0 1px rgba(255,255,255,.18);
+ backdrop-filter:blur(1px);
+ -webkit-backdrop-filter:blur(1px);
+ mask-image:none;
+ -webkit-mask-image:none;
+ pointer-events:none;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading>.shell{
+ display:block!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .school-banner__copy{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr)!important;
+ column-gap:clamp(32px,5.5vw,88px)!important;
+ row-gap:0!important;
+ align-items:end!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .school-banner__breadcrumbs{
+ grid-column:1!important;
+ grid-row:1!important;
+ margin:0 0 26px!important;
+ color:#a9c7b9!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .school-banner__breadcrumbs a{
+ color:var(--ab-gold-light)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .school-banner__breadcrumbs [aria-current=page]{
+ color:#f4f9f6!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .eyebrow{
+ grid-column:1!important;
+ grid-row:2!important;
+ display:inline-flex!important;
+ align-items:center;
+ gap:12px;
+ color:var(--ab-gold-light)!important;
+ letter-spacing:.16em;
+ margin:0 0 16px!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .eyebrow::before{
+ content:"";
+ width:28px;
+ height:1px;
+ background:var(--ab-gold-light);
+ opacity:.85;
+ flex:none;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading h1{
+ grid-column:1!important;
+ grid-row:3!important;
+ font-family:var(--serif,Georgia,serif);
+ font-weight:400;
+ letter-spacing:-.03em;
+ color:#ffffff!important;
+ font-size:clamp(44px,5.6vw,76px);
+ line-height:1.04;
+ max-width:12ch!important;
+ margin:0 0 20px!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading p:not(.eyebrow){
+ grid-column:1!important;
+ grid-row:4!important;
+ color:#d8eae0!important;
+ font-size:clamp(16px,1.35vw,19px);
+ line-height:1.75;
+ max-width:44ch!important;
+ margin:0!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump{
+ grid-column:1 / -1!important;
+ grid-row:5!important;
+ display:flex;
+ flex-flow:row wrap;
+ align-items:center;
+ gap:0 clamp(14px,2.2vw,36px);
+ margin:clamp(24px,3vw,42px) 0 0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading > .school-banner__sections{
+ display:none!important;
+}
+html#sgv-public body.sgv-about-page .page-heading > .shell{
+ position:relative;
+ z-index:1;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump a{
+ display:inline-flex;
+ align-items:center;
+ gap:.45em;
+ min-height:44px;
+ max-width:100%;
+ padding:0;
+ border:0!important;
+ border-radius:0;
+ background:transparent!important;
+ box-shadow:none!important;
+ color:#fff!important;
+ font-size:clamp(15px,1.1vw,17px);
+ font-weight:500;
+ text-decoration:none;
+ text-underline-offset:.3em;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump a:last-child{
+ border-bottom:0;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump a::after{
+ content:"→";
+ color:var(--ab-gold-light);
+ font-size:14px;
+ transition:transform .2s var(--ab-ease);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump a:hover{
+ color:var(--ab-gold-light)!important;
+ text-decoration:underline;
+ transform:none;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump a:hover::after{
+ transform:translateX(4px);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump a:focus-visible{
+ outline:2px solid var(--ab-gold-light);
+ outline-offset:4px;
+}
+@media (max-width:900px){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .page-heading .school-banner__copy{
+  display:block!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump{
+  margin-top:32px;
+ }
+}
+
+/* ==================================================================
+   2. FOUNDER & PRINCIPAL SECTIONS — Editorial spreads on #f4f9f6
+   ================================================================== */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person-section{
+ width:100%;
+ max-width:none;
+ margin:0;
+ padding-inline:max(clamp(16px,3.5vw,56px),calc((100% - 1320px)/2));
+ padding-block:clamp(60px,7.5vw,104px);
+ background:var(--ab-paper)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .section-top p:not(.eyebrow){
+ color:var(--ab-body)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__photo{
+ background:var(--ab-mist);
+ border:1px solid var(--ab-rule);
+ border-radius:6px!important;
+ padding:8px;
+ box-shadow:var(--ab-shadow);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__photo img{
+ border-radius:3px!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__id{
+ background:transparent!important;
+ border:0!important;
+ border-bottom:1px solid var(--ab-rule)!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ padding:18px 0 14px!important;
+ margin:0!important;
+ text-align:left!important;
+ inline-size:100%!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__id :is(strong,h3){
+ font-family:var(--serif,Georgia,serif);
+ font-weight:400;
+ font-size:clamp(22px,2.2vw,30px);
+ line-height:1.25;
+ color:var(--ab-deep)!important;
+ display:block;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__id :is(span,.founder-role){
+ display:block;
+ margin-top:6px;
+ font-size:14px;
+ font-weight:500;
+ color:var(--ab-forest)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__notes{
+ color:var(--ab-body)!important;
+ font-size:clamp(16px,1.2vw,17.5px);
+ line-height:1.85;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__notes :is(p,li,strong,em,a){
+ color:var(--ab-body)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__notes .sgv-message-lead,
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__notes .sgv-message-lead :is(strong,em,a){
+ font-family:var(--serif,Georgia,serif);
+ font-size:clamp(19px,1.65vw,23px);
+ line-height:1.6;
+ color:var(--ab-deep)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-notes--path .sgv-note{
+ border-color:var(--ab-rule);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-notes--path .sgv-note + .sgv-note{
+ margin-top:16px;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page #principal-message{
+ background:var(--ab-paper)!important;
+ border-top:1px solid var(--ab-rule);
+}
+
+/* ==================================================================
+   3. VISION & MISSION (#vision) — Light card beside Deep Green card
+   ================================================================== */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .values-section{
+ background-color:var(--ab-sage)!important;
+ background-image:
+  radial-gradient(ellipse at 4% 5%,rgba(255,255,255,.5),transparent 56%),
+  radial-gradient(ellipse at 95% 100%,rgba(22,95,80,.12),transparent 62%)!important;
+ background-size:100% 100%,100% 100%!important;
+ background-repeat:no-repeat!important;
+ padding-block:clamp(64px,8vw,108px);
+ border-block:1px solid var(--ab-rule);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-values{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(18px,2.4vw,28px);
+ margin-top:clamp(24px,3vw,40px);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card{
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ padding:clamp(28px,3.8vw,48px);
+ border-radius:8px;
+ box-shadow:var(--ab-shadow);
+ transition:transform .28s var(--ab-ease),box-shadow .28s var(--ab-ease),border-color .28s var(--ab-ease);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card h3{
+ font-family:var(--serif,Georgia,serif);
+ font-weight:400;
+ font-size:clamp(26px,2.5vw,34px);
+ line-height:1.2;
+ margin:0 0 18px;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card .sgv-vision-mission-stacked{
+ width:100%;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card .sgv-vision-mission-stacked p{
+ font-size:clamp(15.5px,1.2vw,17px);
+ line-height:1.8;
+ margin:0;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card .sgv-stacked-ta{
+ margin-top:16px!important;
+ padding-top:16px;
+}
+/* Vision: crisp white-green card */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--vision{
+ background:
+  radial-gradient(ellipse at 18% 8%,rgba(117,183,147,.35),transparent 58%),
+  radial-gradient(ellipse at 92% 90%,rgba(214,188,126,.25),transparent 56%),
+  var(--ab-card)!important;
+ border:1px solid var(--ab-rule);
+ color:var(--ab-body)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--vision h3{
+ color:var(--ab-deep)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--vision .sgv-stacked-en{
+ color:var(--ab-body)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--vision .sgv-stacked-ta{
+ border-top:1px solid var(--ab-rule);
+ color:var(--ab-forest)!important;
+}
+/* Mission: deep forest card matching Home motto / dark rest panels */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission{
+ background-color:var(--ab-deep)!important;
+ background-image:
+  radial-gradient(ellipse at 18% 8%,rgba(148,204,168,.2),transparent 58%),
+  radial-gradient(ellipse at 92% 90%,rgba(197,164,109,.16),transparent 56%)!important;
+ background-size:100% 100%,100% 100%!important;
+ background-repeat:no-repeat!important;
+ border:1px solid var(--ab-deep);
+ color:#f4f9f6!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission::before{
+ background:var(--ab-gold-light)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission h3{
+ color:#ffffff!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission .sgv-stacked-en,
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission p{
+ color:#f4f9f6!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission .sgv-stacked-ta{
+ border-top:1px solid rgba(230,212,155,.26);
+ color:#d8eae0!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card:is(:hover,.sgv-tap,:focus-within){
+ border-width:1px!important;
+ border-color:var(--hover-ring,var(--ab-forest))!important;
+ outline:0!important;
+ box-shadow:none!important;
+ transform:none!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card::before{
+ content:""!important;
+ position:absolute;
+ inset:0 0 auto;
+ width:100%!important;
+ height:1px!important;
+ transform:scaleX(0);
+ transform-origin:left;
+ transition:transform .55s ease-out;
+ pointer-events:none;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card:is(:hover,.sgv-tap,:focus-within)::before{
+ transform:scaleX(1);
+}
+@media (prefers-reduced-motion:reduce){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card::before{transition:none}
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card{
+ border-width:1px!important;
+}
+@media (hover:hover){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-value-card--mission:hover h3{
+  color:#ffffff!important;
+ }
+}
+
+/* ==================================================================
+   4. MILESTONES (#milestones) — Mist band matching Home archive feel
+   ================================================================== */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .atelier-milestones{
+ width:100%;
+ max-width:none;
+ margin:0;
+ padding-inline:max(clamp(16px,3.5vw,56px),calc((100% - 1320px)/2));
+ padding-block:clamp(60px,7.5vw,104px);
+ background:var(--ab-mist)!important;
+ border-top:1px solid var(--ab-rule);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .atelier-milestones .history-year{
+ font-family:var(--serif,Georgia,serif);
+ font-weight:400;
+ color:var(--ab-forest)!important;
+ -webkit-text-fill-color:var(--ab-forest)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .atelier-milestones .history-pin{
+ background:var(--ab-gold)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .atelier-milestones .history-story p{
+ color:var(--ab-ink)!important;
+ -webkit-text-fill-color:var(--ab-ink)!important;
+}
+
+/* ==================================================================
+   5. CURRICULUM (.details-section) — Sage band & clean card
+   ================================================================== */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-section{
+ background-color:var(--ab-sage)!important;
+ background-image:
+  radial-gradient(ellipse at 6% 8%,rgba(255,255,255,.48),transparent 56%),
+  radial-gradient(ellipse at 94% 96%,rgba(22,95,80,.1),transparent 60%)!important;
+ background-size:100% 100%,100% 100%!important;
+ background-repeat:no-repeat!important;
+ border-block:1px solid var(--ab-rule);
+ padding-block:clamp(60px,7.5vw,104px);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid:has(>article:only-child){
+ grid-template-columns:minmax(0,1fr);
+ max-width:860px;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid article{
+ background:var(--ab-card)!important;
+ border:1px solid var(--ab-rule);
+ border-radius:8px;
+ padding:clamp(28px,3.8vw,48px);
+ box-shadow:var(--ab-shadow);
+ color:var(--ab-body)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid > article:is(:hover,.sgv-tap,:focus-within){
+ border:1px solid var(--hover-ring,var(--ab-forest))!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid > article::before{
+ content:none!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid .section-index{
+ display:block;
+ margin-bottom:12px;
+ color:var(--ab-forest)!important;
+ font-weight:700;
+ letter-spacing:.14em;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid h3{
+ font-family:var(--serif,Georgia,serif);
+ font-weight:400;
+ font-size:clamp(24px,2.4vw,32px);
+ color:var(--ab-deep)!important;
+ margin-top:0;
+ margin-bottom:16px;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .details-grid article :is(p,li){
+ color:var(--ab-body)!important;
+}
+
+/* ==================================================================
+   6. FORMER PRINCIPALS (#leaders) — Pale green-white band & crisp cards
+   ================================================================== */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .atelier-former-principals{
+ width:100%;
+ max-width:none;
+ margin:0;
+ padding-inline:max(clamp(16px,3.5vw,56px),calc((100% - 1320px)/2));
+ padding-block:clamp(60px,7.5vw,104px);
+ background:var(--ab-paper)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .former-principal{
+ background:var(--ab-card)!important;
+ border:1px solid var(--ab-rule);
+ border-radius:8px;
+ box-shadow:var(--ab-shadow);
+ transition:transform .25s var(--ab-ease),box-shadow .25s var(--ab-ease);
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .former-principal h3{
+ color:var(--ab-deep)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .former-principal__period{
+ background:var(--ab-mist)!important;
+ border-color:var(--ab-rule)!important;
+ color:var(--ab-deep)!important;
+ font-weight:600;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .former-principal__role{
+ color:var(--ab-muted)!important;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .former-principal>.former-principal__portrait{
+ background:var(--ab-mist);
+ border:1px solid var(--ab-rule);
+ border-radius:4px;
+}
+@media (hover:hover){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .former-principal:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--ab-shadow-up)!important;
+ }
+}
+
+/* ==================================================================
+   7. CLEANUP & RESPONSIVE
+   ================================================================== */
+/* No highlighter effect on text: first sentence of founder & principal messages stays clean */
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page :is(.sgv-message-lead,.sgv-person-section mark,.sgv-person__notes mark){
+ background:none!important;
+ padding:0!important;
+ border-radius:0!important;
+ font-family:inherit;
+ font-size:inherit;
+ line-height:inherit;
+ box-decoration-break:slice;
+}
+html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .sgv-person__notes :is(strong,b){
+ font-weight:600;
+}
+
+@media (max-width:820px){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-values{
+  grid-template-columns:1fr;
+ }
+}
+@media (max-width:600px){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page .about-jump{
+  gap:0 18px;
+ }
+}
+@media (prefers-reduced-motion:reduce){
+ html#sgv-public:root:root:root:root:root:root:root:root body.sgv-about-page :is(.about-jump a,.about-value-card,.former-principal){
+  transition:none;
+ }
+}

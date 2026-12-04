@@ -1,0 +1,1636 @@
+/* v135: green-led palette. Replaces the cream, sand and clay surfaces with the crest green.
+
+   One family of colour, in steps:
+     deep   #0e3a2d   dark fields: utility bar, motto, hymn, school-at-a-glance panel
+     night  #0a2d23   footer
+     brand  #165f50   the crest green: links, buttons, the contact band
+     sage   #d3e6dc   strong light field
+     mist   #e7f1ec   light field
+     paper  #f4f9f6   page ground (a pale green-white, never cream)
+   Gold stays as the single warm accent, in fine lines and small labels only (crest gold).
+
+   Loaded after atelier-elegance.css. Colours chosen in Appearance > Customize > Colours are written
+   with !important at a higher specificity and still win over everything below. The crest medallion
+   on the motto panel stays cream on purpose: the crest image carries its own cream paper. */
+
+/* ================================================================== tokens */
+html#sgv-public:root{
+ --paper:#f4f9f6;
+ --white:#fbfdfc;
+ --sage:#e1eee7;
+ --field:#e7f1ec;
+ --line:#cde0d6;
+ --ink:#14291f;
+ --muted:#4a6256;
+ --moss:#4a6b59;
+ --deep:#0e3a2d;
+ --forest:#165f50;
+ /* the accent drives labels, dates, links, current-page marks, the contact button, copy buttons and the progress bar */
+ --accent:#0f4a3b;
+
+ --el-ink:#14291f;
+ --el-body:#34493d;
+ --el-muted:#4a6256;
+ --el-green:#165f50;
+ --el-green-deep:#0e3a2d;
+ --el-brass:#0f4a3b;
+ --el-ivory:#e7f1ec;
+ --el-mat:#d3e6dc;
+ --el-line:rgba(14,58,45,.13);
+ --el-shadow:0 1px 2px rgba(10,45,35,.05),0 14px 28px -22px rgba(10,45,35,.45);
+ --el-shadow-up:0 2px 4px rgba(10,45,35,.06),0 26px 40px -24px rgba(10,45,35,.5);
+}
+
+html#sgv-public:root body{
+ /* section bands: light, lighter, light, with the dark fields as the rests */
+ --band-strip:#d3e6dc;
+ --band-quick:#e7f1ec;
+ --band-welcome:#f4f9f6;
+ --band-vision:#dcebe3;
+ --band-principal:#f4f9f6;
+ --band-highlights:#e7f1ec;
+ --band-news:#dcebe3;
+ --band-events:#f4f9f6;
+ --band-gallery:#e7f1ec;
+ --band-hymn:#0e3a2d;
+ --band-cta:#165f50;
+
+ /* the four card tones, all green: mint, white-green, deep sage, teal-green */
+ --tone-mint:#d3e7db;  --ink-mint:#0f4637;
+ --tone-sand:#f8fbf9;  --ink-sand:#165040;
+ --tone-clay:#c3ddd0;  --ink-clay:#0c3a2d;
+ --tone-teal:#d0e4df;  --ink-teal:#0f4a46;
+}
+
+/* ================================================================== bands that name a colour directly */
+html#sgv-public:root body .values-section{background:var(--band-vision)}
+html#sgv-public:root body .page-heading{background:#dcebe3;border-bottom:0}
+html#sgv-public:root body .atelier-nav-list .sub-menu{background:#fbfdfc;border-color:#cde0d6}
+html#sgv-public:root body .value-card--accent{background:#e1eee7}
+html#sgv-public:root body .value-card--warm:not(.home-values-v86__motto){background:#d3e6dc}
+html#sgv-public:root body .form-notice{background:#e1eee7;color:#14291f}
+html#sgv-public:root body .former-principal{background:#e7f1ec}
+html#sgv-public:root body :is(.founder-photo,.stats-feature__image){background:#eef5f1}
+html#sgv-public:root body :is(.hero-gallery__frame,.hero-slide img,.journal-hero--school .hero-gallery,.journal-hero--school .hero-slide img){background:#dcebe3}
+html#sgv-public:root body :is(.book-toolbar,.document-reader button){background:#f4f9f6}
+
+/* ================================================================== utility bar, header, footer */
+html#sgv-public:root body .utility-bar{background:#0e3a2d;color:#cfe2d8;border-bottom:0}
+html#sgv-public:root body .utility-bar a{color:#e7f1ec}
+html#sgv-public:root body .site-header{background:#fbfdfc;border-bottom:0}
+html#sgv-public:root body .site-footer{background:#0a2d23;color:#e7f1ec}
+html#sgv-public:root body .footer-school{color:#f4f9f6}
+html#sgv-public:root body .site-footer h3{color:#cfe2d8}
+html#sgv-public:root body .site-footer p{color:#cfe2d8}
+html#sgv-public:root body .site-footer a:hover{color:#e6d49b}
+html#sgv-public:root body .site-footer a:focus-visible{outline-color:#e6d49b}
+html#sgv-public:root body .footer-bottom{border-top-color:rgba(231,241,236,.18);color:#bcd3c7}
+
+/* ================================================================== dark fields: cream text becomes pale green */
+html#sgv-public:root body .hymn-section{color:#e7f1ec}
+html#sgv-public:root body .hymn-section :is(h2,h3){color:#ffffff}
+html#sgv-public:root body .hymn-section :is(p,.eyebrow){color:#e7f1ec}
+html#sgv-public:root body .hymn-section .eyebrow, /* taste-skill-ignore */
+html#sgv-public:root body .hymn-section .hymn-words h3{color:#e6d49b}
+html#sgv-public:root body .hymn-section .hymn-introduction>p:not(.eyebrow){color:#cfe2d8}
+html#sgv-public:root body .hymn-section :is(.hymn-lyrics,.hymn-pending){color:#f4f9f6}
+html#sgv-public:root body .hymn-section audio{accent-color:#e6d49b}
+html#sgv-public:root body .hymn-words{border-left-color:rgba(230,212,155,.5)}
+
+html#sgv-public:root body .stats-feature{background:#0e3a2d;color:#e7f1ec}
+html#sgv-public:root body .stats-feature :is(h2,h3){color:#ffffff}
+html#sgv-public:root body .stats-feature :is(.lead,.muted,.eyebrow,.atelier-student-kicker,.atelier-student-asof){color:#cfe2d8} /* taste-skill-ignore: recolour only */
+html#sgv-public:root body .stats-feature .text-link{color:#e6d49b}
+
+html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto{background:#0e3a2d;color:#e7f1ec}
+html#sgv-public:root body .home-values-v86 .home-values-v86__motto-main p{color:#ffffff}
+
+/* ================================================================== contact band: a light rest between two dark fields
+   The hymn above and the footer below are dark, so this band is the light sage between them. */
+html#sgv-public:root body .atelier-contact-cta{
+ background:#d3e6dc;color:#0e3a2d;border-top:0;
+ box-shadow:0 0 0 100vmax #d3e6dc /* taste-skill-ignore: full-bleed band, not a shadow */;
+ flex-wrap:wrap;gap:clamp(20px,3vw,40px)}
+html#sgv-public:root body .atelier-contact-cta>div{flex:1 1 min(100%,22rem);min-width:0}
+html#sgv-public:root body .atelier-contact-cta h2{font-size:clamp(28px,4vw,52px);line-height:1.1;color:#0e3a2d;max-width:20ch;margin:0 0 clamp(8px,1.2vw,16px)}
+html#sgv-public:root body .atelier-contact-cta p{color:#2c4a3d;max-width:46ch}
+html#sgv-public:root body .atelier-contact-cta .eyebrow{ /* taste-skill-ignore: recolour only */
+ color:#165f50;text-transform:none;letter-spacing:0;font-weight:600}
+html#sgv-public:root body .atelier-contact-cta .button{flex:none;background:#0e3a2d;color:#ffffff;border-color:#0e3a2d}
+html#sgv-public:root body .atelier-contact-cta .button:hover{background:#165f50;color:#ffffff;border-color:#165f50}
+html#sgv-public:root body .atelier-contact-cta .button:focus-visible{outline-color:#0f4a3b}
+
+/* ================================================================== sand and clay inks that were written as browns */
+html#sgv-public:root body .news-panel:nth-child(2) :is(.panel-heading,.news-line){border-color:rgba(22,80,64,.2)}
+html#sgv-public:root body .news-panel:nth-child(2) :is(small,.panel-heading span){color:#2f4a3e}
+html#sgv-public:root body .principal-copy .muted{color:#3a5246}
+html#sgv-public:root body .welcome-photo{background:#e7f1ec}
+html#sgv-public:root body .principal-photo{background:#c3ddd0}
+
+/* keep the keyboard focus ring visible on every green field */
+html#sgv-public:root body :is(a,button,input,textarea,select):focus-visible{outline-color:#0f4a3b}
+html#sgv-public:root body :is(.utility-bar,.site-footer,.hymn-section,.stats-feature,.home-values-v86__motto) :is(a,button):focus-visible{outline-color:#e6d49b}
+
+/* ================================================================== school profile: the facts panel
+   One soft green panel holding white tiles. Tiles are laid out by the available width, not by
+   breakpoints: as many as fit at 12rem or more, one per row on a phone. The address spans the row.
+   Every size and gap is fluid. */
+html#sgv-public:root body .school-profile-v8{
+ gap:clamp(32px,6vw,80px);padding-block:clamp(48px,7vw,80px)}
+html#sgv-public:root body .school-profile-heading h2{font-size:clamp(30px,4vw,40px)}
+
+html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));
+ gap:clamp(10px,1.4vw,16px);column-gap:clamp(10px,1.4vw,16px);row-gap:clamp(10px,1.4vw,16px);
+ padding:clamp(10px,1.4vw,16px);
+ background:#cfe3d6;border:0;border-radius:clamp(12px,1.6vw,18px);overflow:hidden}
+
+html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact{
+ display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.6vw,8px);min-width:0;
+ padding:clamp(18px,2.4vw,28px);
+ background:#ffffff;border:0;border-radius:clamp(8px,1vw,12px)}
+html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact--address{
+ grid-column:1/-1;padding:clamp(20px,3vw,36px);background:#ffffff}
+
+html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger dt{
+ font:600 clamp(13px,1.1vw,14px)/1.4 Manrope,sans-serif;letter-spacing:0;text-transform:none;color:#165f50}
+html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger dd{
+ font:600 clamp(16px,1.5vw,19px)/1.45 Manrope,sans-serif;color:#14291f;overflow-wrap:anywhere}
+html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger .school-fact--address dd{
+ font:500 clamp(20px,2.6vw,28px)/1.35 Manrope,sans-serif;max-width:none;color:#14291f}
+
+/* ================================================================== gold: where it goes and where it stays
+   Gold becomes dark forest wherever it carries meaning or is pressed: labels, dates, links, the current
+   page, the floating contact button, copy buttons, the progress bar, focus rings and the second event tile
+   (all through --accent and --el-brass above).
+   Gold stays only as decoration and on dark green: the fine lines before section labels, photograph mat
+   bevels, the motto keyline and crest ring, the principal's gold frame, the top-edge line on card hover,
+   and small labels and links set on the dark fields. */
+html#sgv-public:root body .atelier-event-tile:nth-child(4n+2){--ev:#0f4a46}
+html#sgv-public:root body .sgv-contact__button{background:#0f4a3b;color:#ffffff}
+html#sgv-public:root body .sgv-contact__button:hover{background:#0e3a2d}
+html#sgv-public:root body .hero-screen .hero-overline{color:#e5f3d9}
+
+/* Heritage motion edition — presentation only. Existing Customizer colours retain priority.
+   No photo URLs, image filters, watermark layers, content or admin controls are changed. */
+@media screen {
+html#sgv-public:root body{
+ --heritage-gold:#c5a46d;
+ --heritage-light:#e6d49b;
+ --heritage-ease:cubic-bezier(.22,1,.36,1);
+ --heritage-rim:rgba(22,95,80,.17);
+ --heritage-shadow:0 18px 42px -30px rgba(10,45,35,.45);
+}
+/* Refined glass, with an opaque fallback. No new stacking context inside menus. */
+html#sgv-public:root body .site-header{
+ border-bottom:1px solid var(--heritage-rim);
+ box-shadow:0 5px 24px -18px rgba(10,45,35,.5);
+}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+ html#sgv-public:root body .site-header{background-color:rgba(251,253,252,.80);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+}
+html#sgv-public:root body .site-header.is-stuck{box-shadow:0 12px 32px -21px rgba(10,45,35,.45)}
+html#sgv-public:root body .atelier-nav-list .sub-menu{border-radius:8px;box-shadow:0 15px 35px -18px rgba(10,45,35,.36)}
+html#sgv-public:root body .site-nav a{ text-underline-offset:.38em;text-decoration-thickness:1px }
+html#sgv-public:root body .site-nav a:is(:hover,:focus-visible){text-decoration:underline;text-decoration-color:var(--heritage-gold)}
+/* Calm mesh lighting and a fine paper-like dot texture: entirely CSS, no external assets. */
+html#sgv-public:root body :is(.page-heading,.values-section,.intro-strip,.atelier-highlights,.news-section,.atelier-gallery){
+ background-image:radial-gradient(ellipse at 8% 5%,rgba(255,255,255,.44),transparent 52%),radial-gradient(ellipse at 96% 90%,rgba(22,95,80,.08),transparent 55%),radial-gradient(rgba(14,58,45,.065) .45px,transparent .7px);
+ background-size:auto,auto,5px 5px;
+}
+html#sgv-public:root body :is(.stats-feature,.hymn-section,.site-footer,.home-values-v86 .value-card.home-values-v86__motto){
+ background-image:radial-gradient(ellipse at 90% 0%,rgba(125,189,159,.16),transparent 55%),radial-gradient(rgba(255,255,255,.045) .5px,transparent .75px);
+ background-size:auto,5px 5px;
+}
+html#sgv-public:root body .page-heading{border-bottom:1px solid var(--heritage-rim)}
+html#sgv-public:root body .page-heading h1{line-height:1.12;overflow-wrap:break-word;text-wrap:balance}
+html#sgv-public:root body :is(.page-heading,.section-top) .eyebrow{ text-decoration-color:var(--heritage-gold) }
+/* Shared editorial surfaces across people, history, news, books, achievements and contact. */
+html#sgv-public:root body :is(.event-card,.achievement-tile,.staff-card,.former-principal,.atelier-highlight,.news-panel,.sgv-results__item,.sgv-useful-links__card,.sgv-book,.sgv-faq__item,.contact-info,.school-fact,.sgv-person,.principal-card){
+ min-width:0;box-sizing:border-box;overflow-wrap:break-word;
+}
+html#sgv-public:root body :is(.event-card,.achievement-tile,.staff-card,.former-principal,.atelier-highlight,.sgv-useful-links__card,.sgv-book,.sgv-faq__item,.news-panel){
+ box-shadow:var(--heritage-shadow);
+}
+html#sgv-public:root body :is(.event-grid,.staff-grid,.teacher-year-grid,.atelier-event-mosaic,.atelier-achievements__grid,.atelier-highlights__grid,.sgv-shelf__grid,.sgv-useful-links__grid,.details-grid,.contact-grid,.news-grid)>*{min-width:0;max-width:100%}
+html#sgv-public:root body :is(.achievement-tile,.event-card,.staff-card,.atelier-highlight,.sgv-book,.sgv-results__item) :is(h2,h3,h4,p,strong,small){max-width:100%;overflow-wrap:anywhere;word-break:normal}
+html#sgv-public:root body .achievement-tile .event-card__body{padding:clamp(16px,2vw,26px);min-width:0}
+html#sgv-public:root body :is(.principal-copy blockquote,.sgv-person__notes,.sgv-notes--path){overflow-wrap:break-word}
+html#sgv-public:root body .sgv-notes--path .sgv-note{border-color:var(--heritage-rim)}
+html#sgv-public:root body :is(.sgv-results__item,.sgv-faq__item,.sgv-useful-links__card,.sgv-book){transition:box-shadow .25s var(--heritage-ease),border-color .25s var(--heritage-ease)}
+html#sgv-public:root body :is(.sgv-results__item,.sgv-faq__item,.sgv-useful-links__card,.sgv-book):focus-within{box-shadow:0 0 0 2px var(--heritage-gold)}
+html#sgv-public:root body :is(.news-line,.sgv-results__item,.sgv-useful-links__card){background-image:radial-gradient(ellipse at 90% 0,rgba(22,95,80,.075),transparent 65%);background-repeat:no-repeat;background-size:0 0;transition:background-size .3s var(--heritage-ease)}
+@media(hover:hover) and (pointer:fine){
+ html#sgv-public:root body :is(.news-line,.sgv-results__item,.sgv-useful-links__card):hover{background-size:100% 100%}
+ html#sgv-public:root body :is(.sgv-book,.sgv-faq__item,.sgv-useful-links__card):hover{box-shadow:0 0 0 1px var(--heritage-gold),var(--heritage-shadow)}
+}
+html#sgv-public:root body .atelier-contact-cta .button{background-image:linear-gradient(112deg,transparent 18%,rgba(230,212,155,.22) 45%,transparent 68%);background-size:260% 100%;background-position:100% 0;transition:background-position .6s var(--heritage-ease)}
+@media(hover:hover){html#sgv-public:root body .atelier-contact-cta .button:hover{background-position:0 0}}
+/* Tamil text must remain shaped as words, not individual animated glyphs. */
+html#sgv-public:root body :is([lang=ta],:lang(ta)):not(.hero-screen *){letter-spacing:normal;word-break:normal;line-height:1.7}
+html#sgv-public:root body .prose-page :is(p,li,blockquote){overflow-wrap:break-word}
+html#sgv-public:root body .prose-page :is(pre,table){max-width:100%}
+
+
+}
+
+/* Heritage motion v2. Hero excluded: original panoramic photograph, gradient and slideshow remain intact. */
+@media screen {
+html#sgv-public body{--hm-ease:cubic-bezier(.22,1,.36,1);--hm-gold:#c5a46d;--hm-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000000' filter='url(%23n)' opacity='.105' d='M0 0h144v144H0z'/%3E%3C/svg%3E")}
+/* Fine paper grain, layered mesh, slow aurora on non-hero backgrounds. */
+html#sgv-public:root body :is(.page-heading,.values-section,.intro-strip,.atelier-highlights,.news-section,.atelier-contact-cta,.atelier-gallery){background-image:var(--hm-grain),radial-gradient(ellipse at 4% 5%,rgba(255,255,255,.5),transparent 56%),radial-gradient(ellipse at 95% 100%,rgba(22,95,80,.12),transparent 62%);background-size:144px 144px,130% 130%,140% 140%;background-repeat:repeat,no-repeat,no-repeat}
+html#sgv-public:root body :is(.stats-feature,.hymn-section,.site-footer,.home-values-v86 .value-card.home-values-v86__motto){background-image:var(--hm-grain),radial-gradient(ellipse at 15% 5%,rgba(148,204,168,.23),transparent 58%),radial-gradient(ellipse at 95% 90%,rgba(197,164,109,.17),transparent 56%);background-size:144px 144px,145% 145%,140% 140%;background-repeat:repeat,no-repeat,no-repeat}
+@media(prefers-reduced-motion:no-preference){html#sgv-public:root body :is(.values-section,.stats-feature,.hymn-section).hm-aurora-play{animation:hm-aurora 3.8s ease-in-out both}}
+@keyframes hm-aurora{from{background-position:0 0,0 0,100% 100%}to{background-position:0 0,100% 30%,0 60%}}
+/* Actual optical glass: rim, inner reflection, and translucent menu (desktop only). */
+@supports (backdrop-filter:blur(10px)){
+ @media(min-width:1101px){html#sgv-public:root body .atelier-nav-list .sub-menu{background-color:rgba(251,253,252,.93);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 36px -16px rgba(10,45,35,.36)}}
+}
+/* Pointer-position spotlight and subtle dimensional tilt (text-only cards). */
+html#sgv-public:root body .hm-spotlight{background-image:radial-gradient(ellipse at var(--hm-x,50%) var(--hm-y,50%),rgba(197,164,109,.19),transparent 65%);background-size:100% 100%;background-repeat:no-repeat}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html#sgv-public:root body .hm-tilt{transition:transform .25s var(--hm-ease),box-shadow .25s var(--hm-ease);transform:perspective(1000px) rotateX(var(--hm-rx,0deg)) rotateY(var(--hm-ry,0deg))}
+ html#sgv-public:root body :is(.event-card,.atelier-event-tile,.achievement-tile,.staff-card,.atelier-highlight,.sgv-book,.sgv-useful-links__card,.value-card):hover{outline:1px solid var(--hm-gold);outline-offset:-1px;box-shadow:0 14px 30px -20px rgba(10,45,35,.45)}
+ html#sgv-public:root body :is(.atelier-contact-cta .button,.sgv-useful-links__card a.button){transition:translate .22s var(--hm-ease),background-position .65s var(--hm-ease);translate:var(--hm-mx,0px) var(--hm-my,0px)}
+}
+/* Quiet light sweep, inside the photograph bounds. No coloured tiles or curtains. */
+html#sgv-public body .hm-overlay-host{position:relative}
+html#sgv-public body .hm-photo-sweep{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.23) 47%,rgba(255,255,255,.08) 54%,transparent 70%);opacity:0}
+html#sgv-public:is(.sgv-shield,.sgv-zoomed,.school-photos-hidden) .hm-photo-sweep{display:none!important}
+/* Scrollytelling: gold reading progress along the existing timeline, without replacing it. */
+html#sgv-public body .hm-timeline-meter{height:3px;width:100%;display:block;background:rgba(22,95,80,.15);margin:0 0 18px;overflow:hidden;border-radius:2px}
+html#sgv-public body .hm-timeline-meter>span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#165f50,#c5a46d);transform:scaleX(var(--hm-progress,0));transform-origin:left center;transition:transform .18s linear}
+html#sgv-public body .hm-reading-meter{position:fixed;top:0;left:0;right:0;height:3px;z-index:10000;pointer-events:none;background:transparent}
+html#sgv-public body .hm-reading-meter>span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#165f50,#c5a46d);transform:scaleX(var(--hm-progress,0));transform-origin:left center}
+/* Count-up accessible visual duplicate; actual published number remains available to AT. */
+html#sgv-public body .hm-counter-original{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+html#sgv-public body .hm-counter-visual{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Decorative border sweep on existing section headings (no pseudo-element override). */
+html#sgv-public body .hm-keyline{display:block;width:clamp(48px,8vw,100px);height:2px;margin:0 0 12px;background:linear-gradient(90deg,#c5a46d,#e6d49b,transparent);transform-origin:left;pointer-events:none}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){html#sgv-public body :is(.hm-photo-sweep,.hm-reading-meter){display:none!important}html#sgv-public body .hm-tilt{transform:none!important}html#sgv-public body :is(.values-section,.stats-feature,.hymn-section){animation:none!important}}
+}
+@media print{html#sgv-public body :is(.hm-photo-sweep,.hm-reading-meter,.hm-keyline,.hm-timeline-meter,.hm-counter-visual){display:none!important}html#sgv-public body .hm-counter-original{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;margin:0!important;overflow:visible!important}}
+
+/* Heritage refined v3 — natural photographs, precise editorial alignment. Screen only.
+   No image filter, visibility, protection or image source changes. Hero selectors excluded. */
+@media screen {
+html#sgv-public:root body .welcome.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:center;gap:clamp(24px,4vw,64px)}
+html#sgv-public:root body .welcome.two-col .welcome-editorial-copy{grid-column:1;grid-row:1;min-width:0;padding:0;max-width:none}
+html#sgv-public:root body .welcome.two-col .welcome-photo{grid-column:2;grid-row:1;justify-self:center;float:none;width:100%;max-width:480px;margin:0}
+html#sgv-public:root body .welcome.two-col:has(.welcome-photo .photo-placeholder){grid-template-columns:minmax(0,1fr)}
+html#sgv-public:root body .principal-card{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,3vw,44px);padding:clamp(16px,2.5vw,36px)}
+html#sgv-public:root body .principal-card .principal-photo{float:none;display:block;align-self:center;width:100%;max-width:100%;margin:0}
+html#sgv-public:root body .principal-card .principal-copy{padding:0;min-width:0}
+html#sgv-public:root body .principal-card .principal-copy blockquote{box-sizing:border-box;max-width:100%;overflow-wrap:break-word}
+html#sgv-public:root body .principal-card:has(.principal-photo .photo-placeholder){grid-template-columns:minmax(0,1fr)}
+html#sgv-public:root body .principal-card .principal-photo:has(.photo-placeholder){display:none}
+html#sgv-public:root body .welcome.two-col .welcome-photo:has(.photo-placeholder){display:none}
+html#sgv-public:root body .welcome.two-col:has(.welcome-photo .photo-placeholder) .welcome-editorial-copy{grid-row:1}
+html#sgv-public:root body .sgv-person__card{align-items:flex-start;justify-content:flex-start;background:#fbfdfc;gap:clamp(16px,2vw,24px)}
+html#sgv-public:root body .sgv-person__id{padding:0;max-width:100%;overflow-wrap:break-word}
+/* A photograph's box is its own size, rather than a fixed green or gold mat. */
+html#sgv-public:root body :is(.welcome .welcome-photo,.principal-card .principal-photo,.founder-photo,.sgv-person__photo,.principal-story__photo,.former-principal>.former-principal__portrait,.principal-editorial-v85__portrait,.school-profile-portrait):has(img){
+ position:relative;display:block;box-sizing:border-box;min-width:0;min-height:0!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;
+ padding:0!important;background:transparent;border:0!important;box-shadow:none!important;border-radius:6px!important;overflow:hidden;line-height:0;
+}
+html#sgv-public:root body :is(.welcome .welcome-photo,.principal-card .principal-photo,.founder-photo,.sgv-person__photo,.principal-story__photo,.former-principal>.former-principal__portrait,.principal-editorial-v85__portrait,.school-profile-portrait):has(img)::before{content:none!important}
+html#sgv-public:root body :is(.welcome .welcome-photo,.principal-card .principal-photo,.founder-photo,.sgv-person__photo,.principal-story__photo,.former-principal>.former-principal__portrait,.principal-editorial-v85__portrait,.school-profile-portrait) img{
+ display:block;box-sizing:border-box;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;
+ margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:6px!important;box-shadow:none!important;background:transparent!important;transform:none!important;
+}
+html#sgv-public:root body .sgv-person__photo:has(img){width:100%;max-width:340px;flex:none}
+html#sgv-public:root body .principal-story__photo:has(img){width:min(100%,340px);margin-inline:auto}
+html#sgv-public:root body .former-principals-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:stretch;gap:clamp(16px,2vw,28px)}
+html#sgv-public:root body .former-principal{min-width:0;max-width:100%;transform:none;display:flex;align-items:stretch}
+html#sgv-public:root body .former-principal h3{max-width:100%;overflow-wrap:break-word}
+html#sgv-public:root body .former-principal>.former-principal__portrait:has(img){width:min(100%,208px);margin-inline:auto}
+/* Events: white cards, no green matte, no tape, no decorative image border. A neutral white slot
+   aligns titles across landscape and portrait photos. The nested print hugs the actual picture. */
+html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card:not(.achievement-tile))){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(16px,2vw,28px);align-items:stretch}
+html#sgv-public:root body :is(.atelier-event-tile:nth-child(n),.event-card:not(.achievement-tile)){display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:clamp(12px,1.2vw,18px)!important;background:#fff!important;border:1px solid var(--el-line)!important;border-radius:10px;overflow:hidden;transform:none}
+html#sgv-public:root body :is(.atelier-event-tile,.event-card:not(.achievement-tile))::before{content:none!important;display:none!important}
+html#sgv-public:root body :is(.atelier-event-tile>.atelier-event-image,.event-card:not(.achievement-tile)>.event-card__image):has(>.sgv-plate){
+ --mat:0px;display:grid!important;place-items:center;container-type:size;width:100%!important;max-width:100%!important;aspect-ratio:4/3!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0 0 16px!important;padding:0!important;background:#fff!important;border:0!important;box-shadow:none!important;border-radius:5px!important;overflow:hidden;
+}
+html#sgv-public:root body :is(.atelier-event-tile>.atelier-event-image,.event-card:not(.achievement-tile)>.event-card__image)::before{content:none!important}
+html#sgv-public:root body :is(.atelier-event-image,.event-card__image)>.sgv-plate{display:block;position:relative;width:min(100cqw,calc(100cqh * var(--r,1.3333)));max-width:100%;aspect-ratio:auto;height:auto;background:transparent;box-shadow:none!important;border-radius:5px;overflow:hidden}
+html#sgv-public:root body :is(.atelier-event-image,.event-card__image)>.sgv-plate>img{display:block;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;transform:none!important;border-radius:5px!important;box-shadow:none!important}
+@supports not (width:1cqw){html#sgv-public:root body :is(.atelier-event-tile>.atelier-event-image,.event-card:not(.achievement-tile)>.event-card__image):has(>.sgv-plate){aspect-ratio:auto!important;container-type:normal}html#sgv-public:root body :is(.atelier-event-image,.event-card__image)>.sgv-plate{width:100%;aspect-ratio:auto}html#sgv-public:root body :is(.atelier-event-image,.event-card__image)>.sgv-plate>img{height:auto!important}}
+/* Direct photographs (including older event posts) hug the actual image and watermark. */
+html#sgv-public:root body :is(.event-card:not(.achievement-tile)>.event-card__image,.atelier-event-tile>.atelier-event-image,.event-approved-photos figure,.atelier-editorial-gallery figure,.atelier-event-cover,.achievement-tile .event-card__image,.achievement-cover,.achievement-photo-strip figure>.school-photo-privacy,.profile-achievement>.school-photo-privacy):has(>img){
+ --mat:0px;display:block!important;container-type:normal;width:100%!important;max-width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:5px!important;overflow:hidden;line-height:0;
+}
+html#sgv-public:root body :is(.event-card__image,.atelier-event-image,.event-approved-photos figure,.atelier-editorial-gallery figure,.atelier-event-cover,.achievement-cover,.achievement-photo-strip figure>.school-photo-privacy,.profile-achievement>.school-photo-privacy)>img{display:block;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;transform:none!important;margin:0!important;border:0!important;border-radius:5px!important;box-shadow:none!important}
+html#sgv-public:root body .atelier-event-cover:has(>img){max-width:640px!important}
+html#sgv-public:root body :is(.atelier-event-tile>.atelier-event-image,.event-card>.event-card__image):is(:empty,:has(.atelier-image-empty)):not(:has(img)){display:none!important}
+html#sgv-public:root body .atelier-event-tile strong{padding:0!important;margin:0 0 12px!important;max-width:100%;font-size:clamp(17px,1.55vw,23px);line-height:1.35;overflow-wrap:break-word;hyphens:none;text-wrap:pretty}
+html#sgv-public:root body .atelier-event-tile small{padding:0!important;margin:auto 0 0!important;background:none!important;border:0!important;line-height:1.5;white-space:normal;overflow-wrap:break-word}
+html#sgv-public:root body .event-card:not(.achievement-tile) .event-card__body{display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0;padding:0!important;background:transparent!important}
+html#sgv-public:root body .event-card:not(.achievement-tile) .event-card__body .text-link{margin-top:auto}
+html#sgv-public:root body :is(.event-approved-photos,.atelier-editorial-gallery){display:block;columns:clamp(180px,23vw,270px);column-gap:clamp(12px,1.5vw,20px)}
+html#sgv-public:root body :is(.event-approved-photos,.atelier-editorial-gallery) figure{break-inside:avoid;margin:0 0 clamp(12px,1.5vw,20px)!important}
+/* Preserve the shield: more specific than the neutral frame defaults above. */
+html#sgv-public:root:is(.sgv-shield,.sgv-zoomed,.school-photos-hidden) body :is(.event-card__image,.atelier-event-image,.sgv-plate,.school-photo-privacy,.atelier-event-cover,.atelier-editorial-gallery figure,.event-approved-photos figure):has(img[data-sgv-protected]){background:#111!important}
+/* Alignment: no moving photo/card surfaces or asymmetric bento spans. */
+html#sgv-public:root body :is(.atelier-event-tile,.event-card,.former-principal,.staff-card,.atelier-highlight,.value-card):hover{transform:none}
+html#sgv-public:root body .achievement-tile .event-card__body{padding:0!important}
+html#sgv-public:root body :is(.atelier-highlights__grid,.school-facts-ledger,.event-grid,.staff-grid)>*{min-width:0}
+html#sgv-public:root body :is(.event-card,.atelier-event-tile,.profile-achievement,.staff-card,.former-principal) :is(h2,h3,h4,p,strong,small){max-width:100%;overflow-wrap:break-word;word-break:normal;hyphens:none}
+html#sgv-public:root body .sgv-person__notes .sgv-note-body{column-count:1;max-width:68ch;column-rule:none}
+html#sgv-public:root body .sgv-person__notes{min-width:0;overflow-wrap:break-word}
+@media(max-width:900px){
+ html#sgv-public:root body .welcome.two-col,html#sgv-public:root body .principal-card{grid-template-columns:minmax(0,1fr);gap:clamp(22px,4vw,36px)}
+ html#sgv-public:root body .welcome.two-col .welcome-photo{grid-column:1;grid-row:1;max-width:420px}
+ html#sgv-public:root body .welcome.two-col .welcome-editorial-copy{grid-column:1;grid-row:auto}
+ html#sgv-public:root body .principal-card .principal-photo{max-width:480px;justify-self:center}
+ html#sgv-public:root body .sgv-person__card{flex-direction:column;align-items:center;text-align:center}
+ html#sgv-public:root body .sgv-person__id{text-align:center}
+ html#sgv-public:root body .sgv-person__id::before{margin-inline:auto}
+}
+@media(max-width:600px){
+ html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card:not(.achievement-tile)),.former-principals-list){grid-template-columns:minmax(0,1fr)}
+ html#sgv-public:root body .sgv-person__notes{padding:clamp(18px,5vw,28px)}
+ html#sgv-public:root body .principal-card .principal-copy blockquote{padding-inline:20px}
+ html#sgv-public:root body :is(.event-approved-photos,.atelier-editorial-gallery){columns:2;column-gap:12px}
+}
+@media(max-width:380px){html#sgv-public:root body :is(.event-approved-photos,.atelier-editorial-gallery){columns:1}}
+}
+
+/* Heritage archive V4. Original content, privacy rules, photo sizing and mobile hero retained. */
+@media screen {
+html#sgv-public:root body{--ha-gold:#b89b60;--ha-forest:#123d30;--ha-line:rgba(22,95,80,.23)}
+/* Optical glass over real scrolling content, with a solid fallback. */
+@media(min-width:1101px){
+ html#sgv-public:root body .site-header{position:sticky;top:0;z-index:90;border-bottom:1px solid #c9ddd1;background-color:#f4f9f6;box-shadow:0 7px 26px -18px #173f31}
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html#sgv-public:root body .site-header{background-color:rgba(244,249,246,.82);background-image:linear-gradient(115deg,rgba(255,255,255,.66),rgba(226,240,232,.12) 50%,rgba(255,255,255,.25));backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:inset 0 1px 0 #fff,0 9px 28px -19px #173f31}
+ html#sgv-public:root body .site-header.ha-scrolled{background-color:rgba(244,249,246,.76);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 34px -17px rgba(12,53,39,.45)}
+ }
+ html#sgv-public:root body .site-nav .atelier-nav-list>li>a{position:relative;text-decoration:none;transition:color .2s ease}
+ html#sgv-public:root body .site-nav .atelier-nav-list>li>a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ha-gold);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;pointer-events:none}
+ html#sgv-public:root body .site-nav .atelier-nav-list>li:is(.current-menu-item,.current-menu-ancestor)>a::after,html#sgv-public:root body .site-nav .atelier-nav-list>li>a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+ html#sgv-public:root body .site-header .atelier-nav-list .sub-menu{background-color:rgba(249,252,250,.96);border:1px solid rgba(22,95,80,.17);box-shadow:inset 0 1px 0 #fff,0 16px 36px -14px rgba(12,53,39,.35)}
+ html#sgv-public body [id]{scroll-margin-top:130px}
+}
+/* Original full-bleed hero, original mobile natural-image fade; a new atmospheric desktop treatment. */
+@media(min-width:1025px){
+ html#sgv-public:root body .journal-hero--school.hero-screen .journal-hero__layout{min-height:clamp(640px,86svh,1050px);padding:clamp(32px,5vw,80px)}
+ html#sgv-public:root body .journal-hero--school.hero-screen .journal-hero__layout::before{background:linear-gradient(90deg,rgba(7,30,23,.57),rgba(7,30,23,.13) 69%,rgba(7,30,23,.06)),linear-gradient(0deg,rgba(5,28,21,.90),rgba(5,28,21,.34) 44%,transparent 77%),radial-gradient(ellipse at 85% 8%,rgba(246,224,165,.22),transparent 58%)}
+ html#sgv-public:root body .journal-hero--school.hero-screen .hero-intro{max-width:1120px}
+ html#sgv-public:root body .journal-hero--school.hero-screen h1{position:relative;text-shadow:0 2px 24px rgba(0,0,0,.30);text-wrap:balance}
+ html#sgv-public:root body .hero-screen .journal-hero__heading::before{content:'';display:block;height:2px;width:64px;background:#e6d49b;margin:0 0 20px;pointer-events:none}
+ html#sgv-public:root body .hero-screen .hero-controls button{background-color:rgba(15,47,36,.62);border:1px solid rgba(232,244,231,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+ @media(prefers-reduced-motion:no-preference){
+ html#sgv-public:root body .hero-screen.ha-motion .hero-slide.is-active img:not([data-sgv-protected]){animation:ha-photo-drift 7s ease-out both;animation-play-state:var(--ha-play,running)}
+ html#sgv-public:root body .hero-screen.ha-motion .journal-hero__heading{animation:ha-hero-enter .9s cubic-bezier(.22,1,.36,1) both}
+ html#sgv-public:root body .hero-screen.ha-motion .journal-hero__summary{animation:ha-hero-enter .9s .12s cubic-bezier(.22,1,.36,1) both}
+ }
+}
+@keyframes ha-photo-drift{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes ha-hero-enter{from{opacity:.25;translate:0 14px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){html#sgv-public:root body .hero-screen.ha-motion :is(.hero-slide img,.journal-hero__heading,.journal-hero__summary){animation:none!important;transform:none;translate:none}html#sgv-public:root body .site-nav .atelier-nav-list>li>a::after{transition:none}}
+html#sgv-public:is(.sgv-shield,.sgv-zoomed,.school-photos-hidden) body .hero-screen .hero-slide img{animation:none!important;transform:none!important}
+}
+/* V5 — temporary event-photo mosaic, beneath the existing watermark; no permanent frame or background. */
+html#sgv-public body .hm-event-pixels{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:0;line-height:0}
+html#sgv-public body .hm-event-pixels>span{display:block;min-width:0;min-height:0;background:#edf1ed}
+html#sgv-public body .hm-event-pixels>span:nth-child(5n){background:#cbd9d0}
+html#sgv-public body .hm-event-pixels>span:nth-child(11n){background:#e6d49b}
+html#sgv-public:is(.sgv-shield,.sgv-zoomed,.school-photos-hidden) .hm-event-pixels{display:none!important}
+@media(prefers-reduced-motion:reduce),(forced-colors:active),print{html#sgv-public body .hm-event-pixels{display:none!important}}
+
+/* V6 — school journal: portraits as editorial features, events as a photo journal,
+   milestones as a readable archive. Existing brand and photo protection retained. */
+@media screen {
+html#sgv-public:root body{--journal-ink:var(--el-ink);--journal-deep:var(--deep);--journal-paper:#fbfdfc;--journal-rule:rgba(14,58,45,.18);--journal-space:clamp(24px,4vw,64px)}
+/* Glass controls: one optical surface, no decorative border stacks. */
+html#sgv-public:root body .site-header{background:#e7f1ec;border-bottom:1px solid rgba(14,58,45,.14);box-shadow:0 9px 28px -20px rgba(14,58,45,.45)}
+html#sgv-public:root body :is(.button,.wp-block-button__link,.contact-form-panel button,.locked-panel button,.sgv-bi-btn,.menu-toggle,.ha-arrow){border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px -6px rgba(14,58,45,.4);transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+html#sgv-public:root body :is(.button,.wp-block-button__link,.contact-form-panel button,.locked-panel button){background-color:#165f50;background-image:linear-gradient(155deg,rgba(255,255,255,.22),transparent 62%);color:white;border:1px solid rgba(10,45,35,.32)}
+html#sgv-public:root body :is(.sgv-bi-btn,.menu-toggle,.ha-arrow){background-color:#f4f9f6;background-image:linear-gradient(150deg,rgba(255,255,255,.76),transparent 72%);color:var(--journal-deep);border:1px solid var(--journal-rule)}
+html#sgv-public:root body .sgv-bi-btn[aria-pressed=true]{background-color:#165f50;color:white;border-color:#165f50}
+html#sgv-public:root body :is(.button,.wp-block-button__link,.contact-form-panel button,.locked-panel button):hover{background-color:#0e3a2d;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 16px -8px rgba(14,58,45,.5)}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+ html#sgv-public:root body .site-header{background-color:rgba(231,241,236,.72);background-image:linear-gradient(170deg,rgba(255,255,255,.58),rgba(255,255,255,.03) 80%);backdrop-filter:blur(25px) saturate(165%);-webkit-backdrop-filter:blur(25px) saturate(165%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 32px -21px rgba(14,58,45,.5)}
+ html#sgv-public:root body .site-header.ha-scrolled{background-color:rgba(231,241,236,.66)}
+ html#sgv-public:root body :is(.button,.wp-block-button__link,.contact-form-panel button,.locked-panel button){background-color:rgba(14,76,58,.91);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
+ html#sgv-public:root body :is(.sgv-bi-btn:not([aria-pressed=true]),.menu-toggle,.ha-arrow){background-color:rgba(255,255,255,.64);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ html#sgv-public:root body .site-header .atelier-nav-list .sub-menu{background-color:rgba(244,249,246,.96);backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%)}
+}
+@media(min-width:1101px){
+ html#sgv-public:root body .site-header .site-nav{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+ html#sgv-public:root body .site-nav .atelier-nav-list{gap:clamp(10px,1.2vw,22px)}
+ html#sgv-public:root body .site-nav .atelier-nav-list>li>a{padding-block:10px}
+}
+@media(max-width:1100px){html#sgv-public:root body .site-header .site-nav.is-open{background:rgba(244,249,246,.98);border-bottom:1px solid var(--journal-rule);box-shadow:0 16px 30px -18px rgba(14,58,45,.4)}}
+/* Hero composition unchanged; only the existing action controls gain a glass surface. */
+html#sgv-public:root body .journal-hero--school.hero-screen .hero-primary{background-color:#e5f3d9;background-image:linear-gradient(150deg,rgba(255,255,255,.65),transparent 75%);border:1px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 20px -10px rgba(0,0,0,.4);color:#143e30}
+@supports (backdrop-filter:blur(12px)){html#sgv-public:root body .journal-hero--school.hero-screen .hero-primary{background-color:rgba(229,243,217,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+/* Founder and principal: open portrait-and-article spreads, no box inside a box. */
+html#sgv-public:root body .sgv-person-section .section-top{margin-bottom:clamp(28px,4vw,56px)}
+html#sgv-public:root body .sgv-person-section .section-top h2{font-size:clamp(32px,4.3vw,58px);line-height:1.12}
+html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:start;gap:var(--journal-space);padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+html#sgv-public:root body .sgv-person--founder .sgv-person__card,html#sgv-public:root body .sgv-person--principal .sgv-person__card{grid-column:1;grid-row:1;align-items:stretch;gap:0;justify-self:start;width:100%;max-width:440px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__photo:has(img){max-width:100%;width:100%;border-radius:2px!important}
+html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__photo img{border-radius:2px!important}
+html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__id{padding:20px 0 0;border-bottom:1px solid var(--journal-rule);padding-bottom:22px;text-align:left}
+html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__id::before{content:none}
+html#sgv-public:root body .sgv-person__id :is(strong,h3){font-size:clamp(22px,2.5vw,32px);line-height:1.25;text-wrap:pretty}
+html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__notes{grid-column:2;grid-row:1;padding:0;background:transparent;border:0;min-width:0;max-width:100%}
+html#sgv-public:root body .sgv-person__notes .sgv-bi-switch{margin:0 0 clamp(22px,3vw,40px)}
+html#sgv-public:root body .sgv-person__notes .sgv-notes--path{display:block;padding:0;margin:0;list-style:none}
+html#sgv-public:root body .sgv-person__notes .sgv-notes--path::before,html#sgv-public:root body .sgv-person__notes .sgv-notes--path .sgv-note::before{content:none;display:none}
+html#sgv-public:root body .sgv-person__notes .sgv-notes--path .sgv-note{padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+html#sgv-public:root body .sgv-person__notes .sgv-note__mark{display:none}
+/* Homepage principal feature: a photograph, a generous reading column, no nested quote card. */
+html#sgv-public:root body .principal-card{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:var(--journal-space);align-items:center;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
+html#sgv-public:root body .principal-card .principal-photo:has(img){max-width:470px;justify-self:center;border-radius:2px!important}
+html#sgv-public:root body .principal-card .principal-photo img{border-radius:2px!important}
+html#sgv-public:root body .principal-card .principal-copy h2{font-size:clamp(30px,4vw,54px);line-height:1.13;margin-bottom:clamp(18px,2.5vw,32px)}
+html#sgv-public:root body .principal-card .principal-copy .quote-mark{display:none}
+html#sgv-public:root body .principal-card .principal-copy blockquote{--message-max-width:min(100%,52ch);padding:0!important;background:transparent;border:0;border-radius:0;font-size:clamp(18px,1.55vw,22px);line-height:1.65;max-inline-size:var(--message-max-width);box-shadow:none}
+html#sgv-public:root body .principal-card .principal-copy blockquote::before,html#sgv-public:root body .principal-card .principal-copy blockquote::after{content:none}
+/* Photo journal: image-first, generous column gutters; no decorated outer cards. */
+html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card:not(.achievement-tile))){grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(30px,4vw,56px) clamp(22px,3vw,42px);align-items:stretch}
+html#sgv-public:root body :is(.atelier-event-tile:nth-child(n),.event-card:not(.achievement-tile)){padding:0 0 22px!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--journal-rule)!important;border-radius:0;box-shadow:none;overflow:hidden;gap:0}
+html#sgv-public:root body :is(.atelier-event-tile,.event-card:not(.achievement-tile)):hover{outline:none;box-shadow:none;transform:none}
+html#sgv-public:root body :is(.atelier-event-tile>.atelier-event-image,.event-card:not(.achievement-tile)>.event-card__image){margin:0 0 20px!important;border-radius:2px!important}
+html#sgv-public:root body :is(.atelier-event-image,.event-card__image)>.sgv-plate,html#sgv-public:root body :is(.atelier-event-image,.event-card__image)>.sgv-plate>img{border-radius:2px!important}
+html#sgv-public:root body .atelier-event-tile strong{font:400 clamp(22px,2vw,29px)/1.28 var(--serif);margin:0 0 14px!important;padding-inline:2px!important;color:var(--journal-ink)}
+html#sgv-public:root body .atelier-event-tile small{padding-inline:2px!important;color:var(--el-muted);font-size:13px;letter-spacing:0}
+html#sgv-public:root body .event-card:not(.achievement-tile) .event-card__body{padding-inline:2px!important;gap:8px}
+html#sgv-public:root body .event-card:not(.achievement-tile) .event-card__body h3{font:400 clamp(22px,2vw,29px)/1.3 var(--serif);margin:0 0 8px}
+/* Remove ornamental keylines from the redesigned editorial sections. */
+html#sgv-public:root body :is(.sgv-person-section,.principal-section,.atelier-events-gallery) .hm-keyline{display:none}
+@media(max-width:900px){
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal,.principal-card){grid-template-columns:minmax(0,1fr);gap:28px}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__card{grid-column:1;grid-row:1;max-width:360px;justify-self:start}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__notes{grid-column:1;grid-row:2}
+ html#sgv-public:root body .principal-card .principal-photo:has(img){max-width:400px;justify-self:start}
+}
+@media(max-width:600px){
+ html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card:not(.achievement-tile))){grid-template-columns:minmax(0,1fr);gap:30px}
+}
+@media(prefers-reduced-motion:reduce){html#sgv-public:root body :is(.button,.wp-block-button__link,.contact-form-panel button,.locked-panel button,.sgv-bi-btn,.menu-toggle,.ha-arrow){transition:none}}
+@media(forced-colors:active){html#sgv-public:root body :is(.site-header,.button,.wp-block-button__link,.sgv-bi-btn,.menu-toggle,.ha-arrow){backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid ButtonText}}
+}
+@media screen{
+/* Final spacing pass: captions have their own breathing room, separate from image bounds. */
+html#sgv-public:root body .atelier-event-tile strong{padding-inline:clamp(12px,1.4vw,20px)!important}
+html#sgv-public:root body .atelier-event-tile small{padding-inline:clamp(12px,1.4vw,20px)!important}
+html#sgv-public:root body .event-card:not(.achievement-tile) .event-card__body{padding-inline:clamp(12px,1.4vw,20px)!important}
+}
+
+/* V7 — one continuous optical navigation surface and a centred school identity.
+   Existing photographs, settings, privacy rules and slideshow remain unchanged. */
+@media screen {
+ html#sgv-public:root body .site-header{width:100%;border-radius:0;margin:0;background:#e7f1ec;border-bottom:1px solid rgba(14,58,45,.16)}
+ html#sgv-public:root body .site-header .header-row{background:transparent;border:0;box-shadow:none;min-height:clamp(76px,6.7vw,104px);gap:clamp(12px,2vw,30px)}
+ html#sgv-public:root body .site-header .brand{min-width:0;gap:0}
+ html#sgv-public:root body .site-header .brand__copy{min-width:0;overflow-wrap:anywhere}
+ html#sgv-public:root body .site-header .site-nav:not(.is-open){background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html#sgv-public:root body .site-header{background-color:rgba(231,241,236,.76);background-image:linear-gradient(172deg,rgba(255,255,255,.52),rgba(255,255,255,.04) 84%);backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 26px -18px rgba(14,58,45,.45)}
+  html#sgv-public:root body .site-header.ha-scrolled{background-color:rgba(231,241,236,.68)}
+ }
+ html#sgv-public:root body.admin-bar .site-header{top:32px}
+ @media(max-width:782px){html#sgv-public:root body.admin-bar .site-header{top:46px}}
+ @media(max-width:600px){html#sgv-public:root body.admin-bar .site-header{top:0}}
+ html#sgv-public:root body .hero-screen .hero-crest{display:flex;align-items:center;justify-content:center;width:clamp(86px,9vw,138px);height:clamp(86px,9vw,138px);margin:0 auto clamp(18px,2.4vw,30px);background:none;border:0;padding:0;box-shadow:none}
+ html#sgv-public:root body .hero-screen .hero-crest img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;filter:url("#sgv-crest-white") drop-shadow(0 3px 12px rgba(0,0,0,.32));border:0;background:none}
+ html#sgv-public:root body .hero-screen .journal-hero__heading::before{content:none}
+ html#sgv-public:root body .journal-hero--school.hero-screen .hero-intro{margin-inline:auto;text-align:center;min-width:0}
+ html#sgv-public:root body .hero-screen .journal-hero__heading,html#sgv-public:root body .hero-screen .journal-hero__summary{text-align:center}
+ html#sgv-public:root body .journal-hero--school.hero-screen h1{margin-inline:auto;max-width:25ch;overflow-wrap:anywhere}
+ html#sgv-public:root body .hero-screen :is(.hero-tamil,.hero-lede){margin-inline:auto;text-align:center}
+ html#sgv-public:root body .hero-screen .hero-actions{justify-content:center}
+ @media(min-width:1025px){
+  html#sgv-public:root body .journal-hero--school.hero-screen .journal-hero__layout{justify-content:center;min-height:clamp(680px,88svh,1050px);padding-block:clamp(40px,6vh,90px)}
+  html#sgv-public:root body .journal-hero--school.hero-screen .hero-intro{max-width:1080px;padding:clamp(30px,5vh,76px) 0 0;flex:1;display:flex;align-items:center}
+  html#sgv-public:root body .journal-hero--school.hero-screen .hero-intro__panel{margin:auto}
+  html#sgv-public:root body .journal-hero--school.hero-screen .journal-hero__layout::before{background:linear-gradient(0deg,rgba(5,28,21,.86),rgba(5,28,21,.42) 49%,rgba(5,28,21,.26) 80%,rgba(5,28,21,.20)),radial-gradient(ellipse at 82% 8%,rgba(246,224,165,.16),transparent 60%)}
+  html#sgv-public:root body .hero-screen .journal-hero__footer{margin-top:clamp(22px,4vh,48px)}
+ }
+ @media(max-width:1024px){
+  html#sgv-public:root body .hero-screen .hero-crest{width:clamp(76px,13vw,108px);height:clamp(76px,13vw,108px);margin-bottom:18px}
+  html#sgv-public:root body .journal-hero--school.hero-screen .hero-intro{padding-top:clamp(20px,4vw,36px)}
+ }
+ @media(forced-colors:active){html#sgv-public:root body .site-header{background:Canvas;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid ButtonText}}
+}
+
+
+/* V9 — editorial portrait panels and legacy single-event covers. */
+@media screen {
+ html#sgv-public:root body:is(.single-event,.single-sgv_event) .atelier-event-cover:has(>img){width:fit-content!important;max-width:100%!important;--mat:0px}
+ html#sgv-public:root body:is(.single-event,.single-sgv_event) .atelier-event-cover>img[src]{
+  display:block;width:auto!important;max-width:min(100%,220px)!important;height:auto!important;max-height:165px!important;
+  aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;border-radius:3px!important;
+ }
+ /* The portrait and its name band size to their own content. */
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal){align-items:start;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,52px)}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__card{
+  align-self:start;justify-self:start;max-width:300px;width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;
+  padding:clamp(8px,1.3vw,16px);box-sizing:border-box;background:#e7f1ec;border:1px solid #c8dbd0;border-top:4px solid var(--deep,#0e3a2d);border-radius:4px;overflow:hidden;
+ }
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__photo:has(img){width:100%;max-width:100%;flex:0 0 auto;margin:0;border-radius:2px!important}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__id{
+  display:flex;flex-direction:column;align-self:flex-start;inline-size:fit-content;max-inline-size:100%;
+  gap:2px;margin:8px 0 0;padding:6px 10px;background:var(--deep);border:0;border-radius:3px;
+  text-align:left;box-sizing:border-box;color:var(--portrait-caption-ink,#f4f9f6);
+ }
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__id :is(h3,strong,p,span){color:inherit;max-width:100%;overflow-wrap:anywhere;margin:0}
+ html#sgv-public:root body .sgv-person-section .sgv-person__id :is(h3,strong){font-size:clamp(18px,1.7vw,23px);line-height:1.25}
+ html#sgv-public:root body .sgv-person-section .sgv-person__id :is(.founder-role,span){font-size:14px;line-height:1.4;letter-spacing:normal;text-transform:none}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__notes{align-self:start;min-width:0;padding-block:clamp(8px,1vw,16px)}
+ /* Homepage principal portrait fits its image. */
+ html#sgv-public:root body .principal-card{align-items:start}
+ html#sgv-public:root body .principal-card .principal-photo:has(img){
+  align-self:start;justify-self:start;max-width:400px;box-sizing:border-box;padding:clamp(10px,1.4vw,18px)!important;
+  background:#e7f1ec;border:1px solid #c8dbd0!important;border-bottom:8px solid var(--deep,#0e3a2d)!important;border-radius:4px!important;
+ }
+ html#sgv-public:root body .principal-card .principal-copy{align-self:start;padding-block:clamp(8px,1vw,16px)}
+ /* Former principals: fine forest frame, ivory mat and gold outer edge, not a crop. */
+ html#sgv-public:root body .former-principal>.former-principal__portrait:has(img){
+  width:min(100%,208px);padding:5px!important;border:2px solid var(--deep,#0e3a2d)!important;border-radius:4px!important;
+  background:#fffdf5;box-shadow:0 0 0 1px #c5a46d,0 5px 14px rgba(14,58,45,.12)!important;margin:0 auto 20px;
+ }
+ html#sgv-public:root body .former-principal>.former-principal__portrait img{border-radius:1px!important}
+ @media(max-width:900px){
+  html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal,.principal-card){grid-template-columns:minmax(0,1fr);gap:28px}
+  html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__card{max-width:300px;justify-self:start;align-self:start}
+  html#sgv-public:root body .principal-card .principal-photo:has(img){max-width:400px;justify-self:start;align-self:start}
+ }
+ @media(max-width:600px){
+  html#sgv-public:root body:is(.single-event,.single-sgv_event) .atelier-event-cover>img[src]{max-width:min(100%,150px)!important;max-height:112px!important}
+ }
+ /* Preserve the privacy shield even when an earlier background rule is overridden. */
+ html#sgv-public:root:is(.sgv-shield,.sgv-zoomed,.school-photos-hidden) body :is(.atelier-event-image,.event-card__image,.event-approved-photos figure,.atelier-editorial-gallery figure,.atelier-event-cover,.sgv-plate):has(img[data-sgv-protected]){background:#111!important}
+}
+
+
+
+/* V10 — profile/event/person refinements requested after visual review.
+   - stronger school-profile introduction layout
+   - former-principal green-only ribbon and dividers
+   - vision / mission / motto keylines switched to dark forest green */
+@media screen {
+ html#sgv-public:root body .school-profile-v8{display:block;padding-block:clamp(48px,7vw,84px)}
+ html#sgv-public:root body .school-profile-v8>.school-profile-heading{margin:0 0 clamp(26px,4vw,40px)}
+ html#sgv-public:root body .school-profile-v8 .school-profile-introduction{
+  display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.08fr);gap:clamp(22px,3.4vw,44px);align-items:stretch
+ }
+ html#sgv-public:root body .school-profile-v8 .school-profile-portrait{
+  display:flex;align-items:stretch;justify-content:center;padding:clamp(14px,1.8vw,20px);
+  background:#e7f1ec;border:1px solid #c8dbd0;border-top:4px solid var(--deep,#0e3a2d);border-radius:4px;overflow:hidden;min-height:100%
+ }
+ html#sgv-public:root body .school-profile-v8 .school-profile-portrait img{
+  width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;border-radius:2px!important
+ }
+ html#sgv-public:root body .school-profile-v8 .school-profile-information{display:flex;align-items:stretch;min-width:0}
+ html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger{
+  width:100%;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,18px);
+  padding:clamp(12px,1.6vw,18px);background:#d9e9e1;border-radius:4px;border:1px solid #c8dbd0
+ }
+ html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact{
+  min-height:126px;border:1px solid #d8e4de;border-radius:4px;box-shadow:none
+ }
+ html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact--address{min-height:170px}
+ 
+ /* Former principals: remove gold ribbon/divider and use forest green instead, with a clean photo border. */
+ html#sgv-public:root body .former-principal::before{background:linear-gradient(90deg,var(--deep,#0e3a2d) 0 100%)!important}
+ html#sgv-public:root body .former-principal h3::after{background:linear-gradient(90deg,transparent,var(--deep,#0e3a2d) 25% 75%,transparent)!important}
+ html#sgv-public:root body .former-principal>.former-principal__portrait:has(img){
+  padding:6px!important;background:#f7faf8!important;border:2px solid var(--deep,#0e3a2d)!important;box-shadow:0 0 0 1px rgba(14,58,45,.12),0 8px 18px rgba(14,58,45,.10)!important
+ }
+ html#sgv-public:root body .former-principal>.former-principal__portrait img{outline:0!important;border:0!important}
+ html#sgv-public:root body .former-principal .former-principal__period{border-color:var(--deep,#0e3a2d)!important;background:var(--deep,#0e3a2d)!important}
+ 
+ /* Vision / mission / motto rings and keylines to forest green. */
+ html#sgv-public:root body :is(.about-values .value-card,.home-values-v86 .value-card){border:1px solid rgba(14,58,45,.18)}
+ html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__card,
+ html#sgv-public:root body .about-values .value-card{border-top:4px solid var(--deep,#0e3a2d)!important}
+ html#sgv-public:root body .home-values-v86__crest{box-shadow:0 0 0 1px rgba(14,58,45,.82),0 0 0 7px rgba(231,241,236,.12)!important}
+ 
+ @media(max-width:980px){
+  html#sgv-public:root body .school-profile-v8 .school-profile-introduction{grid-template-columns:1fr;gap:28px}
+  html#sgv-public:root body .school-profile-v8 .school-profile-portrait{max-width:640px}
+ }
+ @media(max-width:700px){
+  html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger{grid-template-columns:1fr}
+ }
+}
+
+
+
+/* V11 — photo fitting and full forest-green replacement
+   - remove remaining gold from the requested sections
+   - fit school-profile / founder / principal photos more naturally */
+@media screen {
+ /* School profile first section: fit the actual photo instead of cropping it. */
+ html#sgv-public:root body .school-profile-v8 .school-profile-portrait{align-items:center;background:#edf5f1}
+ html#sgv-public:root body .school-profile-v8 .school-profile-portrait img{
+  width:100%;height:100%;object-fit:contain!important;object-position:center center!important;background:#edf5f1
+ }
+ 
+ /* Founder and principal portrait sections: remove remaining gold trim and fit the whole photo. */
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__card{display:flex;flex-direction:column}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__photo{display:flex;align-items:center;justify-content:center;background:#edf5f1}
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__photo img{
+  width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;background:#edf5f1
+ }
+ 
+ /* Homepage principal portrait retains its natural proportions. */
+ html#sgv-public:root body .principal-card .principal-photo{background:#edf5f1;border:1px solid #c8dbd0;border-top:4px solid var(--deep,#0e3a2d)}
+ html#sgv-public:root body .principal-card .principal-photo img{
+  width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;background:#edf5f1
+ }
+ 
+ /* Former principals: remove gold completely and keep only forest-green accents. */
+ html#sgv-public:root body .former-principal{border-color:rgba(14,58,45,.22)!important}
+ html#sgv-public:root body .former-principal::before{background:var(--deep,#0e3a2d)!important}
+ html#sgv-public:root body .former-principal h3::after{background:linear-gradient(90deg,transparent,var(--deep,#0e3a2d) 25% 75%,transparent)!important}
+ html#sgv-public:root body .former-principal>.former-principal__portrait:has(img){
+  background:#f7faf8!important;border:2px solid var(--deep,#0e3a2d)!important;box-shadow:0 0 0 1px rgba(14,58,45,.16),0 8px 18px rgba(14,58,45,.10)!important
+ }
+ html#sgv-public:root body .former-principal .former-principal__period{background:var(--deep,#0e3a2d)!important;border-color:var(--deep,#0e3a2d)!important;color:#fff!important}
+ 
+ /* Vision / mission / motto: replace the remaining warm ring / top lines with forest green. */
+ html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__card,
+ html#sgv-public:root body .about-values .value-card,
+ html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto{
+  border-top:4px solid var(--deep,#0e3a2d)!important;box-shadow:none!important
+ }
+ html#sgv-public:root body .home-values-v86__crest{box-shadow:0 0 0 1px rgba(14,58,45,.86),0 0 0 7px rgba(231,241,236,.10)!important}
+ 
+ /* Remove green-gold hover traces on these specific cards and keep forest-green only. */
+ html#sgv-public:root body :is(.former-principal,.school-fact,.home-values-v86 .value-card,.about-values .value-card):hover{
+  outline:1px solid rgba(14,58,45,.28)!important;outline-offset:-1px;box-shadow:0 14px 30px -20px rgba(10,45,35,.24)!important
+ }
+}
+
+@media screen {
+ /* Give the portrait and the reading column a single, centred frame. */
+ html#sgv-public:root body :is(.sgv-person-section,.principal-section--card) {
+  padding-block:clamp(36px,5vw,72px);
+ }
+ html#sgv-public:root body :is(.sgv-person-section,.atelier-events-gallery,[data-sgv-section="page-11"]) .section-top {
+  display:grid;
+  justify-content:stretch;
+  justify-items:center;
+  align-items:start;
+  max-inline-size:48rem;
+  margin:0 auto clamp(24px,4vw,46px);
+  text-align:center;
+ }
+ html#sgv-public:root body :is(.sgv-person-section,.atelier-events-gallery,[data-sgv-section="page-11"]) .section-top h2,
+ html#sgv-public:root body .principal-section .principal-card .principal-copy h2 {
+  font-family:var(--serif,Georgia,serif);
+  font-size:clamp(2rem,1.25rem + 2.35vw,3.3rem);
+  font-weight:400;
+  line-height:1.12;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+ }
+ html#sgv-public:root body :is(.sgv-person-section,.atelier-events-gallery,[data-sgv-section="page-11"]) .section-top .eyebrow,
+ html#sgv-public:root body .atelier-events-heading .eyebrow {justify-content:flex-start}
+ html#sgv-public:root body .atelier-events-heading .shell {text-align:left}
+ html#sgv-public:root body .sgv-person-section .section-top h2,
+ html#sgv-public:root body .principal-section .principal-card .principal-copy h2 {
+  font-size:clamp(1.8rem,1.25rem + 1.5vw,2.75rem);
+ }
+
+ html#sgv-public:root body .sgv-person-section .sgv-person {
+  display:flow-root;
+  inline-size:min(100%,62rem);
+  margin-inline:auto;
+ }
+ html#sgv-public:root body .principal-section .principal-card {
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  align-items:start;
+  gap:clamp(28px,4.4vw,68px);
+  inline-size:min(100%,70rem);
+  margin-inline:auto;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-self:center;
+  float:left;
+  float:inline-start;
+  inline-size:min(36%,24rem);
+  max-inline-size:100%;
+  margin:0 0 16px;
+  margin-inline-end:clamp(24px,4vw,52px);
+  gap:12px;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__photo {
+  inline-size:100%;
+  max-inline-size:none;
+  margin:0;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__photo:has(.photo-placeholder) {display:none}
+ html#sgv-public:root body .sgv-person-section .sgv-person .sgv-person__id {
+  align-self:center;
+  max-inline-size:100%;
+  margin:0;
+  padding:6px 12px 8px;
+  text-align:center;
+  border:0;
+  box-shadow:none;
+ }
+ html#sgv-public:root:root body .sgv-person-section .sgv-person .sgv-person__card .sgv-person__id>:is(h3,strong,p,span) {
+  color:var(--portrait-caption-ink,#f4f9f6)!important;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__id>:is(h3,strong) {
+  font:400 clamp(1.125rem,1rem + .55vw,1.5rem)/1.2 var(--serif,Georgia,serif);
+  letter-spacing:-.015em;
+  text-wrap:balance;
+ }
+
+ html#sgv-public:root body .principal-section .principal-card .principal-copy {
+  align-self:start;
+  justify-self:center;
+  inline-size:100%;
+  max-inline-size:40rem;
+  min-inline-size:0;
+  padding:0;
+  text-align:start;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes,
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes :is(.sgv-bi,.sgv-bi-pane:not([hidden]),.sgv-notes,.sgv-note,.sgv-note-body) {
+  display:block;
+  inline-size:auto;
+  max-inline-size:none;
+  overflow:visible;
+  contain:none;
+  text-align:start;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes {padding:0}
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes:not(:has(.sgv-bi)) {display:none}
+ html#sgv-public:root body .sgv-person-section .sgv-person:has(.sgv-person__notes:not(:has(.sgv-bi))) .sgv-person__card {
+  float:none;
+  inline-size:min(100%,24rem);
+  margin-inline:auto;
+ }
+ html#sgv-public:root body .principal-section .principal-card:has(.principal-photo .photo-placeholder) {
+  grid-template-columns:minmax(0,1fr);
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes .sgv-bi-switch {display:flex;margin:0 0 14px}
+ html#sgv-public:root body :is(.sgv-person-section .sgv-person__notes .sgv-bi-pane,.principal-section .principal-card .principal-copy) {
+  --editorial-copy-size:clamp(.9375rem,.89rem + .18vw,1.0625rem);
+  font-family:var(--sans,inherit);
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes .sgv-bi-pane :is(.sgv-notes,.sgv-note,.sgv-note-body) {
+  font-family:inherit;
+  max-inline-size:none;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+ }
+ html#sgv-public:root body :is(.sgv-person-section .sgv-person__notes .sgv-bi-pane,.principal-section .principal-card .principal-copy) p,
+ html#sgv-public:root body .principal-section .principal-card .principal-copy blockquote {
+  font-family:inherit;
+  font-size:var(--editorial-copy-size);
+  font-weight:400;
+  font-style:normal;
+  line-height:1.75;
+  letter-spacing:normal;
+  text-align:start;
+  max-inline-size:64ch;
+  overflow-wrap:break-word;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes .sgv-bi-pane p {margin:0;max-inline-size:none}
+ html#sgv-public:root body .sgv-person-section .sgv-message-lead {
+  background:var(--sgv-message-accent-bg,#dfede4);
+  color:#0e3a2d;
+  padding:.1em .26em;
+  border-radius:2px;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+ }
+ html#sgv-public:root body :is(.sgv-person-section .sgv-person__notes,.principal-section .principal-copy) p strong {
+  font-family:inherit;
+  font-weight:700;
+ }
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes :is(.sgv-note-body p+p,.sgv-notes--path li+li) {margin-block-start:.9em}
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes .sgv-note-body {columns:auto;margin-block-start:.9em}
+ html#sgv-public:root body .sgv-person-section .sgv-person__notes .sgv-bi-pane[lang=ta] p {line-height:1.9}
+ html#sgv-public:root body .principal-section .principal-card .principal-photo:has(img) {
+  justify-self:center;
+  inline-size:min(100%,27rem);
+  max-inline-size:100%;
+  padding:0!important;
+  border:0!important;
+ }
+
+ /* Both event lists use the same centred cover and wrap the last row symmetrically. */
+ html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {
+  --event-columns:3;
+  --event-gap:clamp(12px,2vw,26px);
+  --event-cover-size:clamp(9rem,15vw,12rem);
+  --event-ring:#0e3a2d;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:stretch;
+  gap:var(--event-gap);
+  max-inline-size:70rem;
+  margin-inline:auto;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed) {
+  box-sizing:border-box;
+  flex:0 0 calc((100% - (var(--event-columns) - 1) * var(--event-gap)) / var(--event-columns));
+  display:flex;
+  flex-direction:column;
+  min-inline-size:0;
+  border-radius:7px;
+  border:1px solid #a5bcaf!important;
+  border-color:color-mix(in srgb,var(--event-card-hover,var(--event-ring)) 38%,var(--event-card-surface,#ffffff))!important;
+  overflow:visible;
+  box-shadow:none!important;
+  transition:border-color .17s ease;
+ }
+ html#sgv-public:root body .event-grid>.event-card--framed {padding:0!important}
+ html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile:nth-child(n),.event-card--framed>.sgv-event-link) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:clamp(12px,1.8vw,20px);
+  padding:clamp(16px,2vw,24px)!important;
+  color:inherit;
+  text-align:center;
+  text-decoration:none;
+ }
+ html#sgv-public:root body .event-card--framed>.sgv-event-link {flex:1}
+ html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed):hover {
+  transform:none;
+  outline:none;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile:nth-child(n),.event-grid>.event-card--framed):is(:hover,:focus-within) {
+  border-color:var(--event-card-hover,var(--event-ring))!important;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic>a.atelier-event-tile,.event-card--framed>a.sgv-event-link):focus-visible {
+  outline:2px solid var(--event-card-hover,var(--event-ring))!important;
+  outline-offset:3px;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):has(img) {
+  display:grid!important;
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+  place-items:center;
+  order:-1;
+  align-self:center;
+  container-type:size;
+  box-sizing:border-box;
+  inline-size:min(100%,var(--event-cover-size))!important;
+  width:min(100%,var(--event-cover-size))!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:4/3!important;
+  margin:0!important;
+  padding:5px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:auto;
+  overflow:visible;
+ }
+ html#sgv-public:root:is(.sgv-shield,.sgv-zoomed,.school-photos-hidden) {--event-photo-mat:#111}
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>.sgv-plate {
+  display:block;
+  width:100%;
+  height:100%;
+  width:min(100cqw,calc(100cqh * var(--r,1.3333)));
+  height:min(100cqh,calc(100cqw / var(--r,1.3333)));
+  max-width:100%;
+  max-height:100%;
+  margin:0;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image) img {
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  max-height:100%!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+ }
+ /* Keep the alignment space transparent and put the border on the print itself. */
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>img {
+  width:min(100cqw,calc(100cqh * var(--r,1.3333)))!important;
+  height:min(100cqh,calc(100cqw / var(--r,1.3333)))!important;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>:is(.sgv-plate,img) {
+  outline:1px solid var(--event-card-hover,var(--event-ring))!important;
+  outline-offset:0;
+  border-radius:4px!important;
+  transition:outline-offset .17s ease;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link):focus-visible>:is(.atelier-event-image,.event-card__image)>:is(.sgv-plate,img) {
+  outline-width:2px!important;
+  outline-offset:3px;
+ }
+ @media (any-hover:hover) {
+  html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):hover>:is(.sgv-plate,img) {
+   outline-width:2px!important;
+   outline-offset:3px;
+  }
+ }
+ /* Cosmetic blur stays off while browsing these bounded copies. The privacy states still apply. */
+ html#sgv-public:root:not(.sgv-shield,.sgv-zoomed,.school-photos-hidden) body:not(.sgv-shield,.sgv-zoomed,.school-photos-hidden)
+ :is(.atelier-event-image,.event-card--framed .event-card__image,.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery) img[data-sgv-protected] {filter:none!important}
+ html#sgv-public:root body :is(.atelier-event-image,.event-card--framed .event-card__image) .hm-event-pixels {display:none!important}
+ @media (prefers-reduced-motion:reduce) {
+  html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed,
+   .atelier-event-image>:is(.sgv-plate,img),.event-card--framed .event-card__image>:is(.sgv-plate,img)) {transition:none}
+ }
+ @media (forced-colors:active) {
+  html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {--event-ring:Highlight}
+  html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed) {--event-card-hover:Highlight!important}
+ }
+
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card--framed .sgv-event-link)>:is(.atelier-event-tile__body,.event-card__body) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  inline-size:100%;
+  min-inline-size:0;
+  padding:0!important;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card--framed .sgv-event-link) :is(strong,.event-card__body h3) {
+  display:block;
+  margin:0!important;
+  padding:0!important;
+  font:400 clamp(1.25rem,1.06rem + .66vw,1.625rem)/1.2 var(--serif,Georgia,serif);
+  letter-spacing:-.015em;
+  text-wrap:balance;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card--framed .sgv-event-link) :is(small,.event-card__date,.event-card__place,.event-card__excerpt) {
+  display:block;
+  padding:0!important;
+  margin:0!important;
+  font-family:var(--sans,inherit);
+  font-size:clamp(.875rem,.85rem + .2vw,1rem);
+  line-height:1.55;
+  text-transform:none;
+  letter-spacing:normal;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card--framed .sgv-event-link) :is(small,.event-card__date) {
+  margin-block-start:6px!important;
+  color:var(--el-muted);
+ }
+
+ @media (max-width:56rem) {
+  html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {--event-columns:2}
+ }
+ @media (max-width:48rem) {
+  html#sgv-public:root body .principal-section .principal-card {
+   grid-template-columns:minmax(0,1fr);
+  }
+  html#sgv-public:root body .sgv-person-section .sgv-person__card {
+   float:none;
+   inline-size:min(100%,25rem);
+   margin:0 auto 22px;
+  }
+  html#sgv-public:root body .sgv-person-section .sgv-person__notes .sgv-bi-switch {justify-content:center}
+  html#sgv-public:root body .principal-section .principal-card .principal-copy h2 {text-align:center}
+ }
+ @media (max-width:36rem) {
+  html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {--event-columns:1}
+ }
+
+ /* The outer gallery frames align. The inner print keeps its own ratio and watermark. */
+ html#sgv-public:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery) {
+  display:grid;
+  columns:auto;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,136px),1fr));
+  gap:clamp(10px,1.5vw,16px);
+  margin:0 0 32px;
+ }
+ html#sgv-public:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery)>figure {
+  display:grid!important;
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+  place-items:center;
+  container-type:size;
+  box-sizing:border-box;
+  width:100%!important;
+  min-width:0;
+  min-height:0!important;
+  aspect-ratio:4/3!important;
+  margin:0!important;
+  padding:5px!important;
+  overflow:hidden;
+  background:var(--event-photo-mat,var(--field))!important;
+  border:0!important;
+  border-radius:5px!important;
+  box-shadow:none!important;
+ }
+ html#sgv-public:root body .event-approved-photos>figure>.sgv-plate {
+  width:min(100%,calc(72px * var(--r,1.3333)));
+  width:min(100cqw,calc(100cqh * var(--r,1.3333)));
+  max-width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  background:transparent;
+  box-shadow:none!important;
+  border-radius:2px;
+ }
+ html#sgv-public:root body .event-approved-photos>figure>.sgv-plate>img {
+  height:auto!important;
+  max-width:100%!important;
+  border-radius:2px!important;
+ }
+ html#sgv-public:root body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery>figure>img {
+  width:auto!important;
+  max-width:100%!important;
+  max-height:100cqh!important;
+ }
+ @media (max-width:375px) {
+  html#sgv-public:root body :is(.event-approved-photos,body:is(.single-event,.single-sgv_event) .atelier-editorial-gallery) {
+   grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+ }
+}
+
+/* v136: event cards and founder / principal name bars.
+   Events: the photograph now fills the card's full inner width (it was capped at 12rem, so it sat
+   small inside a wide card). Four cards per row on desktop, three on tablet, two on phones, with
+   fluid gaps, padding and type so the cards never overflow at any width in between.
+   People: the name bar under the founder and principal photographs is exactly as wide as the photo. */
+@media screen {
+ html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {
+  --event-columns:4;
+  --event-gap:clamp(10px,1.8vw,24px);
+  --event-cover-size:100%;
+  max-inline-size:min(100%,78rem);
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile:nth-child(n),.event-card--framed>.sgv-event-link) {
+  gap:clamp(8px,1.2vw,16px);
+  padding:clamp(8px,1.4vw,18px)!important;
+ }
+ /* the print spans the whole card width; the 4:3 slot keeps the box steady, the print keeps its own ratio */
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):has(img) {
+  inline-size:100%!important;
+  width:100%!important;
+  padding:0!important;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card--framed .sgv-event-link) :is(strong,.event-card__body h3) {
+  font-size:clamp(1rem,.86rem + .55vw,1.35rem);
+  overflow-wrap:anywhere;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card--framed .sgv-event-link) :is(small,.event-card__date,.event-card__place,.event-card__excerpt) {
+  font-size:clamp(.78rem,.74rem + .22vw,.95rem);
+  overflow-wrap:anywhere;
+ }
+ /* tablet: three across */
+ @media (max-width:64rem) {
+  html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {--event-columns:3}
+  /* the home page lists four; hide the fourth so three across never leaves one card alone */
+  html#sgv-public:root body .upcoming-section .event-grid>.event-card--framed:nth-child(n+4) {display:none}
+ }
+ /* phones: two across, still fluid */
+ @media (max-width:40rem) {
+  html#sgv-public:root body :is(.atelier-event-mosaic,.event-grid:has(>.event-card.event-card--framed)) {--event-columns:2}
+  html#sgv-public:root body .upcoming-section .event-grid>.event-card--framed:nth-child(n+4) {display:flex}
+ }
+
+ /* Founder and principal: the name bar spans the full width of the photograph above it. */
+ html#sgv-public:root body :is(.sgv-person--founder,.sgv-person--principal) .sgv-person__id {
+  align-self:stretch;
+  inline-size:100%;
+  max-inline-size:100%;
+  box-sizing:border-box;
+  margin:8px 0 0;
+  border-radius:2px;
+ }
+}
+
+/* v137: uniform event photo slots, ivory year pills, school facts design, useful-link arrow,
+   contact band spacing, dark-forest hover on vision / mission / motto. */
+@media screen {
+ /* Event cover: every slot is the same 4:3 size with a soft mat; the photograph inside keeps its own proportions (no crop). */
+ html#sgv-public:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):has(img) {
+  padding:clamp(4px,.8vw,8px)!important;
+  background:#eaf3ee!important;
+  border:1px solid #c3d8cc!important;
+  border-radius:4px!important;
+  overflow:hidden;
+ }
+ html#sgv-public:root body :is(.atelier-event-mosaic>.atelier-event-tile,.event-grid>.event-card--framed):is(:hover,:focus-within) :is(.atelier-event-image,.event-card__image):has(img) {
+  border-color:var(--deep,#0e3a2d)!important;
+ }
+
+ /* Former principals: the years sit on an ivory pill. */
+ html#sgv-public:root body .former-principal .former-principal__period {
+  background:#fbf7e6!important;
+  color:#0e3a2d!important;
+  border:1px solid #0e3a2d!important;
+ }
+
+ /* School profile facts: a clear label over a larger value, a forest top line on each tile, address as the feature tile. */
+ html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap:clamp(10px,1.4vw,16px);
+  padding:clamp(12px,1.6vw,20px);
+  background:#e7f1ec;
+  border:1px solid #c8dbd0;
+  border-radius:6px;
+ }
+ html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact {
+  position:relative;
+  justify-content:flex-start;
+  gap:clamp(6px,.8vw,10px);
+  min-height:0;
+  padding:clamp(16px,2vw,24px);
+  background:#fff;
+  border:1px solid #cfe0d6;
+  border-top:3px solid #0e3a2d;
+  border-radius:4px;
+  transition:border-color .17s ease,box-shadow .17s ease;
+ }
+ html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact:hover {
+  border-color:#0e3a2d;
+  box-shadow:0 10px 22px -16px rgba(14,58,45,.45);
+ }
+ html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger dt {
+  margin:0;
+  font:600 clamp(.8rem,.76rem + .2vw,.9rem)/1.3 Manrope,sans-serif;
+  letter-spacing:.01em;
+  color:#165f50;
+ }
+ html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger dd {
+  margin:0;
+  font:400 clamp(1.15rem,1rem + .7vw,1.5rem)/1.3 var(--serif,Georgia,serif);
+  color:#0e3a2d;
+  overflow-wrap:anywhere;
+ }
+ html#sgv-public:root body .school-profile-v8 .school-facts-ledger>.school-fact--address {
+  grid-column:1/-1;
+  min-height:0;
+  padding:clamp(18px,2.6vw,32px);
+  background:#0e3a2d;
+  border-color:#0e3a2d;
+ }
+ html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger .school-fact--address dt {color:#bfdccd}
+ html#sgv-public:root body .school-profile-v8 .school-information-grid.school-facts-ledger .school-fact--address dd {
+  font:400 clamp(1.2rem,1rem + 1vw,1.75rem)/1.35 var(--serif,Georgia,serif);
+  color:#fff;
+ }
+
+ /* Useful links: the arrow is a drawn SVG, so phones show the same plain arrow as desktop (no emoji). */
+ html#sgv-public:root body .sgv-useful-links__arrow {display:inline-flex;align-items:center;flex:none;font-family:inherit;color:#165f50}
+ html#sgv-public:root body .sgv-useful-links__arrow svg {display:block;inline-size:1.25rem;block-size:1.25rem}
+ html#sgv-public:root body .sgv-useful-links__card:hover .sgv-useful-links__arrow {color:#0e3a2d}
+
+ /* Contact band on the home page: real inner padding so text never touches the band edge. */
+ html#sgv-public:root body .atelier-contact-cta {
+  border-top:0;
+  padding-block:clamp(44px,6vw,80px);
+  padding-inline:clamp(20px,4vw,48px);
+  box-sizing:border-box;
+  align-items:center;
+ }
+ html#sgv-public:root body .atelier-contact-cta .eyebrow {margin:0 0 clamp(8px,1vw,12px);line-height:1.4}
+ html#sgv-public:root body .atelier-contact-cta h2 {line-height:1.15;overflow-wrap:anywhere}
+ html#sgv-public:root body .atelier-contact-cta p {line-height:1.6;overflow-wrap:anywhere}
+ html#sgv-public:root body .atelier-contact-cta .button {max-inline-size:100%}
+ @media (max-width:650px) {
+  html#sgv-public:root body .atelier-contact-cta {align-items:flex-start}
+ }
+
+ /* Vision / mission: hover is dark forest only (border, top line, shadow, arrow). */
+ @media (hover:hover) {
+  html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):hover {
+   border-color:#0e3a2d!important;
+   outline:0!important;
+   box-shadow:0 16px 30px -18px rgba(14,58,45,.55)!important;
+  }
+ }
+ html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card)::before {background:#0e3a2d!important}
+ html#sgv-public:root body :is(.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card):is(:hover,:focus-within) :is(h3,a) {color:#0e3a2d}
+
+ /* Motto: no gold keyline; a pale green hairline inside a dark forest edge. */
+ html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto {
+  border:1px solid #0e3a2d!important;
+  border-top:4px solid #0e3a2d!important;
+ }
+ html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto::after {border-color:rgba(214,234,223,.45)}
+ html#sgv-public:root body .home-values-v86 .value-card.home-values-v86__motto:hover {box-shadow:0 16px 30px -18px rgba(14,58,45,.6)!important}
+}
+
+/* v138: hover rings in dark forest (driven by the Colours control "Card hover ring"), text kept off borders
+   (FAQ, school books), milestone and curriculum numbers in the site green. */
+@media screen {
+ /* One ring for every card. --hover-ring is set by Customizer > Colours > Cards and content; dark forest otherwise. */
+ @media (hover:hover) {
+  html#sgv-public:root body :is(.value-card,.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card,.details-grid>article,.sgv-book,.sgv-faq__item,.sgv-useful-links__card,.achievement-tile,.former-principal,.school-fact,.event-card,.atelier-event-tile,.staff-card,.atelier-highlight,.news-panel,.sgv-results__item):hover {
+   outline:1px solid var(--hover-ring,#0e3a2d)!important;
+   outline-offset:-1px;
+   box-shadow:0 14px 28px -18px rgba(14,58,45,.45)!important;
+  }
+ }
+ html#sgv-public:root body :is(.value-card,.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card,.details-grid>article,.sgv-book,.sgv-faq__item,.sgv-useful-links__card,.sgv-results__item):focus-within {
+  outline:1px solid var(--hover-ring,#0e3a2d)!important;
+  outline-offset:-1px;
+  box-shadow:0 14px 28px -18px rgba(14,58,45,.45)!important;
+ }
+ /* the top line that slides in on hover (it was gold) */
+ html#sgv-public:root body :is(.value-card,.details-grid>article,.home-values-v86 .value-card.home-values-v86__card,.about-values .value-card)::before {
+  background:var(--hover-ring,#0e3a2d)!important;
+ }
+ html#sgv-public:root body :is(.details-grid>article):hover {border-color:var(--hover-ring,#0e3a2d)}
+
+ /* FAQ: question and answer get side padding, so text never sits on the box edge. */
+ html#sgv-public:root body .sgv-faq__item {box-sizing:border-box;border:1px solid transparent;border-bottom-color:var(--line,#d6e2db);border-radius:3px}
+ html#sgv-public:root body .sgv-faq__item>summary {padding:clamp(16px,2vw,22px) clamp(16px,2.4vw,28px)}
+ html#sgv-public:root body .sgv-faq__item .sgv-faq__answer {padding:0 clamp(16px,2.4vw,28px) clamp(18px,2vw,26px);max-inline-size:75ch}
+
+ /* School books: the card has real padding, so the cover and "Open book" never touch the border. */
+ html#sgv-public:root body .sgv-book {
+  box-sizing:border-box;
+  padding:clamp(12px,1.8vw,20px);
+  gap:clamp(10px,1.4vw,16px);
+  background:#fff;
+  border:1px solid #cfe0d6;
+  border-radius:4px;
+ }
+ html#sgv-public:root body .sgv-book__text {padding-block:2px 4px}
+ html#sgv-public:root body .sgv-book__text :is(a,span,strong) {overflow-wrap:anywhere}
+
+ /* Numbers in the site green: curriculum card numbers and the milestone years, range and dots. */
+ html#sgv-public:root body .details-section .section-index {color:#165f50}
+ html#sgv-public:root body .atelier-milestones .history-year {color:#165f50}
+ html#sgv-public:root body .atelier-milestones .history-range span:not(.history-range-line) {color:#165f50}
+ html#sgv-public:root body .atelier-milestones .history-pin {background:#165f50}
+}
+
+/* v139: event cover photographs fill their slot exactly (same size on every card, no empty mat),
+   and text on the green address tile of the school profile is white. */
+@media screen {
+ html#sgv-public:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image):has(img) {
+  position:relative!important;
+  padding:0!important;
+  aspect-ratio:4/3!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  background:#dcebe2!important;
+  border:1px solid #c3d8cc!important;
+  border-radius:3px!important;
+ }
+ html#sgv-public:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image)>:is(.sgv-plate,img) {
+  position:absolute!important;
+  inset:0!important;
+  inline-size:100%!important;
+  block-size:100%!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  aspect-ratio:auto!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+ }
+ html#sgv-public:root:root body :is(.atelier-event-mosaic .atelier-event-tile,.event-card.event-card--framed .sgv-event-link)>:is(.atelier-event-image,.event-card__image) img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  aspect-ratio:auto!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+ }
+
+ /* School profile: the green address tile keeps white text even when the Colours controls set figure text. */
+ html#sgv-public:root:root:root:root:root:root:root:root:root body .school-profile-v8 .school-facts-ledger>.school-fact--address {
+  background:#0e3a2d!important;
+  border-color:#0e3a2d!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root:root body .school-profile-v8 .school-facts-ledger>.school-fact--address :is(dt,dd) {
+  color:#ffffff!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root:root body .school-profile-v8 .school-facts-ledger>.school-fact--address dt {
+  opacity:.88;
+ }
+}
+
+/* v142: dot pattern behind the banner of every page. A fine forest-green dot grid that fades out
+   towards the title side, so the heading stays easy to read. Pure CSS, no image. */
+@media screen {
+ html#sgv-public:root body .page-heading {position:relative;isolation:isolate}
+ html#sgv-public:root body .page-heading::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:radial-gradient(circle,rgba(22,95,80,.38) 0 1.3px,transparent 1.9px);
+  background-size:clamp(18px,2vw,24px) clamp(18px,2vw,24px);
+  background-position:center;
+  -webkit-mask-image:linear-gradient(100deg,transparent 18%,rgba(0,0,0,.55) 55%,#000 92%);
+  mask-image:linear-gradient(100deg,transparent 18%,rgba(0,0,0,.55) 55%,#000 92%);
+ }
+ html#sgv-public:root body .page-heading>.shell {position:relative;z-index:1}
+ @media (max-width:640px) {
+  html#sgv-public:root body .page-heading::before {
+   -webkit-mask-image:linear-gradient(180deg,transparent 10%,#000 100%);
+   mask-image:linear-gradient(180deg,transparent 10%,#000 100%);
+  }
+ }
+}
+@media print {html#sgv-public body .page-heading::before {display:none}}
+
+/* v143: once banner-dots.js is running, its canvas draws the dots (the still CSS dots above are the fallback). */
+@media screen {
+ html#sgv-public.sgv-dots-on:root body .page-heading::before {display:none}
+ html#sgv-public:root body .page-heading>.sgv-dots-canvas {position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
+}
+@media print {html#sgv-public body .page-heading>.sgv-dots-canvas {display:none}}
+
+/* v144: home hero Tamil name, motto and place line in pastel gold.
+   Each reads its own Colours control (Customizer > Colours > Homepage introduction), then the shared control, then pastel gold.
+   !important with five :root beats the general text colours (Main reading text, Secondary text) and the automatic contrast colour,
+   and still loses to the hero controls themselves (six :root), so a colour you pick there always wins. */
+@media screen {
+ html#sgv-public:root:root:root:root:root body .journal-hero--school .hero-tamil {color:var(--hero-tamil,var(--hero-text,#e9d8a0))!important}
+ html#sgv-public:root:root:root:root:root body .journal-hero--school .hero-lede {color:var(--hero-motto,var(--hero-text,#e9d8a0))!important}
+ html#sgv-public:root:root:root:root:root body .journal-hero--school .journal-hero__caption,
+ html#sgv-public:root:root:root:root:root body .journal-hero--school .journal-hero__caption span {color:var(--hero-caption,var(--hero-text,#e9d8a0))!important}
+}
+
+/* Home page Vision, Mission, Motto & Principal name contrast polish.
+   Uses 8 :root selectors + !important on surface/ink pairs to beat Customizer
+   inline rules so light and dark cards always stay crisp and readable. */
+@media screen {
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .home-values-v86__grid{
+  gap:clamp(18px,2.4vw,28px);
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__card{
+  border-radius:8px!important;
+  padding:clamp(28px,3.8vw,44px)!important;
+  box-shadow:0 1px 2px rgba(10,45,35,.05),0 14px 28px -22px rgba(10,45,35,.45)!important;
+  transition:transform .28s var(--ease,cubic-bezier(.22,1,.36,1)),box-shadow .28s var(--ease,cubic-bezier(.22,1,.36,1));
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__card h3{
+  font-family:var(--serif,Georgia,serif);
+  font-weight:400;
+  font-size:clamp(24px,2.3vw,32px);
+  line-height:1.2;
+  margin:0 0 16px;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__card .sgv-vision-mission-stacked{
+  width:100%;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__card .sgv-stacked-ta{
+  margin-top:14px!important;
+  padding-top:14px;
+ }
+ /* Home Vision: crisp white-green card */
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__vision{
+  background:
+  radial-gradient(ellipse at 18% 8%,rgba(117,183,147,.35),transparent 58%),
+  radial-gradient(ellipse at 92% 90%,rgba(214,188,126,.25),transparent 56%),
+  #fbfdfc!important;
+  border:1px solid rgba(14,58,45,.14)!important;
+  color:#24392f!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__vision h3{
+  color:#0e3a2d!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__vision .sgv-stacked-en{
+  color:#24392f!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__vision .sgv-stacked-ta{
+  border-top:1px solid rgba(14,58,45,.12);
+  color:#165f50!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__vision>a{
+  color:#165f50!important;
+ }
+ /* Home Mission: deep forest green card matching About Us Mission */
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission{
+  background-color:#0e3a2d!important;
+  background-image:
+   radial-gradient(ellipse at 18% 8%,rgba(148,204,168,.2),transparent 58%),
+   radial-gradient(ellipse at 92% 90%,rgba(197,164,109,.16),transparent 56%)!important;
+  background-size:100% 100%,100% 100%!important;
+  background-repeat:no-repeat!important;
+  border:1px solid #0e3a2d!important;
+  color:#f4f9f6!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission::before{
+  background:#e6d49b!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission h3{
+  color:#ffffff!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission :is(p,.sgv-stacked-en){
+  color:#f4f9f6!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission .sgv-stacked-ta{
+  border-top:1px solid rgba(230,212,155,.26);
+  color:#d8eae0!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission>a{
+  color:#e6d49b!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__mission>a:hover{
+  color:#ffffff!important;
+ }
+ /* Home Vision & Mission: thin 2px hover accent instead of thick bar */
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__card::before{
+  height:2px!important;
+ }
+ /* Home Motto: crisp light card, true circular crest, calm grounded hover effect */
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto{
+  display:grid!important;
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:clamp(20px,3vw,44px)!important;
+  background-color:#fbfdfc!important;
+  background-image:radial-gradient(ellipse at 0% 50%,rgba(22,95,80,.06),transparent 54%)!important;
+  background-size:100% 100%!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(14,58,45,.16)!important;
+  border-top:1px solid rgba(14,58,45,.16)!important;
+  border-left:3px solid #165f50!important;
+  border-radius:8px!important;
+  padding:clamp(26px,3.4vw,42px) clamp(24px,3.8vw,48px)!important;
+  box-shadow:0 1px 2px rgba(10,45,35,.05),0 14px 28px -22px rgba(10,45,35,.4)!important;
+  transition:transform .28s var(--ease,cubic-bezier(.22,1,.36,1)),box-shadow .28s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .28s var(--ease,cubic-bezier(.22,1,.36,1));
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto::before,
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto::after{
+  content:none!important;
+  display:none!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .home-values-v86__crest{
+  display:grid!important;
+  place-items:center!important;
+  width:clamp(84px,8vw,112px)!important;
+  height:clamp(84px,8vw,112px)!important;
+  flex:none!important;
+  margin:0!important;
+  background:#f4f9f6!important;
+  border:1px solid rgba(14,58,45,.14)!important;
+  border-radius:50%!important;
+  padding:12px!important;
+  box-sizing:border-box!important;
+  box-shadow:none!important;
+  transition:transform .3s var(--ease,cubic-bezier(.22,1,.36,1)),border-color .3s var(--ease,cubic-bezier(.22,1,.36,1));
+ }
+ @media (hover:hover){
+  html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto:hover{
+   transform:translateY(-2px);
+   border-color:rgba(14,58,45,.32)!important;
+   border-left-color:#0e3a2d!important;
+   outline:0!important;
+   box-shadow:0 16px 32px -22px rgba(14,58,45,.32)!important;
+  }
+  html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto:hover .home-values-v86__crest{
+   transform:scale(1.04);
+   border-color:rgba(22,95,80,.32)!important;
+  }
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .home-values-v86__crest img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  display:block!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .home-values-v86__motto-main{
+  min-width:0!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .home-values-v86__motto-main h3{
+  font-family:Manrope,sans-serif!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:.14em!important;
+  text-transform:uppercase!important;
+  color:#165f50!important;
+  margin:0 0 8px!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .home-values-v86__motto-main p{
+  font-size:clamp(26px,3.1vw,40px)!important;
+  line-height:1.15!important;
+  max-width:22ch!important;
+  color:#0e3a2d!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto>a{
+  width:fit-content!important;
+  justify-self:end!important;
+  align-self:center!important;
+  white-space:nowrap!important;
+  margin:0!important;
+  padding:0 0 4px!important;
+  min-height:0!important;
+  color:#165f50!important;
+  border-bottom:1px solid rgba(22,95,80,.45)!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto>a:hover{
+  color:#0e3a2d!important;
+  border-bottom-color:#0e3a2d!important;
+ }
+ @media (max-width:820px){
+  html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto{
+   grid-template-columns:1fr!important;
+   justify-items:start!important;
+   gap:20px!important;
+  }
+  html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__motto>a{
+   justify-self:start!important;
+  }
+ }
+ @media (hover:hover){
+  html#sgv-public:root:root:root:root:root:root:root:root body .home-values-v86 .value-card.home-values-v86__card:hover{
+   transform:translateY(-2px);
+   box-shadow:0 2px 4px rgba(10,45,35,.06),0 26px 40px -24px rgba(10,45,35,.5)!important;
+  }
+ }
+ /* Home Principal name & role visibility */
+ html#sgv-public:root:root:root:root:root:root:root:root body .principal-section .principal-copy>strong{
+  color:#0e3a2d!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .principal-section .principal-copy>.muted{
+  color:#3b5246!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body .principal-section .principal-copy>.text-link{
+  color:#165f50!important;
+ }
+
+ /* Achievements: no hover lift, outline, or top bar */
+ html#sgv-public:root:root:root:root:root:root:root:root body :is(.profile-achievements .profile-achievement,.profile-achievement,.achievement-tile){
+  transition:none!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body :is(.profile-achievements .profile-achievement,.profile-achievement,.achievement-tile):is(:hover,.sgv-tap,:focus-within){
+  transform:none!important;
+  outline:none!important;
+  box-shadow:none!important;
+  border-color:rgba(14,58,45,.14)!important;
+ }
+ html#sgv-public:root:root:root:root:root:root:root:root body :is(.profile-achievements .profile-achievement,.achievement-tile)::before{
+  display:none!important;
+  content:none!important;
+ }
+}
+/* Compact covers across the achievement listing, School Profile and individual story. */
+html#sgv-public:root body article:is(.achievement-tile,.profile-achievement,.achievement-story) > :is(.event-card__image,.school-photo-privacy,.achievement-cover):has(img){
+ width:fit-content!important;
+ max-width:min(100%,280px)!important;
+}
+html#sgv-public:root body article:is(.achievement-tile,.profile-achievement,.achievement-story) > :is(.event-card__image,.school-photo-privacy,.achievement-cover) img.school-display-photo{
+ display:block;
+ width:auto!important;
+ height:auto!important;
+ max-width:min(100%,280px)!important;
+ max-height:210px!important;
+}
+
+/* Left-align the card row and center the protected cover inside each card. */
+html#sgv-public:root body :is(.school-achievement-grid,.event-grid:has(>.achievement-tile)){
+ --achievement-card-width:420px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,min(100%,var(--achievement-card-width)));
+ justify-content:start;
+ align-items:start;
+ gap:clamp(16px,2vw,24px);
+}
+html#sgv-public:root body :is(.school-achievement-grid>.profile-achievement,.event-grid>.achievement-tile){
+ box-sizing:border-box;
+ width:100%;
+ min-width:0;
+ height:auto;
+ padding:clamp(16px,2vw,24px)!important;
+ gap:0;
+ text-align:left;
+}
+html#sgv-public:root body :is(.profile-achievement,.achievement-tile) :is(h2,h3,p,.text-link){
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+
+html#sgv-public:root body :is(.profile-achievement,.achievement-tile) > :is(.school-photo-privacy,.event-card__image){
+ align-self:center;
+ margin-inline:auto!important;
+}

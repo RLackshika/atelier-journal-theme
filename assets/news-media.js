@@ -1,0 +1,8 @@
+jQuery(function($){
+function picker(multi,cb){var frame=wp.media({title:multi?'Select gallery photos':'Select cover photo',button:{text:'Use selected photos'},library:{type:'image'},multiple:multi?'add':false});frame.on('select',function(){cb(frame.state().get('selection').toJSON());});frame.open();}
+$('#sgv-cover-pick').on('click',function(){picker(false,function(a){if(!a.length)return;var x=a[0],u=x.sizes&&x.sizes.medium?x.sizes.medium.url:x.url;$('#sgv-cover-id').val(x.id);$('#sgv-cover-preview').empty().append($('<img>').attr('src',u).css({maxWidth:'100%',maxHeight:'220px'}));});});
+$('#sgv-cover-remove').on('click',function(){$('#sgv-cover-id').val('');$('#sgv-cover-preview').html('<em>No cover photo selected.</em>');});
+function sync(){var ids=[];$('#sgv-news-gallery li').each(function(){ids.push($(this).attr('data-id'));});$('#sgv-gallery-ids').val(ids.join(','));}
+$('#sgv-gallery-add').on('click',function(){picker(true,function(a){a.forEach(function(x){if($('#sgv-news-gallery li[data-id="'+x.id+'"]').length)return;var u=x.sizes&&x.sizes.thumbnail?x.sizes.thumbnail.url:x.url;$('#sgv-news-gallery').append($('<li>').attr('data-id',x.id).append($('<img>').attr('src',u),$('<button type="button" class="kv-rm" aria-label="Remove photo">×</button>')));});sync();});});
+$(document).on('click','#sgv-news-gallery .kv-rm',function(){$(this).closest('li').remove();sync();});$('#sgv-news-gallery').sortable({update:sync});
+});

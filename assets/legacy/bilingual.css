@@ -1,0 +1,32 @@
+/* English / Tamil switch: a square-cornered two-part control, not a pill. */
+.sgv-bi-switch{display:none;margin:0 0 14px;border:2px solid var(--gd);border-radius:var(--btn-r,8px);overflow:hidden;width:max-content;max-width:100%;background:#fff}
+.js .sgv-bi-switch{display:inline-flex}
+.sgv-bi-btn{appearance:none;border:0;margin:0;background:#fff;color:var(--gd);font:600 .95rem/1 var(--ff);min-height:44px;min-width:92px;padding:0 20px;cursor:pointer}
+.sgv-bi-btn+.sgv-bi-btn{border-left:2px solid var(--gd)}
+.sgv-bi-btn[aria-pressed="true"]{background:var(--gd);color:#fff}
+.sgv-bi-btn:not([aria-pressed="true"]):hover{background:var(--mist,#e8f1ec)}
+.sgv-bi-btn[lang="ta"]{font-family:'Noto Sans Tamil',var(--ff);font-size:1rem}
+.sgv-bi-switch--sm .sgv-bi-btn{min-height:36px;min-width:72px;padding:0 14px;font-size:.88rem}
+.sgv-bi-bar{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.sgv-bi-bar>span{font-weight:600;color:var(--gd)}
+.sgv-bi-bar .sgv-bi-switch{margin:0}
+
+/* Panes: with JavaScript only the chosen language shows; without it both show, one under the other. */
+.sgv-bi-pane[lang="ta"],.sgv-bi-solo[lang="ta"]{font-family:'Noto Sans Tamil',var(--ff);line-height:1.9}
+.sgv-bi-pane+.sgv-bi-pane{margin-top:18px}
+.js .sgv-bi-pane[lang="ta"]{display:none}
+.js[data-sgv-lang="ta"] .sgv-bi-pane[lang="ta"]{display:block}
+.js[data-sgv-lang="ta"] .sgv-bi-pane[lang="en"]{display:none}
+.sgv-bi-pane>:last-child,.sgv-bi-solo>:last-child{margin-bottom:0}
+
+/* Notes and fallbacks */
+.sgv-soon{color:var(--mute,#52625a);margin:0}
+.sgv-admin-hint{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--gold);background:var(--pb-sand,#f6efd9);color:var(--ink);font-size:.92rem}
+.sgv-admin-hint a{font-weight:600}
+.kv-card .sgv-bi-switch{margin:10px 0 8px}
+.kv-event-intro .sgv-bi-switch{margin-bottom:12px}
+.prb .sgv-bi-switch{margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){.sgv-bi-btn{transition:none}}
+
+/* The hidden language panel must never occupy layout space. */
+.sgv-bi-pane[hidden]{display:none!important;}

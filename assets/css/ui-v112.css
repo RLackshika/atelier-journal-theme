@@ -1,0 +1,122 @@
+/* v112 — whole-photo hero on tablet and phone, calmer motto and quick links.
+   Loaded last on the homepage. Desktop hero is unchanged. */
+
+/* ---------- Hero: tablet and phone ----------
+   The photograph is shown whole at its own proportions (no cover crop, no zoom).
+   The school name, motto and buttons sit on a solid deep-green panel directly below it. */
+@media (max-width:1024px){
+ html#sgv-public body .journal-hero--school.hero-screen{background:var(--sgv-hp,#102c23)}
+ html#sgv-public body .journal-hero--school.hero-screen .journal-hero__layout{display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding:0;background:var(--sgv-hp,#102c23)}
+ html#sgv-public body .journal-hero--school.hero-screen .journal-hero__layout::before{display:none}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-gallery{position:relative;inset:auto;z-index:0;order:1;width:100%;height:auto;min-height:0;aspect-ratio:auto;background:var(--sgv-hp,#102c23)}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-gallery__frame{position:relative;inset:auto;width:100%;height:auto;min-height:0;aspect-ratio:auto;background:var(--sgv-hp,#102c23)}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-slide{position:absolute;top:0;left:0;inset:0 auto auto 0;width:100%;height:auto;opacity:0;visibility:hidden;background:var(--sgv-hp,#102c23);transition:opacity .5s ease}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-slide.is-active{position:relative;inset:auto;opacity:1;visibility:visible}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-slide img{position:relative;inset:auto;display:block;width:100%;height:auto;object-fit:contain;transform:none;filter:none}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-intro{order:2;position:relative;width:100%;max-width:none;padding:20px clamp(20px,5vw,48px) 0;background:var(--sgv-hp,#102c23)}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-gallery::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(var(--sgv-hp-rgb,16,44,35),0) 0,rgba(var(--sgv-hp-rgb,16,44,35),.07) 18%,rgba(var(--sgv-hp-rgb,16,44,35),.22) 36%,rgba(var(--sgv-hp-rgb,16,44,35),.46) 56%,rgba(var(--sgv-hp-rgb,16,44,35),.74) 78%,var(--sgv-hp,#102c23) 100%)}
+ html#sgv-public body .journal-hero--school.hero-screen h1{max-width:20ch;margin:0 0 16px;font-size:clamp(30px,6.4vw,48px);line-height:1.1}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-tamil{margin:0 0 8px;font-size:clamp(16px,2.4vw,20px)}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-lede{margin:0 0 24px;font-size:clamp(18px,3vw,24px);max-width:32ch}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-actions{gap:8px 24px}
+ html#sgv-public body .journal-hero--school.hero-screen .journal-hero__footer{order:3;margin:0;padding:20px clamp(20px,5vw,48px) 28px;width:100%;box-sizing:border-box}
+ html#sgv-public body .journal-hero--school.hero-screen .journal-hero__footer{border-top:0}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-intro + .journal-hero__footer{padding-top:24px}
+}
+@media (max-width:420px){
+ html#sgv-public body .journal-hero--school.hero-screen .hero-intro{padding:16px 20px 0}
+ html#sgv-public body .journal-hero--school.hero-screen .hero-primary{width:100%;justify-content:space-between;box-sizing:border-box}
+ html#sgv-public body .journal-hero--school.hero-screen .journal-hero__caption span{display:inline}
+}
+
+/* ---------- Quick links: About Us, Staff, Events, Contact ---------- */
+html#sgv-public body .atelier-quick-links{padding-block:clamp(40px,5vw,72px) clamp(32px,4vw,56px)}
+html#sgv-public body .atelier-quick-links .atelier-quick-links__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,40px);border:0}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:148px;padding:20px 0 20px;background:transparent;border:0;border-top:1px solid #c9cbc3;border-right:0;border-bottom:0;border-left:0;border-radius:0;box-shadow:none;color:var(--ink);text-decoration:none;transition:border-color .25s var(--ease),color .25s var(--ease)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n) .atelier-quick-link__title{font:400 clamp(24px,2.2vw,30px)/1.15 var(--serif);letter-spacing:-.02em;color:inherit}
+html#sgv-public body .atelier-quick-links .atelier-quick-link__footer{display:flex;position:static;align-items:flex-end;justify-content:space-between;gap:16px;width:100%;padding:0;border:0}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n) .atelier-quick-link__footer small{display:block;max-width:20ch;font:400 14px/1.5 Manrope,sans-serif;color:#555b54;opacity:1}
+html#sgv-public body .atelier-quick-links .atelier-quick-link__mark{display:inline-block;position:relative;flex:none;right:auto;top:auto;width:20px;height:20px;color:var(--accent);transform:none;transition:transform .25s var(--ease)}
+html#sgv-public body .atelier-quick-links .atelier-quick-link__mark::before,html#sgv-public body .atelier-quick-links .atelier-quick-link__mark::after{content:"";position:absolute;background:none}
+html#sgv-public body .atelier-quick-links .atelier-quick-link__mark::before{width:14px;height:1.5px;right:2px;top:9px;background:currentColor;transform:rotate(-45deg);transform-origin:center}
+html#sgv-public body .atelier-quick-links .atelier-quick-link__mark::after{width:8px;height:8px;right:2px;top:3px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+@media (hover:hover){
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n):hover{border-top-color:var(--accent);color:var(--accent);background:transparent}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:hover .atelier-quick-link__mark{transform:translate(3px,-3px)}
+}
+html#sgv-public body .atelier-quick-links .atelier-quick-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (max-width:900px){
+ html#sgv-public body .atelier-quick-links .atelier-quick-links__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){min-height:128px}
+}
+@media (max-width:520px){
+ html#sgv-public body .atelier-quick-links .atelier-quick-links__grid{grid-template-columns:1fr}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n){min-height:0;gap:8px;padding:18px 0}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n) .atelier-quick-link__title{font-size:24px}
+ html#sgv-public body .atelier-quick-links .atelier-quick-link:nth-child(n) .atelier-quick-link__footer small{max-width:none}
+}
+
+/* ---------- Motto ---------- */
+html#sgv-public body .home-values-v86 .home-values-v86__motto{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px;margin-top:clamp(24px,3vw,40px);padding:clamp(32px,4vw,56px) 0 0;background:none;border:0;border-top:1px solid #c9cbc3;border-radius:0;text-align:left}
+html#sgv-public body .home-values-v86 .home-values-v86__motto-main{display:grid;gap:12px;width:auto;margin:0}
+html#sgv-public body .home-values-v86 .home-values-v86__motto-main h3{margin:0;font:600 14px/20px Manrope,sans-serif;letter-spacing:.02em;color:var(--accent)}
+html#sgv-public body .home-values-v86 .home-values-v86__motto-main p{margin:0;max-width:18ch;font:400 clamp(30px,4.2vw,56px)/1.12 var(--serif);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+html#sgv-public body .home-values-v86 .home-values-v86__motto > a{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;padding:0;font:600 15px/24px Manrope,sans-serif;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+html#sgv-public body .home-values-v86 .home-values-v86__motto > a::after{content:"→";transition:transform .25s var(--ease)}
+@media (hover:hover){html#sgv-public body .home-values-v86 .home-values-v86__motto > a:hover::after{transform:translateX(4px)}}
+@media (max-width:800px){
+ html#sgv-public body .home-values-v86 .home-values-v86__motto{grid-template-columns:1fr;align-items:start;gap:20px}
+ html#sgv-public body .home-values-v86 .home-values-v86__motto > a{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){html#sgv-public body .atelier-quick-links .atelier-quick-link,html#sgv-public body .atelier-quick-links .atelier-quick-link__mark,html#sgv-public body .home-values-v86__motto>a::after{transition:none}}
+
+/* Slideshow controls: labels stay inside their buttons at every width. */
+html#sgv-public body .journal-hero--school.hero-screen .hero-controls{flex-wrap:nowrap;gap:8px}
+html#sgv-public body .journal-hero--school.hero-screen .hero-controls button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;height:44px;padding:0 14px;font:600 14px/1 Manrope,sans-serif;white-space:nowrap}
+html#sgv-public body .journal-hero--school.hero-screen .hero-controls button[data-slide-prev],html#sgv-public body .journal-hero--school.hero-screen .hero-controls button[data-slide-next]{width:44px;padding:0}
+html#sgv-public body .journal-hero--school.hero-screen .hero-controls button[data-slide-pause]{min-width:76px}
+html#sgv-public body .journal-hero--school.hero-screen .slide-counter{padding:0 6px;white-space:nowrap}
+
+/* ---------- Words stay inside their boxes, cards and buttons ---------- */
+html#sgv-public body :is(.values-grid,.home-values-v86__grid,.news-grid,.event-grid,.atelier-quick-links__grid,.atelier-highlights__grid,.atelier-principals__grid,.atelier-achievements__grid,.hymn-grid)>*{min-width:0}
+html#sgv-public body :is(.value-card,.news-panel,.news-line,.event-card,.panel-heading,.atelier-quick-link,.atelier-student-card,.stats-feature__content,.principal-copy,.hymn-words){min-width:0;overflow-wrap:break-word;word-break:normal}
+html#sgv-public body :is(.value-card,.news-panel,.event-card,.panel-heading,.atelier-quick-link) :is(h2,h3,h4,p,a,span,strong,small){overflow-wrap:break-word;max-width:100%}
+html#sgv-public body :is(button,input[type=submit],input[type=button],.button,.btn,.hero-primary,.wp-block-button__link){box-sizing:border-box;max-width:100%;text-align:center;line-height:1.35;overflow-wrap:break-word}
+html#sgv-public body :is(button,.button,.btn,.wp-block-button__link):not(.menu-toggle):not([data-slide-prev]):not([data-slide-next]){padding-inline:max(14px,.9em)}
+/* Tamil glyphs are tall; give them room so nothing is clipped at the top or bottom of a box. */
+html#sgv-public body :is([lang=ta],:lang(ta)){line-height:1.7;padding-block:.05em}
+html#sgv-public body :is(.value-card,.news-panel,.event-card,.atelier-quick-link,button,.button,.hero-primary) :is([lang=ta],:lang(ta)){line-height:1.7;overflow:visible}
+
+/* ---------- News and notices: text sits inside its panels ---------- */
+html#sgv-public body .news-panel{box-sizing:border-box;padding:clamp(20px,2.6vw,32px);overflow:hidden}
+html#sgv-public body .news-panel .panel-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 8px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+html#sgv-public body .news-panel .panel-heading h3{margin:0;font:400 clamp(24px,2.4vw,30px)/1.2 var(--serif)}
+html#sgv-public body .news-panel .panel-heading span{font:400 13px/20px Manrope,sans-serif;color:var(--muted)}
+html#sgv-public body .news-panel .news-line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;margin:0;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+html#sgv-public body .news-panel .news-line:last-child{border-bottom:0}
+html#sgv-public body .news-panel .news-line .date-block{font:500 13px/24px Manrope,sans-serif;color:var(--accent);white-space:nowrap}
+html#sgv-public body .news-panel .news-line strong{display:block;font:400 clamp(20px,2vw,24px)/1.3 var(--serif);overflow-wrap:break-word}
+html#sgv-public body .news-panel .news-line small{display:block;margin-top:4px;font-size:14px;line-height:22px;color:var(--muted);overflow-wrap:break-word}
+html#sgv-public body .news-panel .empty-state{margin:0;padding:16px 0;background:none;border:0;font-size:15px}
+@media(max-width:480px){html#sgv-public body .news-panel .news-line{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- Motto: a proper card, text never touches the edge ---------- */
+html#sgv-public body .home-values-v86 .home-values-v86__motto{box-sizing:border-box;padding:clamp(28px,4.5vw,56px);background:var(--field);border:0;border-radius:8px}
+
+/* ---------- Event photographs: smaller, uniform, no oversized tile ---------- */
+html#sgv-public body .event-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
+html#sgv-public body .event-card .event-card__image{display:block;aspect-ratio:4/3;max-height:200px;overflow:hidden;background:var(--field)}
+html#sgv-public body .event-card .event-card__image img{width:100%;height:100%;object-fit:cover;max-height:200px}
+html#sgv-public body .atelier-event-mosaic{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:32px 24px}
+html#sgv-public body .atelier-event-mosaic .atelier-event-tile:first-child{grid-column:auto;grid-row:auto}
+html#sgv-public body .atelier-event-mosaic .atelier-event-image{aspect-ratio:4/3!important;max-height:200px;margin-bottom:12px}
+html#sgv-public body .atelier-event-mosaic .atelier-event-image img{width:100%;height:100%;max-height:200px;object-fit:cover}
+html#sgv-public body .atelier-event-mosaic .atelier-event-tile strong{font-size:20px;line-height:1.3}
+html#sgv-public body .event-approved-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin:0 0 32px}
+html#sgv-public body .event-approved-photos figure{margin:0}
+html#sgv-public body .event-approved-photos img{display:block;width:100%;height:auto;max-height:180px;object-fit:cover}
+
+/* v114 — readability floor: secondary text is at least 14px on every page (was 12px).
+   Labels, buttons and the school name are untouched. Loaded after atelier-journal.css, so equal selectors win by order. */
+html#sgv-public body :is(.brand__copy small,.slide-counter,.school-banner__breadcrumbs,.atelier-student-kicker,.atelier-student-asof,.panel-heading span,.school-information-grid dt,.atelier-event-tile small,.form-hint,.photo-placeholder small,.timeline-hint,.footer-bottom){font-size:14px;line-height:1.6}
+html#sgv-public body .utility-bar{font-size:13px}

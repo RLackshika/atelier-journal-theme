@@ -1,0 +1,4 @@
+<?php if(!defined('ABSPATH'))exit; get_header(); while(have_posts()):the_post(); $id=get_the_ID(); ?>
+<section data-sgv-section="single-1" class="page-heading"><div class="shell"><p class="eyebrow"><?php echo has_category('notice')?'SCHOOL NOTICE':'SCHOOL NEWS'; ?></p><h1><?php the_title(); ?></h1><p><?php echo esc_html(function_exists('sgv_news_display_date')?sgv_news_display_date($id):get_the_date('j F Y')); ?></p></div></section>
+<article class="section shell prose-page"><?php if(has_post_thumbnail()){$cover_html=sgv_display_photo(get_post_thumbnail_id($id),'event_small',get_the_title(),false);if($cover_html)echo '<div class="sgv-news-cover sgv-open-slot">'.$cover_html.'</div>';}  the_content(); echo sgv_ref_gallery_html($id,'_sgv_gallery'); ?></article>
+<?php endwhile; get_footer(); ?>

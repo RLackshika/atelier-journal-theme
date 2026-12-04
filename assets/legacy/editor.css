@@ -1,0 +1,8 @@
+.editor-styles-wrapper{font-family:'Inter','Noto Sans Tamil',system-ui,sans-serif;color:#17271F;font-size:17px;line-height:1.7}
+.editor-styles-wrapper h1,.editor-styles-wrapper h2,.editor-styles-wrapper h3{font-family:'Playfair Display','Noto Serif Tamil',Georgia,serif;color:#1F4A39}
+.editor-styles-wrapper .sec{padding:60px 0}.editor-styles-wrapper .alt{background:#E6F0E9}
+.editor-styles-wrapper .dark,.editor-styles-wrapper .sgv-band{background:#1F4A39;color:#e4efe7}.editor-styles-wrapper .dark :is(h1,h2,h3,p){color:#fff}
+.editor-styles-wrapper .cta{background:#D4B567;padding:50px 0}.editor-styles-wrapper .wrap{max-width:1100px;margin:auto;padding:0 20px}
+.editor-styles-wrapper .sgv-cardbox{background:#fff;padding:28px;border-bottom:4px solid #D4B567;border-radius:12px}
+.editor-styles-wrapper .wp-block-button__link{background:#D4B567;color:#1b1400;border-radius:8px}
+.editor-styles-wrapper .sgv-notice{background:#fff;border-left:6px solid #D4B567;padding:24px;border-radius:8px}

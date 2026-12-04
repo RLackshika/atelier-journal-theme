@@ -1,0 +1,65 @@
+/* Open photographic indexes: title, image, caption. Adjacent columns hold
+   adjacent albums/achievements; no side-by-side image and title panels. */
+html#sgv-public body .teacher-year-grid,html#sgv-public body .school-achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;align-items:start}
+html#sgv-public body .teacher-album{min-width:0;background:none;border:0;box-shadow:none;padding:0;margin:0}
+html#sgv-public body .teacher-album header{margin:0 0 20px;padding:0;border:0;background:none}
+html#sgv-public body .teacher-album h3{font:400 28px/36px var(--serif);margin:0 0 8px;color:var(--ink);overflow-wrap:break-word}
+html#sgv-public body .teacher-album__year{margin:0;font:500 16px/24px Manrope,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+html#sgv-public body .teacher-album__photos{display:grid;gap:20px}
+html#sgv-public body .teacher-album__photos figure{margin:0;padding:0;width:100%;border:0;background:transparent;box-shadow:none;border-radius:0}
+html#sgv-public body .teacher-album__photos img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:left center;border:0;box-shadow:none;border-radius:0}
+html#sgv-public body .teacher-album>p{margin:16px 0 0;font-size:16px;line-height:26px;color:var(--muted)}
+html#sgv-public body .profile-achievement{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0;margin:0;border:0;background:none;box-shadow:none;min-width:0}
+html#sgv-public body .profile-achievement h3{order:0;width:100%;font:400 28px/36px var(--serif);margin:0 0 20px}
+html#sgv-public body .profile-achievement>.school-photo-privacy{order:1;width:100%;max-width:none;margin:0 0 16px;padding:0;background:transparent;border:0;box-shadow:none}
+html#sgv-public body .profile-achievement img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:left center;border:0;box-shadow:none}
+html#sgv-public body .profile-achievement>p,html#sgv-public body .profile-achievement>.text-link{order:2}
+html#sgv-public body .profile-achievement>p{margin:0 0 12px;font-size:16px;line-height:26px}
+html#sgv-public body :is(.school-photo-privacy,.teacher-year-photo,.staff-photo,.atelier-leader-photo,.event-card__image,.atelier-event-image){border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent}
+html#sgv-public body :is(.school-photo-privacy,.teacher-year-photo,.staff-photo,.atelier-leader-photo) img{border:0!important;box-shadow:none!important;border-radius:0!important}
+html#sgv-public body .staff-card{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:0;padding:0;background:none;box-shadow:none}
+html#sgv-public body .staff-card__body{display:contents}
+html#sgv-public body .staff-card h3{order:0;margin-bottom:16px}
+html#sgv-public body .staff-photo{order:1;flex:none;width:144px;max-width:100%;height:auto;aspect-ratio:auto;margin-bottom:16px}
+html#sgv-public body .staff-photo img{width:100%;height:auto;max-height:180px;object-fit:contain}
+html#sgv-public body .staff-card p{order:2}
+html#sgv-public body .event-approved-photos{display:grid;gap:24px;margin-bottom:32px}
+html#sgv-public body .event-approved-photos figure{margin:0}
+html#sgv-public body .event-approved-photos img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain}
+html#sgv-public body .event-card:has(.event-card__image:empty) .event-card__image{display:none}
+html#sgv-public body .atelier-event-image:has(.atelier-image-empty){display:none}
+html#sgv-public body .quality-admin-shortcuts{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+html#sgv-public body .quality-admin-shortcuts a{font-size:14px;line-height:24px;color:var(--school-green);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){
+ html#sgv-public body .teacher-year-grid,html#sgv-public body .school-achievement-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ html#sgv-public body .teacher-album h3,html#sgv-public body .profile-achievement h3{font-size:24px;line-height:32px}
+ html#sgv-public body .teacher-album__photos img,html#sgv-public body .profile-achievement img{max-height:360px}
+}
+html#sgv-public body .achievement-tile{display:flex;flex-direction:column;background:none;border:0;box-shadow:none;padding:0}
+html#sgv-public body .achievement-tile .event-card__body{display:contents}
+html#sgv-public body .achievement-tile :is(h2,h3){order:0;font:400 28px/36px var(--serif);margin:0 0 20px}
+html#sgv-public body .achievement-tile .event-card__image{order:1;height:auto;aspect-ratio:auto;margin:0 0 16px}
+html#sgv-public body .achievement-tile .event-card__image img{width:100%;height:auto;max-height:420px;object-fit:contain;object-position:left center}
+html#sgv-public body .achievement-tile :is(p,.text-link){order:2}
+html#sgv-public body .former-principal{display:flex;flex-direction:column;gap:0;border:0;padding:0;align-items:flex-start}
+html#sgv-public body .former-principal>div:last-child{display:contents}
+html#sgv-public body .former-principal h3{order:0;margin:0 0 16px}
+html#sgv-public body .former-principal>.school-photo-privacy{order:1;width:112px;height:auto;margin-bottom:16px}
+html#sgv-public body .former-principal img{height:auto;max-height:144px;object-fit:contain}
+html#sgv-public body .former-principal p{order:2}
+html#sgv-public body .former-principals-list{gap:40px}
+html#sgv-public body .qi-book{justify-content:flex-start}
+html#sgv-public body .qi-book>span{flex:1}
+html#sgv-public body .teacher-year-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+html#sgv-public body .teacher-album h3{font-size:24px;line-height:32px}
+html#sgv-public body .teacher-album__photos img{max-height:320px}
+html#sgv-public body .page-heading--quality.school-banner .school-banner__copy{padding-block:32px;display:block}
+html#sgv-public body .page-heading--quality .school-banner__breadcrumbs{margin-bottom:20px}
+html#sgv-public body .page-heading--quality.school-banner .school-banner__copy h1{font-size:44px;line-height:52px;margin:0 0 16px;max-width:none}
+html#sgv-public body .page-heading--quality.school-banner .school-banner__copy>p{font-size:16px;line-height:26px;max-width:65ch;margin:0}
+html#sgv-public body .page-heading--quality .school-banner__sections{display:none}
+html#sgv-public body .quality-page{padding-block:32px 64px;scroll-margin-top:32px}
+html#sgv-public body .quality-admin-shortcuts{margin:0 0 16px}
+html#sgv-public body .quality-intro h2{font-size:32px;line-height:40px;margin-bottom:12px}
+@media(max-width:1100px){html#sgv-public body .teacher-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){html#sgv-public body .teacher-year-grid{grid-template-columns:minmax(0,1fr)}html#sgv-public body .page-heading--quality.school-banner .school-banner__copy h1{font-size:32px;line-height:40px}html#sgv-public body .teacher-album__photos img{max-height:280px}}

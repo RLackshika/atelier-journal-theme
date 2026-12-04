@@ -1,0 +1,122 @@
+/* v128: event cards and event photographs.
+   Different from the gold principal frame: a "taped print" look. Each photograph sits in a
+   white print mount held by a strip of coloured tape. The mount is exactly as tall as the
+   photograph (no fixed ratio, no crop, no empty band), on desktop and on phones. */
+
+/* ---------- shared: the mount fits the photograph ---------- */
+html#sgv-public body :is(.event-card:not(.achievement-tile)>.event-card__image,.atelier-event-tile>.atelier-event-image,.event-approved-photos figure,.atelier-event-cover,.atelier-editorial-gallery figure){
+ position:relative;box-sizing:border-box;display:block;width:auto;max-width:none;
+ height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ padding:7px;overflow:hidden;line-height:0;
+ background:#fff!important;border:1px solid #e4dfd0!important;border-radius:6px!important;
+ box-shadow:0 1px 2px rgba(24,40,32,.10),0 12px 20px -12px rgba(24,40,32,.5)!important}
+html#sgv-public body :is(.event-card:not(.achievement-tile)>.event-card__image,.atelier-event-tile>.atelier-event-image,.event-approved-photos figure,.atelier-event-cover,.atelier-editorial-gallery figure) :is(img,img.sgv-wm-photo,img.school-display-photo){
+ display:block;width:100%;height:auto!important;max-width:100%;max-height:none!important;aspect-ratio:auto!important;
+ object-fit:contain;border-radius:3px;margin:0;vertical-align:top}
+
+/* ---------- Card: homepage, news and event lists ---------- */
+html#sgv-public body .event-card:not(.achievement-tile){
+ --ev:var(--ink-tone,#165f50);
+ position:relative;display:flex;flex-direction:column;overflow:visible;
+ padding:22px 16px 0;
+ background:#fff;background:color-mix(in srgb,var(--ev) 6%,#fff);
+ border:1px solid #e4dfd0;border:1px solid color-mix(in srgb,var(--ev) 22%,#fff);
+ border-radius:14px;
+ box-shadow:0 1px 2px rgba(24,40,32,.06),0 16px 28px -20px rgba(24,40,32,.4)}
+/* tape strip across the top edge of the photograph */
+html#sgv-public body .event-card:not(.achievement-tile):has(.event-card__image:not(:empty))::before{
+ content:"";position:absolute;z-index:3;top:9px;left:50%;width:76px;height:22px;pointer-events:none;
+ transform:translateX(-50%) rotate(-2.5deg);
+ background:rgba(216,190,136,.7);background:color-mix(in srgb,var(--ev) 38%,#f3e7c6);
+ box-shadow:0 1px 2px rgba(24,40,32,.18);
+ -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px));
+ mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px))}
+html#sgv-public body .event-card:not(.achievement-tile):hover{
+ transform:translateY(-4px);border-color:var(--ev);
+ box-shadow:0 2px 4px rgba(24,40,32,.08),0 24px 36px -20px rgba(24,40,32,.45)}
+html#sgv-public body .event-card:not(.achievement-tile)>.event-card__image{margin:0 0 18px}
+
+/* text under the photograph */
+html#sgv-public body .event-card:not(.achievement-tile):nth-child(n) .event-card__body{
+ display:flex;flex-direction:column;flex:1 1 auto;align-items:flex-start;gap:0;
+ padding:0 4px 20px;background:transparent}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .eyebrow{
+ display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:4px 12px 4px 10px;
+ border-radius:999px;background:#fff;border:1px solid var(--ev);border:1px solid color-mix(in srgb,var(--ev) 35%,#fff);
+ font:700 12px/18px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .eyebrow::before{
+ content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ev)}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body h3{
+ margin:0 0 8px;font:400 22px/1.3 var(--serif)}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__place{
+ display:flex;align-items:center;gap:7px;margin:0 0 8px;font:600 13px/20px Manrope,sans-serif}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__place::before{
+ content:"";flex:none;width:9px;height:9px;border:2px solid var(--ev);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__excerpt{margin:0 0 16px;font:400 14px/22px Manrope,sans-serif}
+/* "View event" as a small outlined button, kept at the bottom so cards in a row line up */
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .text-link{
+ display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 16px;
+ border:1px solid var(--ev)!important;border-radius:999px;text-decoration:none!important;
+ font:700 13px/18px Manrope,sans-serif;letter-spacing:.02em}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .text-link::after{content:"\2192";transition:transform .2s var(--ease)}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .text-link:hover{background:var(--ev);color:#fff}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body .text-link:hover::after{transform:translateX(3px)}
+html#sgv-public body .event-card:not(.achievement-tile) .event-card__body>p:only-child{margin-bottom:0}
+
+html#sgv-public body .event-grid{align-items:start}
+
+/* ---------- Tile: the Events page ---------- */
+html#sgv-public body .atelier-event-mosaic{
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 24px;align-items:start}
+html#sgv-public body .atelier-event-tile:nth-child(n){
+ --ev:#165f50;position:relative;display:flex;flex-direction:column;grid-column:auto;grid-row:auto;
+ padding:20px 14px 18px;background:#fff;border:1px solid #e4dfd0;border-radius:14px;text-decoration:none;
+ box-shadow:0 1px 2px rgba(24,40,32,.06),0 16px 28px -20px rgba(24,40,32,.4);
+ transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+html#sgv-public body .atelier-event-tile:nth-child(4n+2){--ev:#8a6a1f}
+html#sgv-public body .atelier-event-tile:nth-child(4n+3){--ev:#a4533a}
+html#sgv-public body .atelier-event-tile:nth-child(4n+4){--ev:#1f6f78}
+html#sgv-public body .atelier-event-tile::before{
+ content:"";position:absolute;z-index:3;top:8px;left:50%;width:70px;height:20px;pointer-events:none;
+ transform:translateX(-50%) rotate(2deg);
+ background:rgba(216,190,136,.7);background:color-mix(in srgb,var(--ev) 38%,#f3e7c6);
+ box-shadow:0 1px 2px rgba(24,40,32,.18)}
+html#sgv-public body .atelier-event-tile:has(.atelier-image-empty)::before{display:none}
+html#sgv-public body .atelier-event-tile:hover{transform:translateY(-4px);border-color:var(--ev);box-shadow:0 2px 4px rgba(24,40,32,.08),0 24px 36px -20px rgba(24,40,32,.45)}
+html#sgv-public body .atelier-event-tile>.atelier-event-image{margin:0 0 14px}
+html#sgv-public body .atelier-event-tile strong{
+ margin:0 0 10px;padding:0 2px;font:400 20px/1.3 var(--serif);color:var(--deep,#252a26)}
+html#sgv-public body .atelier-event-tile small{
+ display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:2px;padding:4px 12px 4px 10px;
+ border-radius:999px;border:1px solid var(--ev);border:1px solid color-mix(in srgb,var(--ev) 35%,#fff);
+ background:color-mix(in srgb,var(--ev) 6%,#fff);color:var(--ev);
+ font:700 12px/18px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+html#sgv-public body .atelier-event-tile small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ev)}
+
+/* ---------- Photographs on a single event page: masonry, no empty gaps ---------- */
+html#sgv-public body .event-approved-photos,
+html#sgv-public body .atelier-editorial-gallery{
+ display:block;columns:220px;column-gap:16px;margin:0 0 32px}
+html#sgv-public body :is(.event-approved-photos,.atelier-editorial-gallery) figure{
+ break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 16px!important;display:block}
+html#sgv-public body .atelier-event-cover{max-width:420px;margin:0 0 32px}
+
+/* ---------- Phones ---------- */
+@media(max-width:600px){
+ html#sgv-public body .event-card:not(.achievement-tile)>.event-card__image{width:auto;margin:0 0 16px}
+ html#sgv-public body .event-card:not(.achievement-tile){padding:20px 14px 0}
+ html#sgv-public body .atelier-event-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ html#sgv-public body .atelier-event-tile:nth-child(n){padding:18px 8px 12px;border-radius:12px}
+ html#sgv-public body .atelier-event-tile>.atelier-event-image{padding:5px}
+ html#sgv-public body .atelier-event-tile strong{font-size:16px;line-height:1.3}
+ html#sgv-public body .atelier-event-tile small{font-size:11px;letter-spacing:.05em}
+ html#sgv-public body .event-approved-photos,
+ html#sgv-public body .atelier-editorial-gallery{display:block;columns:2;column-gap:10px}
+ html#sgv-public body :is(.event-approved-photos,.atelier-editorial-gallery) figure{margin:0 0 10px!important;padding:5px}
+ html#sgv-public body .atelier-event-cover{max-width:100%}
+}
+
+/* a card or tile with no photograph simply has no photo slot */
+html#sgv-public body .event-card:not(.achievement-tile)>.event-card__image:empty,
+html#sgv-public body .atelier-event-tile>.atelier-event-image:has(.atelier-image-empty){display:none}
+html#sgv-public body .event-card:not(.achievement-tile):not(:has(.event-card__image:not(:empty))){padding-top:18px}
