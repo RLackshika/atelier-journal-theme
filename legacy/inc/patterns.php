@@ -1,0 +1,28 @@
+<?php if(!defined('ABSPATH'))exit;
+// Ready-made designed sections for any page: School sections
+add_action('init',function(){
+  if(!function_exists('register_block_pattern'))return;
+  register_block_pattern_category('sgv',['label'=>'School sections']);
+  $logo=esc_url(get_template_directory_uri().'/assets/legacy/logo.png');
+  $btn=function($t,$cls=''){return '<!-- wp:button'.($cls?' {"className":"'.$cls.'"}':'').' --><div class="wp-block-button'.($cls?' '.$cls:'').'"><a class="wp-block-button__link wp-element-button">'.$t.'</a></div><!-- /wp:button -->';};
+  $btns=function($inner){return '<!-- wp:buttons --><div class="wp-block-buttons">'.$inner.'</div><!-- /wp:buttons -->';};
+  $p=function($t){return '<!-- wp:paragraph --><p>'.$t.'</p><!-- /wp:paragraph -->';};
+  $h=function($t,$l=2,$c=false){return '<!-- wp:heading {"level":'.$l.($c?',"textAlign":"center"':'').'} --><h'.$l.' class="wp-block-heading'.($c?' has-text-align-center':'').'">'.$t.'</h'.$l.'>'.'<!-- /wp:heading -->';};
+  $sec=function($cls,$inner){return '<!-- wp:group {"align":"full","className":"'.$cls.'"} --><div class="wp-block-group alignfull '.$cls.'"><!-- wp:group {"className":"wrap"} --><div class="wp-block-group wrap">'.$inner.'</div><!-- /wp:group --></div><!-- /wp:group -->';};
+  $col=function($inner){return '<!-- wp:column --><div class="wp-block-column">'.$inner.'</div><!-- /wp:column -->';};
+  $cols=function($inner,$cls=''){return '<!-- wp:columns'.($cls?' {"className":"'.$cls.'"}':'').' --><div class="wp-block-columns'.($cls?' '.$cls:'').'">'.$inner.'</div><!-- /wp:columns -->';};
+  $card=function($t,$x)use($h,$p){return '<!-- wp:group {"className":"sgv-cardbox"} --><div class="wp-block-group sgv-cardbox">'.$h($t,3).$p($x).'</div><!-- /wp:group -->';};
+  $img='<!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"sgv-photo"} --><figure class="wp-block-image size-large sgv-photo"><img src="'.$logo.'" alt=""/></figure><!-- /wp:image -->';
+  $pat=[
+   'banner'=>['Banner with heading and buttons','A dark green banner section.',$sec('sec dark sgv-band',$h('Your heading here',1).$p('A short sentence that introduces this page or programme. Replace this sample text.').$btns($btn('Primary button').$btn('Second button','is-style-outline')))],
+   'text-image'=>['Text with photo','Photo on one side, text on the other. Click the photo and choose Replace.',$sec('sec',$cols($col($img).$col('<!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">Small label</p><!-- /wp:paragraph -->'.$h('Section heading').$p('Write your text here. Replace this sample paragraph with real information from the school.').$btns($btn('Learn more')))))],
+   'three-cards'=>['Three cards','Three information cards in a row.',$sec('sec alt',$h('Section heading',2,true).$cols($col($card('First card','Sample text. Replace with real information.')).$col($card('Second card','Sample text. Replace with real information.')).$col($card('Third card','Sample text. Replace with real information.'))))],
+   'numbers'=>['Numbers strip','Large numbers with labels. Use verified figures only.',$sec('sec dark facts-pattern',$cols($col('<!-- wp:paragraph {"align":"center","className":"sgv-big"} --><p class="has-text-align-center sgv-big">00</p><!-- /wp:paragraph -->'.$p('Label')).$col('<!-- wp:paragraph {"align":"center","className":"sgv-big"} --><p class="has-text-align-center sgv-big">00</p><!-- /wp:paragraph -->'.$p('Label')).$col('<!-- wp:paragraph {"align":"center","className":"sgv-big"} --><p class="has-text-align-center sgv-big">00</p><!-- /wp:paragraph -->'.$p('Label')).$col('<!-- wp:paragraph {"align":"center","className":"sgv-big"} --><p class="has-text-align-center sgv-big">00</p><!-- /wp:paragraph -->'.$p('Label'))))],
+   'quote'=>['Message / quotation','A large quotation or message. Use real, authorised words only.',$sec('sec alt','<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p>Write the message here.</p><!-- /wp:paragraph --><cite>Name, title</cite></blockquote><!-- /wp:quote -->')],
+   'notice'=>['Notice box','A highlighted notice with a gold edge.',$sec('sec','<!-- wp:group {"className":"sgv-notice"} --><div class="wp-block-group sgv-notice">'.$h('Notice title',3).$p('Write the notice here.').'</div><!-- /wp:group -->')],
+   'faq'=>['Questions and answers','Click-to-open questions (accordion).',$sec('sec','<!-- wp:details --><details class="wp-block-details"><summary>First question?</summary><!-- wp:paragraph --><p>Answer here.</p><!-- /wp:paragraph --></details><!-- /wp:details --><!-- wp:details --><details class="wp-block-details"><summary>Second question?</summary><!-- wp:paragraph --><p>Answer here.</p><!-- /wp:paragraph --></details><!-- /wp:details -->')],
+   'timeline'=>['Timeline','A vertical timeline. Use verified dates only.',$sec('sec','<!-- wp:group {"className":"timeline"} --><div class="wp-block-group timeline"><!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p><strong>Year</strong><br>What happened.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p><strong>Year</strong><br>What happened.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p><strong>Year</strong><br>What happened.</p><!-- /wp:paragraph --></div><!-- /wp:group --></div><!-- /wp:group -->')],
+   'cta'=>['Gold call-to-action band','A gold banner with a button.',$sec('cta',$h('Call to action heading').$p('One short supporting sentence.').$btns($btn('Button text')))],
+  ];
+  foreach($pat as $k=>$v)register_block_pattern('sgv/'.$k,['title'=>$v[0],'description'=>$v[1],'categories'=>['sgv'],'content'=>$v[2]]);
+});
